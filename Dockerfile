@@ -3,7 +3,9 @@
 FROM nginx:alpine
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html styles.css app.js favicon.svg architecture.svg /usr/share/nginx/html/
+COPY index.html styles.css app.js architecture.svg favicon.svg favicon.ico \
+     apple-touch-icon.png icon-192.png icon-512.png og-image.png \
+     manifest.webmanifest robots.txt sitemap.xml /usr/share/nginx/html/
 COPY i18n/ /usr/share/nginx/html/i18n/
 
 EXPOSE 80

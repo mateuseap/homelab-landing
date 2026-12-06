@@ -1,72 +1,117 @@
 {
+  "meta": {
+    "title": "HomeLab: one VPS, declared in git",
+    "description": "A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
+  },
   "skip": "Skip to content",
+  "nav": {
+    "deploy": "Deploy loop",
+    "arch": "Architecture",
+    "apps": "Apps",
+    "platform": "Platform",
+    "ops": "Operations",
+    "label": "Sections"
+  },
+  "header": {
+    "lang": "Language",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme"
+  },
   "hero": {
-    "eyebrow": "GitOps HomeLab",
+    "eyebrow": "GitOps on k3s",
     "title": "One VPS, declared in git.",
-    "lead": "A GitOps Kubernetes platform running real production apps on a single 1 vCPU / 4 GB node. Everything is declared in one repository; ArgoCD keeps the cluster matching it.",
-    "repo": "View the repo",
+    "lead": "A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
+    "repo": "View the repository",
     "argo": "ArgoCD",
     "grafana": "Grafana",
-    "s1": "single node",
-    "s2": "GitOps",
-    "s3": "production apps",
-    "s4": "declarative"
+    "s1": "single k3s node",
+    "s2": "apps deployed",
+    "s3": "ArgoCD Applications",
+    "s4": "Grafana dashboards"
+  },
+  "deploy": {
+    "eyebrow": "Deploy loop",
+    "title": "A merge to main is the deploy.",
+    "lead": "There is no separate deploy step and no staging cluster. The repository is the source of truth and ArgoCD does the rest.",
+    "s1t": "Branch from develop",
+    "s1d": "Changes start on a short-lived branch and land in develop through a pull request with Conventional Commits.",
+    "s2t": "Release to main",
+    "s2d": "A develop to main pull request ships a batch. main is production, develop is the staging line.",
+    "s3t": "ArgoCD reconciles",
+    "s3d": "The root app-of-apps watches the repo with automated prune and self-heal. The cluster converges within a minute or two.",
+    "s4t": "Ordered by sync waves",
+    "s4d": "cert-manager and sealed-secrets come first (wave 0), then cluster config, monitoring and Loki (wave 1), then Alloy and the apps (wave 2)."
   },
   "arch": {
-    "title": "Architecture",
-    "lead": "Merge to the git repository is the only deploy action. ArgoCD watches it and self-heals the cluster to match; Traefik terminates TLS and routes every hostname; cert-manager issues certificates automatically."
+    "eyebrow": "Architecture",
+    "title": "One node, every layer in git.",
+    "lead": "Traefik terminates TLS and routes by hostname, cert-manager issues certificates, sealed-secrets decrypts what is safe to commit, and a nightly job ships database dumps to Cloudflare R2.",
+    "alt": "HomeLab architecture diagram",
+    "imgAlt": "HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 14 apps and a backup CronJob that writes to Cloudflare R2."
   },
-  "infra": {
-    "title": "Infrastructure",
-    "c1t": "Single-node k3s",
-    "c1d": "Lightweight Kubernetes with Traefik, CoreDNS, and local-path storage in one binary. No etcd, state in sqlite.",
-    "c2t": "Hardened host",
-    "c2d": "SSH key-only, fail2ban, a firewalled node-exporter, and 2 GB swap. The host hardening is part of the bootstrap script.",
-    "c3t": "Reproducible",
-    "c3d": "One script turns a fresh VPS into the full platform. Migrating machines takes about thirty minutes."
+  "apps": {
+    "eyebrow": "Applications",
+    "title": "14 apps, one folder each.",
+    "lead": "Every app lives in apps/ with one Application manifest in argocd/. Capo Aberto production and staging count as two.",
+    "chess": "A chess platform with a web client, a game server, Postgres and Redis. Its dashboard section tracks active games, connected players and Stockfish load.",
+    "pixel": "A Gather-style 2D world with proximity chat and voice. Signaling rides Traefik, while WebRTC media goes straight to the node on UDP 7882 and TCP 7881.",
+    "mixtape": "An open library of interactive 3D sound equipment, such as an MP3 player and a CD player, backed by a 5 GiB persistent volume.",
+    "gabarito": "Practice exams in the real test format, starting with the ETE-PE 2027 selection.",
+    "sotto": "Bilingual English and Portuguese live transcription through Deepgram, with AI summaries requested through 9Router. Audio is never written to disk.",
+    "router": "A self-hosted AI gateway with rate-limit fallback for Claude Code. It runs a pinned image with long streaming timeouts and a persistent volume for its state.",
+    "capo": "A web app and API in production, under network policies, with its own Grafana dashboards and Loki logs.",
+    "tcc": "A private site for my undergraduate thesis: the PDF, the latest advisor meeting slides and executed notebooks behind an app-level login.",
+    "origin": "The company landing page, deployed from an image pinned to a commit SHA.",
+    "bichos": "An interactive presentation with a battle screen and a 6-minute tournament, served as static files from a pinned source archive.",
+    "testemunha": "A static interactive site built from the same media-interaction repository as Bichos, pinned to its own commit.",
+    "fj": "The seminar presentation on Featherweight Java, a disposable static deployment pinned to one commit and removed by deleting two paths.",
+    "landing": "This site. A plain HTML, CSS and JS image published to GHCR and served by the very cluster it describes.",
+    "login": "Login required",
+    "auth": "Authenticated",
+    "pinned": "Pinned image",
+    "static": "Static",
+    "retired": "Retired: Forja-Mundo was removed, and Faz Aí was renamed Bichos.",
+    "capostaging": "A separate staging environment for Capo Aberto with its own database, sealed secrets and network policy."
   },
-  "tech": {
-    "title": "Technologies",
-    "lead": "Every layer is open source and declared in the repository.",
-    "items": {
-      "k3s": "Lightweight Kubernetes",
-      "argocd": "GitOps engine",
-      "certmanager": "Automatic TLS",
-      "sealed": "Encrypted secrets in git",
-      "traefik": "Ingress and routing",
-      "prometheus": "Metrics and scraping",
-      "grafana": "Dashboards",
-      "r2": "Backup storage",
-      "docker": "Container images",
-      "ghcr": "Image registry",
-      "actions": "CI and image builds",
-      "letsencrypt": "Free certificates"
-    }
+  "plat": {
+    "eyebrow": "Platform",
+    "title": "The layers under the apps.",
+    "lead": "Six of the 20 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, monitoring, and the Loki and Alloy logging pair.",
+    "k3s": "A single node with the control plane and kubelet in one process. Traefik, CoreDNS and local-path storage come bundled.",
+    "argo": "One root Application watches argocd/ and every manifest there becomes a managed app, with automated prune and self-heal.",
+    "tls": "Traefik routes by hostname. cert-manager issues a Let's Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.",
+    "sealed": "Secrets are encrypted with the cluster key and committed as SealedSecrets, so the repository can stay public.",
+    "metrics": "Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capo Aberto.",
+    "logs": "Alloy tails container logs from the Capo Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.",
+    "backups": "A CronJob runs pg_dump at 03:00 UTC for the chesskernel and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.",
+    "backupsT": "Nightly backups",
+    "wg": "A host-level hub on UDP 51820 for remote access. It is a split tunnel with no NAT and no default route, managed by idempotent scripts because ArgoCD cannot manage host state."
   },
-  "svc": {
-    "title": "Applications and platform services",
-    "chess": "Real-time multiplayer chess with Stockfish analysis and Glicko-2 ratings.",
-    "pixel": "A Gather-style 2D world with movement, proximity chat, and proximity voice.",
-    "mixtape": "An open MP3 jukebox with interactive 3D sound equipment (an MP3 click wheel and a CD player) that anyone can browse, play, and add tracks to.",
-    "sotto": "Live English and Brazilian Portuguese transcription from browser tab or microphone audio, with AI-generated session summaries.",
-    "9router": "A self-hosted AI gateway providing model routing and rate-limit fallback for Claude Code, also used for Sotto summaries.",
-    "argo": "The GitOps control plane and a live dashboard of every deployed app.",
-    "grafana": "The curated HomeLab Overview dashboard, node health to per-app metrics."
-  },
-  "mon": {
-    "title": "Monitoring and networking",
-    "m1t": "Monitoring",
-    "m1d": "One curated Grafana dashboard covers VPS and Kubernetes health, ChessKernel and PixelHub activity, and Sotto and 9Router resource usage. Prometheus scrapes cluster-internal ChessKernel, PixelHub, and LiveKit metrics every minute.",
-    "m2t": "Networking",
-    "m2d": "One wildcard DNS record serves any number of hosts. Traefik routes by hostname (SNI) and cert-manager issues a Let's Encrypt certificate per host automatically.",
-    "m3t": "Security",
-    "m3d": "Secrets are sealed and safe in a public repo, TLS is everywhere, and the metrics endpoints are never exposed publicly.",
-    "m4t": "Backups",
-    "m4d": "A nightly database dump to Cloudflare R2 with guardrails that keep it inside the free tier."
+  "ops": {
+    "eyebrow": "Operations",
+    "title": "Small node, real incidents, written down.",
+    "lead": "Reliability work ends up in the bootstrap script or the runbook, so the next rebuild already knows about it.",
+    "o1t": "Host hardening",
+    "o1d": "The bootstrap script sets up 2 GB of swap with low swappiness, fail2ban, key-only SSH, and a firewall around the node-exporter port. It is idempotent, and SSH lockdown only applies once your key is present.",
+    "o2t": "inotify limits",
+    "o2d": "k3s, containerd and the kubelet exhausted Ubuntu's default of 128 inotify instances per user and left systemd-udevd unable to start. The bootstrap now sets 8192 instances and 524288 watches.",
+    "o3t": "journald recovery",
+    "o3d": "An unattended upgrade can leave journald stopped, which blocks k3s on its log stream while every site refuses connections. The runbook lists the exact restart sequence.",
+    "o4t": "Restore drills",
+    "o4d": "A backup that has never been restored is not a backup, so the runbook calls for a quarterly restore into a scratch database with row-count checks.",
+    "o5t": "Resource discipline",
+    "o5d": "The contributing rules require requests and limits on every container of a 2 vCPU / 8 GB node. The static sites run as non-root with the default seccomp profile.",
+    "o6t": "Rebuild in 30 minutes",
+    "o6d": "One wildcard DNS record plus the bootstrap script turns a fresh VPS into the full platform. Thirty minutes end to end is the target in the runbook."
   },
   "footer": {
-    "by": "Built and operated by mateuseap",
-    "portfolio": "Portfolio",
-    "docs": "Docs"
+    "by": "Built and operated by Mateus Elias.",
+    "docs": "Documentation",
+    "repo": "Repository",
+    "overview": "Platform overview",
+    "runbook": "Runbook",
+    "adr": "Architecture decisions",
+    "more": "More from me",
+    "portfolio": "Portfolio"
   }
 }

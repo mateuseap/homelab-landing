@@ -1,72 +1,117 @@
 {
+  "meta": {
+    "title": "HomeLab: um VPS, declarado no git",
+    "description": "Uma plataforma Kubernetes com GitOps rodando 14 apps em um único nó k3s de 2 vCPU / 8 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki e backups noturnos, tudo declarado em um repositório git."
+  },
   "skip": "Pular para o conteúdo",
+  "nav": {
+    "deploy": "Ciclo de deploy",
+    "arch": "Arquitetura",
+    "apps": "Apps",
+    "platform": "Plataforma",
+    "ops": "Operação",
+    "label": "Seções"
+  },
+  "header": {
+    "lang": "Idioma",
+    "themeToLight": "Mudar para o tema claro",
+    "themeToDark": "Mudar para o tema escuro"
+  },
   "hero": {
-    "eyebrow": "HomeLab GitOps",
+    "eyebrow": "GitOps no k3s",
     "title": "Um VPS, declarado no git.",
-    "lead": "Uma plataforma Kubernetes GitOps rodando aplicações de produção reais em um único nó de 1 vCPU / 4 GB. Tudo é declarado em um repositório; o ArgoCD observa e mantém o cluster autocurado, sempre igual a ele.",
+    "lead": "Uma plataforma Kubernetes com GitOps rodando 14 apps em um único nó de 2 vCPU / 8 GB. Cada workload, certificado, segredo e job de backup é YAML em um repositório, e o ArgoCD mantém o cluster igual a ele.",
     "repo": "Ver o repositório",
     "argo": "ArgoCD",
     "grafana": "Grafana",
-    "s1": "nó único",
-    "s2": "GitOps",
-    "s3": "apps de produção",
-    "s4": "declarativo"
+    "s1": "nó k3s único",
+    "s2": "apps no ar",
+    "s3": "Applications no ArgoCD",
+    "s4": "dashboards no Grafana"
+  },
+  "deploy": {
+    "eyebrow": "Ciclo de deploy",
+    "title": "Um merge na main é o deploy.",
+    "lead": "Não existe etapa de deploy separada nem cluster de staging. O repositório é a fonte da verdade e o ArgoCD faz o resto.",
+    "s1t": "Branch a partir da develop",
+    "s1d": "As mudanças começam em uma branch curta e chegam à develop por pull request, com Conventional Commits.",
+    "s2t": "Release para a main",
+    "s2d": "Um pull request develop para main entrega um lote. A main é produção e a develop é a linha de staging.",
+    "s3t": "O ArgoCD reconcilia",
+    "s3d": "O app-of-apps raiz observa o repositório com prune e self-heal automáticos. O cluster converge em um ou dois minutos.",
+    "s4t": "Ordenado por sync waves",
+    "s4d": "cert-manager e sealed-secrets vêm primeiro (wave 0), depois a configuração do cluster, o monitoramento e o Loki (wave 1), depois o Alloy e os apps (wave 2)."
   },
   "arch": {
-    "title": "Arquitetura",
-    "lead": "Fazer merge no repositório git é a única ação de deploy. O ArgoCD observa o repositório e autocura o cluster para igualá-lo; o Traefik encerra o TLS e roteia cada hostname; o cert-manager emite certificados automaticamente."
+    "eyebrow": "Arquitetura",
+    "title": "Um nó, cada camada no git.",
+    "lead": "O Traefik termina o TLS e roteia por hostname, o cert-manager emite certificados, o sealed-secrets decifra o que é seguro commitar e um job noturno envia dumps do banco para o Cloudflare R2.",
+    "alt": "Diagrama da arquitetura do HomeLab",
+    "imgAlt": "Arquitetura do HomeLab: o GitHub alimenta o ArgoCD, que reconcilia um único nó k3s com Traefik, cert-manager, sealed-secrets, monitoramento, logs, 14 apps e um CronJob de backup que grava no Cloudflare R2."
   },
-  "infra": {
-    "title": "Infraestrutura",
-    "c1t": "k3s de nó único",
-    "c1d": "Kubernetes leve com Traefik, CoreDNS e armazenamento local-path em um binário. Sem etcd, estado em sqlite.",
-    "c2t": "Host reforçado",
-    "c2d": "SSH apenas por chave, fail2ban, node-exporter atrás de firewall e 2 GB de swap. O reforço do host faz parte do script de bootstrap.",
-    "c3t": "Reproduzível",
-    "c3d": "Um script transforma um VPS novo na plataforma completa. Migrar de máquina leva cerca de trinta minutos."
+  "apps": {
+    "eyebrow": "Aplicações",
+    "title": "14 apps, uma pasta cada.",
+    "lead": "Cada app vive em apps/ com um manifesto Application em argocd/. Capo Aberto em produção e staging contam como dois.",
+    "chess": "Uma plataforma de xadrez com cliente web, servidor de partidas, Postgres e Redis. A seção do dashboard acompanha partidas ativas, jogadores conectados e carga do Stockfish.",
+    "pixel": "Um mundo 2D estilo Gather com chat e voz por proximidade. A sinalização passa pelo Traefik, e a mídia WebRTC vai direto ao nó em UDP 7882 e TCP 7881.",
+    "mixtape": "Uma biblioteca aberta de equipamentos de som 3D interativos, como um player de MP3 e um CD player, com um volume persistente de 5 GiB.",
+    "gabarito": "Simulados no formato real da prova, começando pela seleção ETE-PE 2027.",
+    "sotto": "Transcrição ao vivo bilíngue em inglês e português via Deepgram, com resumos por IA solicitados através do 9Router. O áudio nunca é gravado em disco.",
+    "router": "Um gateway de IA auto-hospedado com fallback de rate limit para o Claude Code. Roda uma imagem fixada, com timeouts longos de streaming e um volume persistente para o estado.",
+    "capo": "Um app web e uma API em produção, sob network policies, com dashboards próprios no Grafana e logs no Loki.",
+    "tcc": "Um site privado do meu TCC: o PDF, os slides da última reunião com o orientador e os notebooks executados, atrás de login no app.",
+    "origin": "A landing page da empresa, publicada a partir de uma imagem fixada em um SHA de commit.",
+    "bichos": "Uma apresentação interativa com tela de batalha e um torneio de 6 minutos, servida como arquivos estáticos a partir de um pacote de código fixado.",
+    "testemunha": "Um site estático interativo, gerado do mesmo repositório media-interaction do Bichos, fixado em seu próprio commit.",
+    "fj": "A apresentação do seminário sobre Featherweight Java, um deploy estático descartável fixado em um commit e removido apagando dois caminhos.",
+    "landing": "Este site. Uma imagem de HTML, CSS e JS puros publicada no GHCR e servida pelo próprio cluster que ele descreve.",
+    "login": "Requer login",
+    "auth": "Autenticado",
+    "pinned": "Imagem fixada",
+    "static": "Estático",
+    "retired": "Aposentados: o Forja-Mundo foi removido e o Faz Aí foi renomeado para Bichos.",
+    "capostaging": "Um ambiente de staging separado do Capo Aberto, com banco, sealed secrets e network policy próprios."
   },
-  "tech": {
-    "title": "Tecnologias",
-    "lead": "Cada camada é open source e declarada no repositório.",
-    "items": {
-      "k3s": "Kubernetes leve",
-      "argocd": "Motor GitOps",
-      "certmanager": "TLS automático",
-      "sealed": "Segredos cifrados no git",
-      "traefik": "Ingress e roteamento",
-      "prometheus": "Métricas e coleta",
-      "grafana": "Dashboards",
-      "r2": "Armazenamento de backup",
-      "docker": "Imagens de container",
-      "ghcr": "Registro de imagens",
-      "actions": "CI e build de imagens",
-      "letsencrypt": "Certificados gratuitos"
-    }
+  "plat": {
+    "eyebrow": "Plataforma",
+    "title": "As camadas por baixo dos apps.",
+    "lead": "Seis das 20 Applications do ArgoCD são plataforma: cert-manager, sealed-secrets, configuração do cluster, monitoramento e o par de logs Loki e Alloy.",
+    "k3s": "Um único nó com plano de controle e kubelet em um só processo. Traefik, CoreDNS e armazenamento local-path vêm embutidos.",
+    "argo": "Uma Application raiz observa argocd/ e cada manifesto ali vira um app gerenciado, com prune e self-heal automáticos.",
+    "tls": "O Traefik roteia por hostname. O cert-manager emite um certificado Let's Encrypt por host via HTTP-01, e um registro wildcard cobre todos os hosts *.lab.",
+    "sealed": "Os segredos são cifrados com a chave do cluster e commitados como SealedSecrets, então o repositório pode ficar público.",
+    "metrics": "Coleta a cada 60 segundos, com 5 dias de retenção e Alertmanager desligado, ajustado para uma vCPU. Três dashboards cobrem a plataforma e o Capo Aberto.",
+    "logs": "O Alloy lê os logs dos containers dos namespaces do Capo Aberto, monitoring, logging e ArgoCD e envia a um Loki single-binary com 72 horas de retenção.",
+    "backups": "Um CronJob roda pg_dump às 03:00 UTC nos bancos chesskernel e capoaberto_staging e envia ao Cloudflare R2. Por banco, mantém no máximo 14 dumps por 14 dias, sob um limite de tamanho que protege o plano gratuito.",
+    "backupsT": "Backups noturnos",
+    "wg": "Um hub no host, em UDP 51820, para acesso remoto. É um split tunnel sem NAT e sem rota padrão, gerenciado por scripts idempotentes porque o ArgoCD não gerencia o estado do host."
   },
-  "svc": {
-    "title": "Aplicações e serviços da plataforma",
-    "chess": "Xadrez multijogador em tempo real com análise do Stockfish e ratings Glicko-2.",
-    "pixel": "Um mundo 2D estilo Gather com movimento, chat por proximidade e voz por proximidade.",
-    "mixtape": "Uma jukebox de MP3 aberta com equipamento de som 3D interativo (um MP3 de roda de cliques e um CD player) que qualquer pessoa pode navegar, tocar e adicionar faixas.",
-    "sotto": "Transcrição ao vivo em inglês e português brasileiro do áudio de abas do navegador ou do microfone, com resumos de sessão gerados por IA.",
-    "9router": "Um gateway de IA auto-hospedado que roteia modelos e oferece contingência quando o Claude Code atinge limites de uso, também usado nos resumos do Sotto.",
-    "argo": "O plano de controle GitOps e um painel ao vivo de cada app implantado.",
-    "grafana": "O painel HomeLab Overview curado, da saúde do nó às métricas por app."
-  },
-  "mon": {
-    "title": "Monitoramento e rede",
-    "m1t": "Monitoramento",
-    "m1d": "Um painel curado do Grafana cobre a saúde do VPS e do Kubernetes, a atividade do ChessKernel e do PixelHub e o uso de recursos do Sotto e do 9Router. O Prometheus coleta a cada minuto métricas internas ao cluster do ChessKernel, PixelHub e LiveKit.",
-    "m2t": "Rede",
-    "m2d": "Um único registro DNS curinga atende qualquer número de hosts. O Traefik roteia por hostname (SNI) e o cert-manager emite um certificado Let's Encrypt por host automaticamente.",
-    "m3t": "Segurança",
-    "m3d": "Os segredos são selados e seguros em um repositório público, o TLS está em todo lugar e os endpoints de métricas nunca ficam expostos publicamente.",
-    "m4t": "Backups",
-    "m4d": "Um dump noturno do banco para o Cloudflare R2 com limites que o mantêm dentro do plano gratuito."
+  "ops": {
+    "eyebrow": "Operação",
+    "title": "Nó pequeno, incidentes reais, tudo documentado.",
+    "lead": "O trabalho de confiabilidade vai parar no script de bootstrap ou no runbook, então a próxima reconstrução já sabe dele.",
+    "o1t": "Hardening do host",
+    "o1d": "O script de bootstrap configura 2 GB de swap com swappiness baixo, fail2ban, SSH só com chave e um firewall na porta do node-exporter. É idempotente, e o bloqueio do SSH só vale depois que sua chave estiver presente.",
+    "o2t": "Limites do inotify",
+    "o2d": "k3s, containerd e kubelet esgotaram as 128 instâncias de inotify por usuário do Ubuntu e deixaram o systemd-udevd sem conseguir iniciar. O bootstrap agora define 8192 instâncias e 524288 watches.",
+    "o3t": "Recuperação do journald",
+    "o3d": "Uma atualização automática pode deixar o journald parado, o que bloqueia o k3s no stream de logs enquanto todos os sites recusam conexões. O runbook traz a sequência exata de reinício.",
+    "o4t": "Testes de restauração",
+    "o4d": "Um backup que nunca foi restaurado não é um backup, então o runbook pede uma restauração trimestral em um banco temporário, com conferência de contagem de linhas.",
+    "o5t": "Disciplina de recursos",
+    "o5d": "As regras de contribuição exigem requests e limits em todo container de um nó de 2 vCPU / 8 GB. Os sites estáticos rodam sem root e com o perfil seccomp padrão.",
+    "o6t": "Reconstrução em 30 minutos",
+    "o6d": "Um registro DNS wildcard mais o script de bootstrap transformam um VPS novo na plataforma completa. Trinta minutos de ponta a ponta é a meta do runbook."
   },
   "footer": {
-    "by": "Construído e operado por mateuseap",
-    "portfolio": "Portfólio",
-    "docs": "Documentação"
+    "by": "Criado e operado por Mateus Elias.",
+    "docs": "Documentação",
+    "repo": "Repositório",
+    "overview": "Visão geral da plataforma",
+    "runbook": "Runbook",
+    "adr": "Decisões de arquitetura",
+    "more": "Mais de mim",
+    "portfolio": "Portfólio"
   }
 }

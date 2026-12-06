@@ -3,171 +3,287 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Set the theme before first paint: stored choice, then system, then light. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          root.setAttribute("data-theme", theme);
+        } catch (e) {
+          root.setAttribute("data-theme", "light");
+        }
+        root.className = "js";
+      })();
+    </script>
+
     <title>HomeLab: one VPS, declared in git</title>
-    <meta name="description" content="A GitOps Kubernetes platform running real production apps on a single 1 vCPU / 4 GB node. k3s, ArgoCD, cert-manager, Prometheus, and Grafana, all declared in one git repository." />
-    <meta name="theme-color" content="#0f7a63" />
-    <link rel="canonical" href="https://homelab.mateuseap.com" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="HomeLab: one VPS, declared in git" />
-    <meta property="og:description" content="A GitOps Kubernetes platform running real production apps on a single small VPS." />
-    <meta property="og:url" content="https://homelab.mateuseap.com" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="description" content="A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository." />
+    <meta name="author" content="Mateus Elias" />
+    <link rel="canonical" href="https://homelab.mateuseap.com/" />
+
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HomeLab" />
+    <meta property="og:title" content="HomeLab: one VPS, declared in git" />
+    <meta property="og:description" content="A GitOps Kubernetes platform running 14 apps on a single small VPS, declared in one git repository." />
+    <meta property="og:url" content="https://homelab.mateuseap.com/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://homelab.mateuseap.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="HomeLab: one VPS, declared in git" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HomeLab: one VPS, declared in git" />
+    <meta name="twitter:description" content="A GitOps Kubernetes platform running 14 apps on a single small VPS, declared in one git repository." />
+    <meta name="twitter:image" content="https://homelab.mateuseap.com/og-image.png" />
+    <meta name="twitter:image:alt" content="HomeLab: one VPS, declared in git" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "HomeLab",
+        "url": "https://homelab.mateuseap.com/",
+        "description": "A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB k3s node, declared in one git repository.",
+        "inLanguage": ["en", "pt-BR", "es"],
+        "author": {
+          "@type": "Person",
+          "name": "Mateus Elias",
+          "url": "https://www.mateuseap.com/",
+          "sameAs": ["https://github.com/mateuseap"]
+        },
+        "codeRepository": "https://github.com/mateuseap/homelab"
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+    />
     <link rel="stylesheet" href="/styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   </head>
   <body>
+    <div class="page-lights" aria-hidden="true"></div>
     <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="mateuseap HomeLab">
-        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HomeLab">
-          <rect width="64" height="64" rx="15" fill="#0f7a63" />
-          <line x1="32" y1="25" x2="18" y2="46" stroke="#fff" stroke-width="3.2" stroke-linecap="round" />
-          <line x1="32" y1="25" x2="46" y2="46" stroke="#fff" stroke-width="3.2" stroke-linecap="round" />
-          <circle cx="18" cy="46" r="5.5" fill="#fff" />
-          <circle cx="46" cy="46" r="5.5" fill="#fff" />
-          <circle cx="32" cy="24" r="8.5" fill="#fff" />
-        </svg>
-        <span class="brand-text">HomeLab</span>
-      </a>
-      <div class="header-controls">
-        <div class="lang" role="group" aria-label="Language">
-          <button data-lang="en" class="lang-btn" type="button">EN</button>
-          <button data-lang="pt-BR" class="lang-btn" type="button">PT</button>
-          <button data-lang="es" class="lang-btn" type="button">ES</button>
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="HomeLab">
+          <svg viewBox="0 0 64 64" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="64" height="64" rx="15" fill="#ff4d00" />
+            <g stroke="#0a0a0a" stroke-width="3.4" stroke-linecap="round">
+              <line x1="32" y1="25" x2="18" y2="46" />
+              <line x1="32" y1="25" x2="46" y2="46" />
+            </g>
+            <g fill="#0a0a0a">
+              <circle cx="18" cy="46" r="5.5" />
+              <circle cx="46" cy="46" r="5.5" />
+              <circle cx="32" cy="24" r="8.5" />
+            </g>
+          </svg>
+          <span>HomeLab</span>
+        </a>
+
+        <nav class="nav-links" data-i18n-attr="aria-label:nav.label" aria-label="Sections">
+          <a href="#deploy" data-i18n="nav.deploy">Deploy loop</a>
+          <a href="#architecture" data-i18n="nav.arch">Architecture</a>
+          <a href="#apps" data-i18n="nav.apps">Apps</a>
+          <a href="#platform" data-i18n="nav.platform">Platform</a>
+          <a href="#operations" data-i18n="nav.ops">Operations</a>
+        </nav>
+
+        <div class="topbar-tools">
+          <div class="lang-switch" role="group" data-i18n-attr="aria-label:header.lang" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" aria-label="EN English" title="English">EN</button>
+            <button type="button" class="lang-btn" data-lang="pt-BR" aria-pressed="false" aria-label="PT Português" title="Português">PT</button>
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" aria-label="ES Español" title="Español">ES</button>
+          </div>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79" />
+            </svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
         </div>
-        <button
-            id="theme-toggle"
-            class="icon-btn"
-            type="button"
-            aria-label="Toggle theme"
-        >
-
-            <!-- Moon -->
-            <svg
-                class="i-moon theme-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
-                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79"/>
-            </svg>
-
-            <!-- Sun -->
-            <svg
-                class="i-sun theme-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
-                <circle cx="12" cy="12" r="5"/>
-                <line x1="12" y1="1" x2="12" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="23"/>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                <line x1="1" y1="12" x2="3" y2="12"/>
-                <line x1="21" y1="12" x2="23" y2="12"/>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            </svg>
-
-        </button>
       </div>
     </header>
 
     <main id="main">
       <section class="hero" id="top">
-        <p class="eyebrow" data-i18n="hero.eyebrow">GitOps HomeLab</p>
-        <h1 data-i18n="hero.title">One VPS, declared in git.</h1>
-        <p class="lead" data-i18n="hero.lead">A GitOps Kubernetes platform running real production apps on a single 1 vCPU / 4 GB node. Everything is declared in one repository; ArgoCD keeps the cluster matching it.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/mateuseap/homelab" target="_blank" rel="noopener" data-i18n="hero.repo">View the repo</a>
-          <a class="btn" href="https://argo.lab.mateuseap.com" target="_blank" rel="noopener" data-i18n="hero.argo">ArgoCD</a>
-          <a class="btn" href="https://grafana.lab.mateuseap.com" target="_blank" rel="noopener" data-i18n="hero.grafana">Grafana</a>
-        </div>
-        <ul class="stat-row">
-          <li><strong>1 vCPU / 4 GB</strong><span data-i18n="hero.s1">single node</span></li>
-          <li><strong>k3s + ArgoCD</strong><span data-i18n="hero.s2">GitOps</span></li>
-          <li><strong>5</strong><span data-i18n="hero.s3">production apps</span></li>
-          <li><strong>100%</strong><span data-i18n="hero.s4">declarative</span></li>
-        </ul>
-      </section>
-
-      <section class="reveal" id="architecture">
-        <h2 data-i18n="arch.title">Architecture</h2>
-        <p class="section-lead" data-i18n="arch.lead">Merge to the git repository is the only deploy action. ArgoCD reconciles the cluster; Traefik terminates TLS and routes every hostname; cert-manager issues certificates automatically.</p>
-        <div class="diagram">
-            <img
-                src="/architecture.svg"
-                alt="Homelab architecture"
-                loading="lazy"
-                width="1400"
-                height="900"
-            >
+        <div class="page hero-inner">
+          <p class="eyebrow" data-i18n="hero.eyebrow">GitOps on k3s</p>
+          <h1 class="display" data-i18n="hero.title">One VPS, declared in git.</h1>
+          <p class="lede" data-i18n="hero.lead">A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.</p>
+          <div class="hero-actions">
+            <a class="btn btn-acc" href="https://github.com/mateuseap/homelab" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg><span data-i18n="hero.repo">View the repository</span></a>
+            <a class="btn btn-glass" href="https://argo.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.argo">ArgoCD</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="btn btn-glass" href="https://grafana.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.grafana">Grafana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+          <ul class="stats">
+            <li><strong>2 vCPU / 8 GB</strong><span data-i18n="hero.s1">single k3s node</span></li>
+            <li><strong>14</strong><span data-i18n="hero.s2">apps deployed</span></li>
+            <li><strong>20</strong><span data-i18n="hero.s3">ArgoCD Applications</span></li>
+            <li><strong>3</strong><span data-i18n="hero.s4">Grafana dashboards</span></li>
+          </ul>
         </div>
       </section>
 
-      <section class="reveal" id="infrastructure">
-        <h2 data-i18n="infra.title">Infrastructure</h2>
-        <div class="cards">
-          <article class="card"><h3 data-i18n="infra.c1t">Single-node k3s</h3><p data-i18n="infra.c1d">Lightweight Kubernetes with Traefik, CoreDNS, and local-path storage in one binary. No etcd, state in sqlite.</p></article>
-          <article class="card"><h3 data-i18n="infra.c2t">Hardened host</h3><p data-i18n="infra.c2d">SSH key-only, fail2ban, a firewalled node-exporter, and 2 GB swap. The host hardening is part of the bootstrap script.</p></article>
-          <article class="card"><h3 data-i18n="infra.c3t">Reproducible</h3><p data-i18n="infra.c3d">One script turns a fresh VPS into the full platform. Migrating machines takes about thirty minutes.</p></article>
+      <section class="section reveal" id="deploy" aria-labelledby="deploy-h">
+        <div class="page">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="deploy.eyebrow">Deploy loop</p>
+            <h2 class="h2" id="deploy-h" data-i18n="deploy.title">A merge to main is the deploy.</h2>
+            <p class="lede" data-i18n="deploy.lead">There is no separate deploy step and no staging cluster. The repository is the source of truth and ArgoCD does the rest.</p>
+          </div>
+          <ol class="steps">
+            <li class="card"><span class="step-n" aria-hidden="true">01</span><h3 data-i18n="deploy.s1t">Branch from develop</h3><p data-i18n="deploy.s1d">Changes start on a short-lived branch and land in develop through a pull request with Conventional Commits.</p></li>
+            <li class="card"><span class="step-n" aria-hidden="true">02</span><h3 data-i18n="deploy.s2t">Release to main</h3><p data-i18n="deploy.s2d">A develop to main pull request ships a batch. main is production, develop is the staging line.</p></li>
+            <li class="card"><span class="step-n" aria-hidden="true">03</span><h3 data-i18n="deploy.s3t">ArgoCD reconciles</h3><p data-i18n="deploy.s3d">The root app-of-apps watches the repo with automated prune and self-heal. The cluster converges within a minute or two.</p></li>
+            <li class="card"><span class="step-n" aria-hidden="true">04</span><h3 data-i18n="deploy.s4t">Ordered by sync waves</h3><p data-i18n="deploy.s4d">cert-manager and sealed-secrets come first (wave 0), then cluster config, monitoring and Loki (wave 1), then Alloy and the apps (wave 2).</p></li>
+          </ol>
         </div>
       </section>
 
-      <section class="reveal" id="technologies">
-        <h2 data-i18n="tech.title">Technologies</h2>
-        <p class="section-lead" data-i18n="tech.lead">Every layer is open source and declared in the repository.</p>
-        <div class="tech-grid" id="tech-grid"></div>
-      </section>
-
-      <section class="reveal" id="services">
-        <h2 data-i18n="svc.title">Applications and platform services</h2>
-        <div class="cards">
-          <article class="card svc"><div class="svc-head"><h3>ChessKernel</h3><a href="https://chesskernel.com" target="_blank" rel="noopener" class="ext">chesskernel.com</a></div><p data-i18n="svc.chess">Real-time multiplayer chess with Stockfish analysis and Glicko-2 ratings.</p></article>
-          <article class="card svc"><div class="svc-head"><h3>PixelHub</h3><a href="https://pixelhub.lab.mateuseap.com" target="_blank" rel="noopener" class="ext">pixelhub.lab</a></div><p data-i18n="svc.pixel">A Gather-style 2D world with movement, proximity chat, and proximity voice.</p></article>
-          <article class="card svc"><div class="svc-head"><h3>Mixtape</h3><a href="https://mixtape.lab.mateuseap.com" target="_blank" rel="noopener" class="ext">mixtape.lab</a></div><p data-i18n="svc.mixtape">An open MP3 jukebox with interactive 3D sound equipment (an MP3 click wheel and a CD player) that anyone can browse, play, and add tracks to.</p></article>
-          <article class="card svc"><div class="svc-head"><h3>Sotto</h3><a href="https://sotto.lab.mateuseap.com" target="_blank" rel="noopener" class="ext">sotto.lab</a></div><p data-i18n="svc.sotto">Live English and Brazilian Portuguese transcription from browser tab or microphone audio, with AI-generated session summaries.</p></article>
-          <article class="card svc"><div class="svc-head"><h3>9Router</h3><a href="https://9router.lab.mateuseap.com" target="_blank" rel="noopener" class="ext">9router.lab</a></div><p data-i18n="svc.9router">A self-hosted AI gateway providing model routing and rate-limit fallback for Claude Code, also used for Sotto summaries.</p></article>
-          <article class="card svc"><div class="svc-head"><h3>ArgoCD</h3><a href="https://argo.lab.mateuseap.com" target="_blank" rel="noopener" class="ext">argo.lab</a></div><p data-i18n="svc.argo">The GitOps control plane and a live dashboard of every deployed app.</p></article>
-          <article class="card svc"><div class="svc-head"><h3>Grafana</h3><a href="https://grafana.lab.mateuseap.com" target="_blank" rel="noopener" class="ext">grafana.lab</a></div><p data-i18n="svc.grafana">The curated HomeLab Overview dashboard, node health to per-app metrics.</p></article>
+      <section class="section reveal" id="architecture" aria-labelledby="arch-h">
+        <div class="page">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="arch.eyebrow">Architecture</p>
+            <h2 class="h2" id="arch-h" data-i18n="arch.title">One node, every layer in git.</h2>
+            <p class="lede" data-i18n="arch.lead">Traefik terminates TLS and routes by hostname, cert-manager issues certificates, sealed-secrets decrypts what is safe to commit, and a nightly job ships database dumps to Cloudflare R2.</p>
+          </div>
+          <figure class="diagram">
+            <div class="diagram-scroll" id="diagram" role="region" tabindex="0" data-i18n-attr="aria-label:arch.alt" aria-label="HomeLab architecture diagram">
+              <img src="/architecture.svg" alt="HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 14 apps and a backup CronJob that writes to Cloudflare R2." width="1000" height="600" decoding="async" />
+            </div>
+          </figure>
         </div>
       </section>
 
-      <section class="reveal" id="observability">
-        <h2 data-i18n="mon.title">Monitoring and networking</h2>
-        <div class="split">
-          <div class="card"><h3 data-i18n="mon.m1t">Monitoring</h3><p data-i18n="mon.m1d">One curated Grafana dashboard covers VPS and Kubernetes health, ChessKernel and PixelHub activity, and Sotto and 9Router resource usage. Prometheus scrapes cluster-internal ChessKernel, PixelHub, and LiveKit metrics every minute.</p></div>
-          <div class="card"><h3 data-i18n="mon.m2t">Networking</h3><p data-i18n="mon.m2d">One wildcard DNS record serves any number of hosts. Traefik routes by hostname (SNI) and cert-manager issues a Let's Encrypt certificate per host automatically.</p></div>
-          <div class="card"><h3 data-i18n="mon.m3t">Security</h3><p data-i18n="mon.m3d">Secrets are sealed and safe in a public repo, TLS is everywhere, and the metrics endpoints are never exposed publicly.</p></div>
-          <div class="card"><h3 data-i18n="mon.m4t">Backups</h3><p data-i18n="mon.m4d">A nightly database dump to Cloudflare R2 with guardrails that keep it inside the free tier.</p></div>
+      <section class="section reveal" id="apps" aria-labelledby="apps-h">
+        <div class="page">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="apps.eyebrow">Applications</p>
+            <h2 class="h2" id="apps-h" data-i18n="apps.title">14 apps, one folder each.</h2>
+            <p class="lede" data-i18n="apps.lead">Every app lives in apps/ with one Application manifest in argocd/. Capo Aberto production and staging count as two.</p>
+          </div>
+          <ul class="card-grid" id="app-grid">
+            <li class="card" style="--cor:#ff4d00"><div class="card-top"><span class="badge" aria-hidden="true">CK</span><div><h3>ChessKernel</h3><a class="host" href="https://chesskernel.com" target="_blank" rel="noopener noreferrer">chesskernel.com</a></div></div><p data-i18n="apps.chess">A chess platform with a web client, a game server, Postgres and Redis. Its dashboard section tracks active games, connected players and Stockfish load.</p><ul class="tags"><li>Postgres</li><li>Redis</li><li>Stockfish</li></ul></li>
+            <li class="card" style="--cor:#8b5cf6"><div class="card-top"><span class="badge" aria-hidden="true">PH</span><div><h3>PixelHub</h3><a class="host" href="https://pixelhub.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">pixelhub.lab.mateuseap.com</a></div></div><p data-i18n="apps.pixel">A Gather-style 2D world with proximity chat and voice. Signaling rides Traefik, while WebRTC media goes straight to the node on UDP 7882 and TCP 7881.</p><ul class="tags"><li>LiveKit</li><li>WebRTC</li></ul></li>
+            <li class="card" style="--cor:#f59e0b"><div class="card-top"><span class="badge" aria-hidden="true">MX</span><div><h3>Mixtape</h3><a class="host" href="https://mixtape.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">mixtape.lab.mateuseap.com</a></div></div><p data-i18n="apps.mixtape">An open library of interactive 3D sound equipment, such as an MP3 player and a CD player, backed by a 5 GiB persistent volume.</p><ul class="tags"><li>5 GiB PVC</li></ul></li>
+            <li class="card" style="--cor:#84cc16"><div class="card-top"><span class="badge" aria-hidden="true">GB</span><div><h3>Gabarito</h3><a class="host" href="https://gabarito.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">gabarito.lab.mateuseap.com</a></div></div><p data-i18n="apps.gabarito">Practice exams in the real test format, starting with the ETE-PE 2027 selection.</p><ul class="tags"><li>GHCR image</li></ul></li>
+            <li class="card" style="--cor:#06b6d4"><div class="card-top"><span class="badge" aria-hidden="true">ST</span><div><h3>Sotto</h3><a class="host" href="https://sotto.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">sotto.lab.mateuseap.com</a></div></div><p data-i18n="apps.sotto">Bilingual English and Portuguese live transcription through Deepgram, with AI summaries requested through 9Router. Audio is never written to disk.</p><ul class="tags"><li>Deepgram</li><li data-i18n="apps.login">Login required</li></ul></li>
+            <li class="card" style="--cor:#ec4899"><div class="card-top"><span class="badge" aria-hidden="true">9R</span><div><h3>9Router</h3><a class="host" href="https://9router.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">9router.lab.mateuseap.com</a></div></div><p data-i18n="apps.router">A self-hosted AI gateway with rate-limit fallback for Claude Code. It runs a pinned image with long streaming timeouts and a persistent volume for its state.</p><ul class="tags"><li>PVC</li><li data-i18n="apps.auth">Authenticated</li></ul></li>
+            <li class="card" style="--cor:#22c55e"><div class="card-top"><span class="badge" aria-hidden="true">CA</span><div><h3>Capo Aberto</h3><a class="host" href="https://capoaberto.com.br" target="_blank" rel="noopener noreferrer">capoaberto.com.br</a></div></div><p data-i18n="apps.capo">A web app and API in production, under network policies, with its own Grafana dashboards and Loki logs.</p><ul class="tags"><li>NetworkPolicy</li><li>Production</li></ul></li>
+            <li class="card" style="--cor:#10b981"><div class="card-top"><span class="badge" aria-hidden="true">CA</span><div><h3>Capo Aberto staging</h3><a class="host" href="https://staging.capoaberto.com.br" target="_blank" rel="noopener noreferrer">staging.capoaberto.com.br</a></div></div><p data-i18n="apps.capostaging">A separate staging environment for Capo Aberto with its own database, sealed secrets and network policy.</p><ul class="tags"><li>NetworkPolicy</li><li>Staging</li></ul></li>
+            <li class="card" style="--cor:#3b82f6"><div class="card-top"><span class="badge" aria-hidden="true">TC</span><div><h3>TCC</h3><a class="host" href="https://tcc.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">tcc.lab.mateuseap.com</a></div></div><p data-i18n="apps.tcc">A private site for my undergraduate thesis: the PDF, the latest advisor meeting slides and executed notebooks behind an app-level login.</p><ul class="tags"><li data-i18n="apps.login">Login required</li></ul></li>
+            <li class="card" style="--cor:#ff8c42"><div class="card-top"><span class="badge" aria-hidden="true">OL</span><div><h3>Origin Labs</h3><a class="host" href="https://originlabs.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">originlabs.lab.mateuseap.com</a></div></div><p data-i18n="apps.origin">The company landing page, deployed from an image pinned to a commit SHA.</p><ul class="tags"><li data-i18n="apps.pinned">Pinned image</li></ul></li>
+            <li class="card" style="--cor:#a855f7"><div class="card-top"><span class="badge" aria-hidden="true">BI</span><div><h3>Bichos</h3><a class="host" href="https://bichos.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">bichos.lab.mateuseap.com</a></div></div><p data-i18n="apps.bichos">An interactive presentation with a battle screen and a 6-minute tournament, served as static files from a pinned source archive.</p><ul class="tags"><li>nginx</li><li data-i18n="apps.static">Static</li></ul></li>
+            <li class="card" style="--cor:#14b8a6"><div class="card-top"><span class="badge" aria-hidden="true">TE</span><div><h3>Testemunha</h3><a class="host" href="https://testemunha.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">testemunha.lab.mateuseap.com</a></div></div><p data-i18n="apps.testemunha">A static interactive site built from the same media-interaction repository as Bichos, pinned to its own commit.</p><ul class="tags"><li>nginx</li><li data-i18n="apps.static">Static</li></ul></li>
+            <li class="card" style="--cor:#eab308"><div class="card-top"><span class="badge" aria-hidden="true">FJ</span><div><h3>Featherweight Java</h3><a class="host" href="https://fj.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">fj.lab.mateuseap.com</a></div></div><p data-i18n="apps.fj">The seminar presentation on Featherweight Java, a disposable static deployment pinned to one commit and removed by deleting two paths.</p><ul class="tags"><li>nginx</li><li data-i18n="apps.static">Static</li></ul></li>
+            <li class="card" style="--cor:#f43f5e"><div class="card-top"><span class="badge" aria-hidden="true">HL</span><div><h3>HomeLab</h3><a class="host" href="https://homelab.mateuseap.com" target="_blank" rel="noopener noreferrer">homelab.mateuseap.com</a></div></div><p data-i18n="apps.landing">This site. A plain HTML, CSS and JS image published to GHCR and served by the very cluster it describes.</p><ul class="tags"><li>nginx</li><li>GHCR</li></ul></li>
+          </ul>
+          <p class="note" data-i18n="apps.retired">Retired: Forja-Mundo was removed, and Faz Aí was renamed Bichos.</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="platform" aria-labelledby="plat-h">
+        <div class="page">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="plat.eyebrow">Platform</p>
+            <h2 class="h2" id="plat-h" data-i18n="plat.title">The layers under the apps.</h2>
+            <p class="lede" data-i18n="plat.lead">Six of the 20 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, monitoring, and the Loki and Alloy logging pair.</p>
+          </div>
+          <ul class="card-grid platform-grid">
+            <li class="card" style="--cor:#ff4d00"><h3>k3s</h3><p data-i18n="plat.k3s">A single node with the control plane and kubelet in one process. Traefik, CoreDNS and local-path storage come bundled.</p><ul class="tags"><li>2 vCPU / 8 GB</li></ul></li>
+            <li class="card" style="--cor:#ff8c42"><h3>ArgoCD</h3><p data-i18n="plat.argo">One root Application watches argocd/ and every manifest there becomes a managed app, with automated prune and self-heal.</p><ul class="tags"><li>app-of-apps</li><li>sync waves</li></ul></li>
+            <li class="card" style="--cor:#3b82f6"><h3>Traefik + cert-manager</h3><p data-i18n="plat.tls">Traefik routes by hostname. cert-manager issues a Let's Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.</p><ul class="tags"><li>cert-manager v1.15.3</li></ul></li>
+            <li class="card" style="--cor:#a855f7"><h3>sealed-secrets</h3><p data-i18n="plat.sealed">Secrets are encrypted with the cluster key and committed as SealedSecrets, so the repository can stay public.</p><ul class="tags"><li>chart 2.19.1</li></ul></li>
+            <li class="card" style="--cor:#22c55e"><h3>Prometheus + Grafana</h3><p data-i18n="plat.metrics">Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capo Aberto.</p><ul class="tags"><li>kube-prometheus-stack 62.7.0</li></ul></li>
+            <li class="card" style="--cor:#06b6d4"><h3>Loki + Alloy</h3><p data-i18n="plat.logs">Alloy tails container logs from the Capo Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.</p><ul class="tags"><li>Loki 6.16.0</li><li>Alloy 0.12.5</li></ul></li>
+            <li class="card" style="--cor:#eab308"><h3 data-i18n="plat.backupsT">Nightly backups</h3><p data-i18n="plat.backups">A CronJob runs pg_dump at 03:00 UTC for the chesskernel and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.</p><ul class="tags"><li>Cloudflare R2</li></ul></li>
+            <li class="card" style="--cor:#14b8a6"><h3>WireGuard</h3><p data-i18n="plat.wg">A host-level hub on UDP 51820 for remote access. It is a split tunnel with no NAT and no default route, managed by idempotent scripts because ArgoCD cannot manage host state.</p><ul class="tags"><li>wg-quick</li><li>nftables</li></ul></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section reveal" id="operations" aria-labelledby="ops-h">
+        <div class="page">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="ops.eyebrow">Operations</p>
+            <h2 class="h2" id="ops-h" data-i18n="ops.title">Small node, real incidents, written down.</h2>
+            <p class="lede" data-i18n="ops.lead">Reliability work ends up in the bootstrap script or the runbook, so the next rebuild already knows about it.</p>
+          </div>
+          <ul class="card-grid ops-grid">
+            <li class="card" style="--cor:#ff4d00"><h3 data-i18n="ops.o1t">Host hardening</h3><p data-i18n="ops.o1d">The bootstrap script sets up 2 GB of swap with low swappiness, fail2ban, key-only SSH, and a firewall around the node-exporter port. It is idempotent, and SSH lockdown only applies once your key is present.</p></li>
+            <li class="card" style="--cor:#f59e0b"><h3 data-i18n="ops.o2t">inotify limits</h3><p data-i18n="ops.o2d">k3s, containerd and the kubelet exhausted Ubuntu's default of 128 inotify instances per user and left systemd-udevd unable to start. The bootstrap now sets 8192 instances and 524288 watches.</p></li>
+            <li class="card" style="--cor:#ef4444"><h3 data-i18n="ops.o3t">journald recovery</h3><p data-i18n="ops.o3d">An unattended upgrade can leave journald stopped, which blocks k3s on its log stream while every site refuses connections. The runbook lists the exact restart sequence.</p></li>
+            <li class="card" style="--cor:#22c55e"><h3 data-i18n="ops.o4t">Restore drills</h3><p data-i18n="ops.o4d">A backup that has never been restored is not a backup, so the runbook calls for a quarterly restore into a scratch database with row-count checks.</p></li>
+            <li class="card" style="--cor:#3b82f6"><h3 data-i18n="ops.o5t">Resource discipline</h3><p data-i18n="ops.o5d">The contributing rules require requests and limits on every container of a 2 vCPU / 8 GB node. The static sites run as non-root with the default seccomp profile.</p></li>
+            <li class="card" style="--cor:#a855f7"><h3 data-i18n="ops.o6t">Rebuild in 30 minutes</h3><p data-i18n="ops.o6d">One wildcard DNS record plus the bootstrap script turns a fresh VPS into the full platform. Thirty minutes end to end is the target in the runbook.</p></li>
+          </ul>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0f7a63" /><line x1="32" y1="25" x2="18" y2="46" stroke="#fff" stroke-width="3.2" stroke-linecap="round" /><line x1="32" y1="25" x2="46" y2="46" stroke="#fff" stroke-width="3.2" stroke-linecap="round" /><circle cx="18" cy="46" r="5.5" fill="#fff" /><circle cx="46" cy="46" r="5.5" fill="#fff" /><circle cx="32" cy="24" r="8.5" fill="#fff" /></svg>
-        <span data-i18n="footer.by">Built and operated by Mateus Elias</span>
+    <footer class="footer">
+      <div class="page footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="HomeLab">
+            <svg viewBox="0 0 64 64" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="#ff4d00" />
+              <g stroke="#0a0a0a" stroke-width="3.4" stroke-linecap="round"><line x1="32" y1="25" x2="18" y2="46" /><line x1="32" y1="25" x2="46" y2="46" /></g>
+              <g fill="#0a0a0a"><circle cx="18" cy="46" r="5.5" /><circle cx="46" cy="46" r="5.5" /><circle cx="32" cy="24" r="8.5" /></g>
+            </svg>
+            <span>HomeLab</span>
+          </a>
+          <p data-i18n="footer.by">Built and operated by Mateus Elias.</p>
+        </div>
+        <nav aria-labelledby="f-docs">
+          <h2 id="f-docs" data-i18n="footer.docs">Documentation</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/mateuseap/homelab" target="_blank" rel="noopener noreferrer" data-i18n="footer.repo">Repository</a></li>
+            <li><a href="https://github.com/mateuseap/homelab/blob/main/docs/architecture/overview.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.overview">Platform overview</a></li>
+            <li><a href="https://github.com/mateuseap/homelab/blob/main/docs/RUNBOOK.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.runbook">Runbook</a></li>
+            <li><a href="https://github.com/mateuseap/homelab/tree/main/docs/adr" target="_blank" rel="noopener noreferrer" data-i18n="footer.adr">Architecture decisions</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="f-more">
+          <h2 id="f-more" data-i18n="footer.more">More from me</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.mateuseap.com" target="_blank" rel="noopener noreferrer" data-i18n="footer.portfolio">Portfolio</a></li>
+            <li><a href="https://blog.mateuseap.com" target="_blank" rel="noopener noreferrer">Blog</a></li>
+            <li><a href="https://github.com/mateuseap" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </nav>
       </div>
-      <nav class="footer-links">
-        <a href="https://github.com/mateuseap/homelab/blob/main/docs/architecture/overview.md" target="_blank" rel="noopener" data-i18n="footer.docs">Docs</a>
-        <a href="https://mateuseap.github.io" target="_blank" rel="noopener" data-i18n="footer.portfolio">Portfolio</a>
-        <a href="https://blog.mateuseap.com" target="_blank" rel="noopener">Blog</a>
-        <a href="https://github.com/mateuseap" target="_blank" rel="noopener">GitHub</a>
-      </nav>
     </footer>
 
     <script src="/app.js" defer></script>
