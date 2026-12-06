@@ -135,11 +135,19 @@
       .catch(function () {});
   }
 
-  /* Reveal on scroll. Content stays visible without JS (see .js in CSS). */
+  /* Reveal on scroll, same rules as the rest of the family: threshold 0 with no negative margin,
+     elements already on screen or above it shown right away, and everything shown without
+     IntersectionObserver, under reduced motion, and before printing. Content stays visible without
+     JS (see .js in CSS). */
   function initReveal() {
     var els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
+    var showAll = function () {
       for (var i = 0; i < els.length; i++) els[i].classList.add("in");
+    };
+    window.addEventListener("beforeprint", showAll);
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window) || reduced) {
+      showAll();
       return;
     }
     var io = new IntersectionObserver(
@@ -151,9 +159,23 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0 }
     );
-    for (var j = 0; j < els.length; j++) io.observe(els[j]);
+    for (var j = 0; j < els.length; j++) {
+      var r = els[j].getBoundingClientRect();
+      if (r.bottom <= 0) {
+        els[j].classList.add("no-transition", "in");
+      } else if (r.top < window.innerHeight) {
+        els[j].classList.add("in");
+      } else {
+        io.observe(els[j]);
+      }
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        for (var k = 0; k < els.length; k++) els[k].classList.remove("no-transition");
+      });
+    });
   }
 
   /* Boot: stored language, else the browser language, else English. */

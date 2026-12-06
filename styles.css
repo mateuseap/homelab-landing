@@ -539,6 +539,10 @@ a {
   translate: none;
 }
 
+.js .reveal.no-transition {
+  transition: none;
+}
+
 /* ---------- cards ---------- */
 .card-grid {
   display: flex;
