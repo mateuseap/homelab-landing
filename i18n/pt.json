@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "HomeLab: um VPS, declarado no git",
-    "description": "Uma plataforma Kubernetes com GitOps rodando 14 apps em um único nó k3s de 1 vCPU / 4 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki e backups noturnos, tudo declarado em um repositório git."
+    "description": "Uma plataforma Kubernetes com GitOps rodando 14 apps em um único nó k3s de 2 vCPU / 8 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki e backups noturnos, tudo declarado em um repositório git."
   },
   "skip": "Pular para o conteúdo",
   "nav": {
@@ -20,7 +20,7 @@
   "hero": {
     "eyebrow": "GitOps no k3s",
     "title": "Um VPS, declarado no git.",
-    "lead": "Uma plataforma Kubernetes com GitOps rodando 14 apps em um único nó de 1 vCPU / 4 GB. Cada workload, certificado, segredo e job de backup é YAML em um repositório, e o ArgoCD mantém o cluster igual a ele.",
+    "lead": "Uma plataforma Kubernetes com GitOps rodando 14 apps em um único nó de 2 vCPU / 8 GB. Cada workload, certificado, segredo e job de backup é YAML em um repositório, e o ArgoCD mantém o cluster igual a ele.",
     "repo": "Ver o repositório",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -100,7 +100,7 @@
     "o4t": "Testes de restauração",
     "o4d": "Um backup que nunca foi restaurado não é um backup, então o runbook pede uma restauração trimestral em um banco temporário, com conferência de contagem de linhas.",
     "o5t": "Disciplina de recursos",
-    "o5d": "As regras de contribuição exigem requests e limits em todo container de um nó de 1 vCPU / 4 GB. Os sites estáticos rodam sem root e com o perfil seccomp padrão.",
+    "o5d": "As regras de contribuição exigem requests e limits em todo container de um nó de 2 vCPU / 8 GB. Os sites estáticos rodam sem root e com o perfil seccomp padrão.",
     "o6t": "Reconstrução em 30 minutos",
     "o6d": "Um registro DNS wildcard mais o script de bootstrap transformam um VPS novo na plataforma completa. Trinta minutos de ponta a ponta é a meta do runbook."
   },

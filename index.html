@@ -26,7 +26,7 @@
     </script>
 
     <title>HomeLab: one VPS, declared in git</title>
-    <meta name="description" content="A GitOps Kubernetes platform running 14 apps on a single 1 vCPU / 4 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository." />
+    <meta name="description" content="A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository." />
     <meta name="author" content="Mateus Elias" />
     <link rel="canonical" href="https://homelab.mateuseap.com/" />
 
@@ -60,7 +60,7 @@
         "@type": "WebSite",
         "name": "HomeLab",
         "url": "https://homelab.mateuseap.com/",
-        "description": "A GitOps Kubernetes platform running 14 apps on a single 1 vCPU / 4 GB k3s node, declared in one git repository.",
+        "description": "A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB k3s node, declared in one git repository.",
         "inLanguage": ["en", "pt-BR", "es"],
         "author": {
           "@type": "Person",
@@ -141,14 +141,14 @@
         <div class="page hero-inner">
           <p class="eyebrow" data-i18n="hero.eyebrow">GitOps on k3s</p>
           <h1 class="display" data-i18n="hero.title">One VPS, declared in git.</h1>
-          <p class="lede" data-i18n="hero.lead">A GitOps Kubernetes platform running 14 apps on a single 1 vCPU / 4 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.</p>
+          <p class="lede" data-i18n="hero.lead">A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.</p>
           <div class="hero-actions">
             <a class="btn btn-acc" href="https://github.com/mateuseap/homelab" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg><span data-i18n="hero.repo">View the repository</span></a>
             <a class="btn btn-glass" href="https://argo.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.argo">ArgoCD</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
             <a class="btn btn-glass" href="https://grafana.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.grafana">Grafana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </div>
           <ul class="stats">
-            <li><strong>1 vCPU / 4 GB</strong><span data-i18n="hero.s1">single k3s node</span></li>
+            <li><strong>2 vCPU / 8 GB</strong><span data-i18n="hero.s1">single k3s node</span></li>
             <li><strong>14</strong><span data-i18n="hero.s2">apps deployed</span></li>
             <li><strong>20</strong><span data-i18n="hero.s3">ArgoCD Applications</span></li>
             <li><strong>3</strong><span data-i18n="hero.s4">Grafana dashboards</span></li>
@@ -222,7 +222,7 @@
             <p class="lede" data-i18n="plat.lead">Six of the 20 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, monitoring, and the Loki and Alloy logging pair.</p>
           </div>
           <ul class="card-grid platform-grid">
-            <li class="card" style="--cor:#ff4d00"><h3>k3s</h3><p data-i18n="plat.k3s">A single node with the control plane and kubelet in one process. Traefik, CoreDNS and local-path storage come bundled.</p><ul class="tags"><li>1 vCPU / 4 GB</li></ul></li>
+            <li class="card" style="--cor:#ff4d00"><h3>k3s</h3><p data-i18n="plat.k3s">A single node with the control plane and kubelet in one process. Traefik, CoreDNS and local-path storage come bundled.</p><ul class="tags"><li>2 vCPU / 8 GB</li></ul></li>
             <li class="card" style="--cor:#ff8c42"><h3>ArgoCD</h3><p data-i18n="plat.argo">One root Application watches argocd/ and every manifest there becomes a managed app, with automated prune and self-heal.</p><ul class="tags"><li>app-of-apps</li><li>sync waves</li></ul></li>
             <li class="card" style="--cor:#3b82f6"><h3>Traefik + cert-manager</h3><p data-i18n="plat.tls">Traefik routes by hostname. cert-manager issues a Let's Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.</p><ul class="tags"><li>cert-manager v1.15.3</li></ul></li>
             <li class="card" style="--cor:#a855f7"><h3>sealed-secrets</h3><p data-i18n="plat.sealed">Secrets are encrypted with the cluster key and committed as SealedSecrets, so the repository can stay public.</p><ul class="tags"><li>chart 2.19.1</li></ul></li>
@@ -246,7 +246,7 @@
             <li class="card" style="--cor:#f59e0b"><h3 data-i18n="ops.o2t">inotify limits</h3><p data-i18n="ops.o2d">k3s, containerd and the kubelet exhausted Ubuntu's default of 128 inotify instances per user and left systemd-udevd unable to start. The bootstrap now sets 8192 instances and 524288 watches.</p></li>
             <li class="card" style="--cor:#ef4444"><h3 data-i18n="ops.o3t">journald recovery</h3><p data-i18n="ops.o3d">An unattended upgrade can leave journald stopped, which blocks k3s on its log stream while every site refuses connections. The runbook lists the exact restart sequence.</p></li>
             <li class="card" style="--cor:#22c55e"><h3 data-i18n="ops.o4t">Restore drills</h3><p data-i18n="ops.o4d">A backup that has never been restored is not a backup, so the runbook calls for a quarterly restore into a scratch database with row-count checks.</p></li>
-            <li class="card" style="--cor:#3b82f6"><h3 data-i18n="ops.o5t">Resource discipline</h3><p data-i18n="ops.o5d">The contributing rules require requests and limits on every container of a 1 vCPU / 4 GB node. The static sites run as non-root with the default seccomp profile.</p></li>
+            <li class="card" style="--cor:#3b82f6"><h3 data-i18n="ops.o5t">Resource discipline</h3><p data-i18n="ops.o5d">The contributing rules require requests and limits on every container of a 2 vCPU / 8 GB node. The static sites run as non-root with the default seccomp profile.</p></li>
             <li class="card" style="--cor:#a855f7"><h3 data-i18n="ops.o6t">Rebuild in 30 minutes</h3><p data-i18n="ops.o6d">One wildcard DNS record plus the bootstrap script turns a fresh VPS into the full platform. Thirty minutes end to end is the target in the runbook.</p></li>
           </ul>
         </div>

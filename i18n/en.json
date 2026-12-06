@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "HomeLab: one VPS, declared in git",
-    "description": "A GitOps Kubernetes platform running 14 apps on a single 1 vCPU / 4 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
+    "description": "A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
   },
   "skip": "Skip to content",
   "nav": {
@@ -20,7 +20,7 @@
   "hero": {
     "eyebrow": "GitOps on k3s",
     "title": "One VPS, declared in git.",
-    "lead": "A GitOps Kubernetes platform running 14 apps on a single 1 vCPU / 4 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
+    "lead": "A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
     "repo": "View the repository",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -100,7 +100,7 @@
     "o4t": "Restore drills",
     "o4d": "A backup that has never been restored is not a backup, so the runbook calls for a quarterly restore into a scratch database with row-count checks.",
     "o5t": "Resource discipline",
-    "o5d": "The contributing rules require requests and limits on every container of a 1 vCPU / 4 GB node. The static sites run as non-root with the default seccomp profile.",
+    "o5d": "The contributing rules require requests and limits on every container of a 2 vCPU / 8 GB node. The static sites run as non-root with the default seccomp profile.",
     "o6t": "Rebuild in 30 minutes",
     "o6d": "One wildcard DNS record plus the bootstrap script turns a fresh VPS into the full platform. Thirty minutes end to end is the target in the runbook."
   },

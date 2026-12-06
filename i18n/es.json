@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "HomeLab: un VPS, declarado en git",
-    "description": "Una plataforma Kubernetes con GitOps que ejecuta 14 apps en un único nodo k3s de 1 vCPU / 4 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki y backups nocturnos, todo declarado en un repositorio git."
+    "description": "Una plataforma Kubernetes con GitOps que ejecuta 14 apps en un único nodo k3s de 2 vCPU / 8 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki y backups nocturnos, todo declarado en un repositorio git."
   },
   "skip": "Saltar al contenido",
   "nav": {
@@ -20,7 +20,7 @@
   "hero": {
     "eyebrow": "GitOps en k3s",
     "title": "Un VPS, declarado en git.",
-    "lead": "Una plataforma Kubernetes con GitOps que ejecuta 14 apps en un único nodo de 1 vCPU / 4 GB. Cada workload, certificado, secreto y job de backup es YAML en un repositorio, y ArgoCD mantiene el clúster igual a él.",
+    "lead": "Una plataforma Kubernetes con GitOps que ejecuta 14 apps en un único nodo de 2 vCPU / 8 GB. Cada workload, certificado, secreto y job de backup es YAML en un repositorio, y ArgoCD mantiene el clúster igual a él.",
     "repo": "Ver el repositorio",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -100,7 +100,7 @@
     "o4t": "Simulacros de restauración",
     "o4d": "Un backup que nunca se restauró no es un backup, así que el runbook pide una restauración trimestral en una base temporal, con verificación del conteo de filas.",
     "o5t": "Disciplina de recursos",
-    "o5d": "Las reglas de contribución exigen requests y limits en cada contenedor de un nodo de 1 vCPU / 4 GB. Los sitios estáticos corren sin root y con el perfil seccomp por defecto.",
+    "o5d": "Las reglas de contribución exigen requests y limits en cada contenedor de un nodo de 2 vCPU / 8 GB. Los sitios estáticos corren sin root y con el perfil seccomp por defecto.",
     "o6t": "Reconstrucción en 30 minutos",
     "o6d": "Un registro DNS wildcard más el script de bootstrap convierten un VPS nuevo en la plataforma completa. Treinta minutos de punta a punta es la meta del runbook."
   },
