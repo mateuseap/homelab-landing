@@ -20,9 +20,9 @@ Vanilla static site, served by the HomeLab itself.
 
 ## What this is
 
-A single-page engineering showcase for the [HomeLab](https://github.com/mateuseap/homelab) platform, live at [homelab.mateuseap.com](https://homelab.mateuseap.com). It presents the infrastructure, technologies, services, monitoring, networking, and security of a GitOps Kubernetes platform running on one small VPS.
+A single-page engineering showcase for the [HomeLab](https://github.com/mateuseap/homelab) platform, live at [homelab.mateuseap.com](https://homelab.mateuseap.com). It presents the deploy loop, the architecture, the 14 apps running today, the platform layers (k3s, ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki, Alloy, nightly backups to Cloudflare R2, WireGuard), and the operations notes behind them.
 
-It is a plain HTML, CSS, and JavaScript site with no build step and no framework. Internationalization (English, Brazilian Portuguese, Spanish) is a small set of JSON files swapped at runtime; light and dark themes are CSS custom properties toggled on the root element.
+It is a plain HTML, CSS, and JavaScript site with no build step and no framework. Internationalization (English, Brazilian Portuguese, Spanish) is a small set of JSON files swapped at runtime; light and dark themes are CSS custom properties toggled on the root element. The design shares its tokens with mateuseap.com, the blog and Origin Labs: a header that turns into a glass pill on scroll, pill buttons, glass cards and soft page lights.
 
 ## Hosting
 
@@ -39,11 +39,18 @@ python3 -m http.server 8080
 
 | Path | What |
 |------|------|
-| index.html | The page, with data-i18n keys on translatable nodes |
+| index.html | The page, with data-i18n keys on translatable nodes, SEO tags and JSON-LD |
 | styles.css | Design tokens, light and dark themes, responsive layout |
-| app.js | Theme toggle, language switch, scroll reveals, diagram and tech grid |
+| app.js | Theme toggle, language switch, glass header, scroll reveals, inline diagram |
 | i18n/ | en.json, pt.json, es.json |
+| architecture.svg | The architecture diagram, themed by the page |
+| favicon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, og-image.png, manifest.webmanifest | Brand icons and social image |
+| robots.txt, sitemap.xml | Crawler files |
 | Dockerfile, docker/nginx.conf | The nginx image |
+
+## Keeping facts current
+
+The counts and versions on the page (14 apps, 20 ArgoCD Applications, 3 Grafana dashboards, chart versions) come from the HomeLab repository. Update them together with the translations when that repository changes.
 
 ## Learn more
 

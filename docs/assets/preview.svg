@@ -1,40 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-label="HomeLab Landing: one node running multiple apps">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-label="HomeLab Landing: one VPS, declared in git">
   <defs>
-    <radialGradient id="glow" cx="50%" cy="42%" r="60%">
-      <stop offset="0%" stop-color="#0f7a63" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#0f7a63" stop-opacity="0"/>
+    <radialGradient id="a" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#ff4d00" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ff4d00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx="100%" cy="85%" r="55%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
     </radialGradient>
   </defs>
+  <rect width="720" height="360" fill="#0a0a0a"/>
+  <rect width="720" height="360" fill="url(#a)"/>
+  <rect width="720" height="360" fill="url(#b)"/>
 
-  <rect width="720" height="360" fill="#f7f9f8"/>
-  <rect width="720" height="360" fill="url(#glow)"/>
-
-  <!-- faint orbiting node grid, abstract infrastructure motif -->
-  <g stroke="#dfe7e3" stroke-width="1.4" fill="none">
-    <circle cx="360" cy="150" r="110"/>
-    <circle cx="360" cy="150" r="150"/>
+  <!-- glass header pill -->
+  <rect x="150" y="18" width="420" height="40" rx="20" fill="#121212" fill-opacity="0.8" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g transform="translate(166,25)">
+    <rect width="26" height="26" rx="6" fill="#ff4d00"/>
+    <g stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"><line x1="13" y1="10.2" x2="7.3" y2="18.8"/><line x1="13" y1="10.2" x2="18.7" y2="18.8"/></g>
+    <g fill="#0a0a0a"><circle cx="7.3" cy="18.8" r="2.2"/><circle cx="18.7" cy="18.8" r="2.2"/><circle cx="13" cy="9.8" r="3.5"/></g>
   </g>
-  <g fill="#5ba3b0" opacity="0.55">
-    <circle cx="360" cy="40" r="3.5"/>
-    <circle cx="250" cy="72" r="3.5"/>
-    <circle cx="470" cy="72" r="3.5"/>
-    <circle cx="210" cy="150" r="3.5"/>
-    <circle cx="510" cy="150" r="3.5"/>
-    <circle cx="250" cy="228" r="3.5"/>
-    <circle cx="470" cy="228" r="3.5"/>
-    <circle cx="360" cy="260" r="3.5"/>
+  <text x="202" y="43" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#fafafa">HomeLab</text>
+  <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b8b8b8">
+    <text x="292" y="43">Deploy loop</text><text x="368" y="43">Architecture</text><text x="450" y="43">Apps</text><text x="492" y="43">Platform</text>
   </g>
+  <rect x="534" y="26" width="24" height="24" rx="12" fill="#c2410c"/>
+  <text x="546" y="42" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#ffffff">EN</text>
 
-  <!-- the real brand mark, scaled up: one node running multiple apps -->
-  <g transform="translate(300,90)">
-    <rect width="120" height="120" rx="28" fill="#0f7a63"/>
-    <line x1="60" y1="47" x2="34" y2="86" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-    <line x1="60" y1="47" x2="86" y2="86" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="34" cy="86" r="10.5" fill="#ffffff"/>
-    <circle cx="86" cy="86" r="10.5" fill="#ffffff"/>
-    <circle cx="60" cy="45" r="16" fill="#ffffff"/>
+  <text x="360" y="128" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#ff8c42">GitOps on k3s</text>
+  <text x="360" y="184" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="54" font-weight="500" letter-spacing="-2" fill="#fafafa">One VPS, declared in git.</text>
+
+  <rect x="226" y="212" width="150" height="40" rx="20" fill="#c2410c"/>
+  <text x="301" y="237" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" fill="#ffffff">View the repository</text>
+  <rect x="388" y="212" width="106" height="40" rx="20" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="441" y="237" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" fill="#fafafa">ArgoCD</text>
+
+  <g font-family="Inter, system-ui, sans-serif" text-anchor="middle">
+    <rect x="130" y="282" width="110" height="52" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+    <text x="185" y="304" font-size="15" font-weight="500" fill="#fafafa">2 vCPU / 8 GB</text><text x="185" y="321" font-size="11" fill="#b8b8b8">single k3s node</text>
+    <rect x="252" y="282" width="110" height="52" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+    <text x="307" y="304" font-size="15" font-weight="500" fill="#fafafa">14</text><text x="307" y="321" font-size="11" fill="#b8b8b8">apps deployed</text>
+    <rect x="374" y="282" width="110" height="52" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+    <text x="429" y="304" font-size="15" font-weight="500" fill="#fafafa">20</text><text x="429" y="321" font-size="11" fill="#b8b8b8">ArgoCD Applications</text>
+    <rect x="496" y="282" width="110" height="52" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+    <text x="551" y="304" font-size="15" font-weight="500" fill="#fafafa">3</text><text x="551" y="321" font-size="11" fill="#b8b8b8">Grafana dashboards</text>
   </g>
-
-  <text x="360" y="272" font-family="Geist, system-ui, sans-serif" font-size="34" font-weight="700" fill="#131d1a" text-anchor="middle">HomeLab</text>
-  <text x="360" y="300" font-family="Geist Mono, ui-monospace, monospace" font-size="14" letter-spacing="1" fill="#5c6b66" text-anchor="middle">ONE VPS &#183; DECLARED IN GIT</text>
 </svg>
