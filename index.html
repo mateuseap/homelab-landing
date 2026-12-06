@@ -181,7 +181,38 @@
           </div>
           <figure class="diagram">
             <div class="diagram-scroll" id="diagram" role="region" tabindex="0" data-i18n-attr="aria-label:arch.alt" aria-label="HomeLab architecture diagram">
-              <img src="/architecture.svg" alt="HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 14 apps and a backup CronJob that writes to Cloudflare R2." width="1000" height="600" decoding="async" />
+              <img src="/architecture.svg" alt="HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 14 apps and a backup CronJob that writes to Cloudflare R2." width="1000" height="600" loading="lazy" decoding="async" />
+            </div>
+            <div class="arch-stack" role="group" data-i18n-attr="aria-label:arch.stackLabel" aria-label="HomeLab architecture, stacked">
+              <ol class="arch-flow">
+                <li class="arch-node"><strong>GitHub</strong><span>mateuseap/homelab</span></li>
+                <li class="arch-link" aria-hidden="true"><span data-i18n="arch.poll">polls</span></li>
+                <li class="arch-node arch-accent"><strong>ArgoCD</strong><span>root app-of-apps</span></li>
+                <li class="arch-link" aria-hidden="true"><span data-i18n="arch.sync">reconciles</span></li>
+                <li class="arch-zone">
+                  <p class="arch-zone-title">k3s node · 2 vCPU / 8 GB</p>
+                  <ul class="arch-grid">
+                    <li class="arch-node"><strong>Traefik</strong><span>TLS · routes by hostname</span></li>
+                    <li class="arch-node"><strong>cert-manager</strong><span>Let’s Encrypt, HTTP-01</span></li>
+                    <li class="arch-node arch-wide"><strong>14 apps (apps/)</strong><span>ChessKernel · PixelHub + LiveKit · Mixtape · Gabarito · Sotto · 9Router · TCC · Origin Labs · Capo Aberto (production + staging) · Bichos · Testemunha · Featherweight Java · HomeLab</span></li>
+                    <li class="arch-node"><strong>Postgres + Redis</strong><span>ChessKernel, Capo Aberto staging</span></li>
+                    <li class="arch-node"><strong>Backup CronJob</strong><span>pg_dump · 03:00 UTC</span></li>
+                    <li class="arch-node"><strong>sealed-secrets</strong><span>decrypts in-cluster</span></li>
+                    <li class="arch-node"><strong>Prometheus</strong><span>+ Grafana</span></li>
+                    <li class="arch-node"><strong>Loki + Alloy</strong><span>72 h of logs</span></li>
+                    <li class="arch-node arch-wide arch-host"><strong>Host</strong><span>swap · fail2ban · key-only SSH · inotify limits · WireGuard hub</span></li>
+                  </ul>
+                </li>
+                <li class="arch-link" aria-hidden="true"><span data-i18n="arch.around">around the node</span></li>
+                <li class="arch-zone arch-outer">
+                  <ul class="arch-grid">
+                    <li class="arch-node"><strong>Browsers</strong><span>*.lab + own domains · HTTPS</span></li>
+                    <li class="arch-node"><strong>Let’s Encrypt</strong><span>certificates</span></li>
+                    <li class="arch-node"><strong>GHCR</strong><span>container images</span></li>
+                    <li class="arch-node"><strong>Cloudflare R2</strong><span>14-day backups</span></li>
+                  </ul>
+                </li>
+              </ol>
             </div>
           </figure>
         </div>

@@ -144,9 +144,49 @@ a {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(60% 45% at 50% 0%, var(--light-a), transparent 70%),
-    radial-gradient(45% 40% at 100% 70%, var(--light-b), transparent 70%),
-    radial-gradient(40% 40% at 0% 100%, var(--light-c), transparent 70%);
+  /* Eased stops sized in vmax: each light reaches fully transparent inside its own box. */
+  background: radial-gradient(
+      ellipse 60vmax 42vmax at 50% -4%,
+      color-mix(in srgb, var(--light-a) 100%, transparent),
+      color-mix(in srgb, var(--light-a) 74%, transparent) 8%,
+      color-mix(in srgb, var(--light-a) 54%, transparent) 16%,
+      color-mix(in srgb, var(--light-a) 38%, transparent) 25%,
+      color-mix(in srgb, var(--light-a) 28%, transparent) 34%,
+      color-mix(in srgb, var(--light-a) 19%, transparent) 44%,
+      color-mix(in srgb, var(--light-a) 13%, transparent) 55%,
+      color-mix(in srgb, var(--light-a) 8%, transparent) 66%,
+      color-mix(in srgb, var(--light-a) 4%, transparent) 77%,
+      color-mix(in srgb, var(--light-a) 1%, transparent) 88%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 45vmax 38vmax at 102% 72%,
+      color-mix(in srgb, var(--light-b) 100%, transparent),
+      color-mix(in srgb, var(--light-b) 74%, transparent) 8%,
+      color-mix(in srgb, var(--light-b) 54%, transparent) 16%,
+      color-mix(in srgb, var(--light-b) 38%, transparent) 25%,
+      color-mix(in srgb, var(--light-b) 28%, transparent) 34%,
+      color-mix(in srgb, var(--light-b) 19%, transparent) 44%,
+      color-mix(in srgb, var(--light-b) 13%, transparent) 55%,
+      color-mix(in srgb, var(--light-b) 8%, transparent) 66%,
+      color-mix(in srgb, var(--light-b) 4%, transparent) 77%,
+      color-mix(in srgb, var(--light-b) 1%, transparent) 88%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 42vmax 38vmax at -2% 102%,
+      color-mix(in srgb, var(--light-c) 100%, transparent),
+      color-mix(in srgb, var(--light-c) 74%, transparent) 8%,
+      color-mix(in srgb, var(--light-c) 54%, transparent) 16%,
+      color-mix(in srgb, var(--light-c) 38%, transparent) 25%,
+      color-mix(in srgb, var(--light-c) 28%, transparent) 34%,
+      color-mix(in srgb, var(--light-c) 19%, transparent) 44%,
+      color-mix(in srgb, var(--light-c) 13%, transparent) 55%,
+      color-mix(in srgb, var(--light-c) 8%, transparent) 66%,
+      color-mix(in srgb, var(--light-c) 4%, transparent) 77%,
+      color-mix(in srgb, var(--light-c) 1%, transparent) 88%,
+      transparent 100%
+    );
 }
 
 .page {
@@ -699,12 +739,146 @@ a {
   overflow-x: auto;
 }
 
+.arch-stack {
+  display: none;
+}
+
 .diagram-scroll > svg,
 .diagram-scroll > img {
   width: 100%;
   min-width: 760px;
   height: auto;
   aspect-ratio: 1000 / 600;
+}
+
+/* ---------- stacked architecture (replaces the wide SVG on small screens) ---------- */
+@media (max-width: 860px) {
+  .diagram-scroll {
+    display: none;
+  }
+
+  .arch-stack {
+    display: block;
+  }
+}
+
+.arch-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.arch-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+}
+
+.arch-node strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.arch-node span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.arch-accent {
+  background: var(--accent-fill);
+  box-shadow: var(--shadow-accent);
+}
+
+.arch-accent strong,
+.arch-accent span {
+  color: var(--on-accent);
+}
+
+.arch-host {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed var(--border-strong);
+}
+
+.arch-zone {
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+.arch-outer {
+  background: transparent;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.arch-zone-title {
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.arch-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .arch-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .arch-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* connector: a short line with an arrowhead and a label */
+.arch-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+}
+
+.arch-link::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 10px 50%;
+  width: 0;
+  border-left: 1.5px solid var(--accent-text);
+}
+
+.arch-link::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  translate: -50% 0;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--accent-text);
+  border-bottom: 0;
+}
+
+.arch-link span {
+  position: absolute;
+  left: calc(50% + 14px);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 /* ---------- footer ---------- */
@@ -761,6 +935,114 @@ a {
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* ---------- phones and small tablets (v4 mobile rules) ---------- */
+@media (max-width: 960px) {
+  .topbar-inner {
+    height: 64px;
+  }
+
+  .topbar.is-scrolled .topbar-inner {
+    height: 56px;
+  }
+
+  .brand {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .lang-switch button {
+    min-width: 44px;
+    height: 44px;
+  }
+
+  .topbar .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer-links a {
+    min-height: 44px;
+  }
+
+  /* host links get a 44px hit area without growing the card */
+  .host {
+    padding-block: 12px;
+    margin-block: -8px -12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 104px 0 56px;
+  }
+
+  .hero-inner {
+    gap: 24px;
+  }
+
+  .display {
+    font-size: clamp(36px, 11.5vw, 48px);
+  }
+
+  .hero .lede {
+    font-size: 18px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .hero-actions .btn-acc {
+    grid-column: 1 / -1;
+  }
+
+  .stats {
+    margin-top: 12px;
+  }
+
+  .stats li {
+    padding: 16px 10px;
+    text-align: center;
+  }
+
+  .stats strong {
+    font-size: 20px;
+    text-wrap: balance;
+  }
+
+  .section-head {
+    margin-bottom: 32px;
+  }
+
+  .section-head .lede {
+    font-size: 17px;
+    text-wrap: pretty;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .footer {
+    padding-block: 40px 32px;
+  }
+
+  .footer-grid {
+    gap: 32px;
+  }
 }
 
 /* Respect users who prefer reduced motion. */

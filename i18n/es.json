@@ -47,7 +47,11 @@
     "title": "Un nodo, cada capa en git.",
     "lead": "Traefik termina el TLS y enruta por hostname, cert-manager emite certificados, sealed-secrets descifra lo que es seguro commitear y un job nocturno envía dumps de la base de datos a Cloudflare R2.",
     "alt": "Diagrama de la arquitectura de HomeLab",
-    "imgAlt": "Arquitectura de HomeLab: GitHub alimenta a ArgoCD, que reconcilia un único nodo k3s con Traefik, cert-manager, sealed-secrets, monitoreo, logs, 14 apps y un CronJob de backup que escribe en Cloudflare R2."
+    "imgAlt": "Arquitectura de HomeLab: GitHub alimenta a ArgoCD, que reconcilia un único nodo k3s con Traefik, cert-manager, sealed-secrets, monitoreo, logs, 14 apps y un CronJob de backup que escribe en Cloudflare R2.",
+    "poll": "consulta",
+    "sync": "reconcilia",
+    "around": "alrededor del nodo",
+    "stackLabel": "Arquitectura de HomeLab en lista"
   },
   "apps": {
     "eyebrow": "Aplicaciones",
