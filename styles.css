@@ -1,6 +1,6 @@
 /*
   HomeLab landing. The design system (tokens, base styles, buttons, header, cards, tags, stats,
-  footer, page lights, reveal) comes from Halora v0.1.0, loaded from the CDN in index.html.
+  footer, page lights, reveal) comes from Halora v0.2.0, loaded from the CDN in index.html.
   This file only holds what is specific to this page: the hero, the deploy steps, the architecture
   diagram and its stacked version, and a few small layout touches.
 */
@@ -45,7 +45,7 @@
   }
 }
 
-/* Four compact tiles. Halora gap: .ha-stat only has the large numeral size, so the value is sized here. */
+/* Four compact tiles (.ha-stat--compact). The values here are short phrases, so they stay at body size. */
 .stats {
   grid-template-columns: repeat(4, 1fr);
   width: 100%;
@@ -53,12 +53,6 @@
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
-}
-
-.stats .ha-stat {
-  gap: 2px;
-  padding: 18px 12px;
-  border-radius: 20px;
 }
 
 .stats .ha-stat__value {
@@ -107,7 +101,8 @@
   color: inherit;
 }
 
-/* Halora gap: no centered card grid, so the platform cards (8, a partial last row) center here. */
+/* .ha-card-grid--center only centers whole tracks, not a partial last row, so the 8 platform cards
+   (3 + 3 + 2) keep this flex layout. */
 .platform-grid {
   display: flex;
   flex-wrap: wrap;
@@ -338,26 +333,5 @@
   .stats .ha-stat__value {
     font-size: 20px;
     text-wrap: balance;
-  }
-}
-
-/* ---------- Halora gaps, local until fixed upstream ---------- */
-/* Halora gap: `.ha-theme-toggle svg { display: block }` outranks the hidden state of the sun and moon,
-   so both icons show. Restore the intended rule: moon in light, sun in dark. */
-.ha-theme-toggle .ha-theme-toggle__sun,
-.ha-theme-toggle .ha-theme-toggle__moon {
-  display: none;
-}
-
-[data-theme="dark"] .ha-theme-toggle .ha-theme-toggle__sun,
-[data-theme="light"] .ha-theme-toggle .ha-theme-toggle__moon {
-  display: block;
-}
-
-/* Halora gap: the brand name ellipsizes at 320px next to the language switch. The logo alone
-   (the link keeps its aria-label) is what the page showed on phones before. */
-@media (max-width: 420px) {
-  .ha-header .ha-brand__name {
-    display: none;
   }
 }
