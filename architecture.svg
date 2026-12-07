@@ -30,9 +30,9 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 <text class="t-node" x="282" y="168">15 apps (apps/)</text>
 <text class="apps-t" x="282" y="196">ChessKernel · PixelHub + LiveKit · Mixtape · Gabarito</text>
 <text class="apps-t" x="282" y="222">Sotto · 9Router · TCC · Origin Labs · Halora</text>
-<text class="apps-t" x="282" y="248">Capo Aberto (production + staging)</text>
+<text class="apps-t" x="282" y="248">Capô Aberto (production + staging)</text>
 <text class="apps-t" x="282" y="274">Bichos · Testemunha · Featherweight Java · HomeLab</text>
-<rect class="node" x="262" y="334" width="230" height="56" rx="14"/><text class="t-node" x="377" y="359" text-anchor="middle">Postgres + Redis</text><text class="s-node" x="377" y="378" text-anchor="middle">ChessKernel, Capo Aberto staging</text>
+<rect class="node" x="262" y="334" width="230" height="56" rx="14"/><text class="t-node" x="377" y="359" text-anchor="middle">Postgres + Redis</text><text class="s-node" x="377" y="378" text-anchor="middle">ChessKernel, Capô Aberto staging</text>
 <rect class="node" x="518" y="334" width="230" height="56" rx="14"/><text class="t-node" x="633" y="359" text-anchor="middle">Backup CronJob</text><text class="s-node" x="633" y="378" text-anchor="middle">pg_dump · 03:00 UTC</text>
 <rect class="node" x="262" y="410" width="150" height="56" rx="14"/><text class="t-node" x="337" y="435" text-anchor="middle">sealed-secrets</text><text class="s-node" x="337" y="454" text-anchor="middle">decrypts in-cluster</text>
 <rect class="node" x="430" y="410" width="150" height="56" rx="14"/><text class="t-node" x="505" y="435" text-anchor="middle">Prometheus</text><text class="s-node" x="505" y="454" text-anchor="middle">+ Grafana</text>

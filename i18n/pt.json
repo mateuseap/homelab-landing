@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "HomeLab: um VPS, declarado no git",
+    "title": "HomeLab: uma VPS, declarada no git",
     "description": "Uma plataforma Kubernetes com GitOps rodando 15 apps em um único nó k3s de 2 vCPU / 8 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki e backups noturnos, tudo declarado em um repositório git."
   },
   "skip": "Pular para o conteúdo",
@@ -19,8 +19,8 @@
   },
   "hero": {
     "eyebrow": "GitOps no k3s",
-    "title": "Um VPS, declarado no git.",
-    "lead": "Uma plataforma Kubernetes com GitOps rodando 15 apps em um único nó de 2 vCPU / 8 GB. Cada workload, certificado, segredo e job de backup é YAML em um repositório, e o ArgoCD mantém o cluster igual a ele.",
+    "title": "Uma VPS, declarada no git.",
+    "lead": "Uma plataforma Kubernetes com GitOps rodando 15 apps em um único nó de 2 vCPU / 8 GB. Cada workload, certificado, segredo e job de backup é YAML em um repositório, e o ArgoCD mantém o cluster alinhado com ele.",
     "repo": "Ver o repositório",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -34,7 +34,7 @@
     "title": "Um merge na main é o deploy.",
     "lead": "Não existe etapa de deploy separada nem cluster de staging. O repositório é a fonte da verdade e o ArgoCD faz o resto.",
     "s1t": "Branch a partir da develop",
-    "s1d": "As mudanças começam em uma branch curta e chegam à develop por pull request, com Conventional Commits.",
+    "s1d": "As mudanças começam em uma branch de curta duração e chegam à develop por pull request, com Conventional Commits.",
     "s2t": "Release para a main",
     "s2d": "Um pull request develop para main entrega um lote. A main é produção e a develop é a linha de staging.",
     "s3t": "O ArgoCD reconcilia",
@@ -56,7 +56,7 @@
   "apps": {
     "eyebrow": "Aplicações",
     "title": "15 apps, uma pasta cada.",
-    "lead": "Cada app vive em apps/ com um manifesto Application em argocd/. Capo Aberto em produção e staging contam como dois.",
+    "lead": "Cada app vive em apps/ com um manifesto Application em argocd/. Capô Aberto em produção e staging contam como dois.",
     "chess": "Uma plataforma de xadrez com cliente web, servidor de partidas, Postgres e Redis. A seção do dashboard acompanha partidas ativas, jogadores conectados e carga do Stockfish.",
     "pixel": "Um mundo 2D estilo Gather com chat e voz por proximidade. A sinalização passa pelo Traefik, e a mídia WebRTC vai direto ao nó em UDP 7882 e TCP 7881.",
     "mixtape": "Uma biblioteca aberta de equipamentos de som 3D interativos, como um player de MP3 e um CD player, com um volume persistente de 5 GiB.",
@@ -77,7 +77,7 @@
     "pinned": "Imagem fixada",
     "static": "Estático",
     "retired": "Aposentados: o Forja-Mundo foi removido e o Faz Aí foi renomeado para Bichos.",
-    "capostaging": "Um ambiente de staging separado do Capo Aberto, com banco, sealed secrets e network policy próprios."
+    "capostaging": "Um ambiente de staging separado do Capô Aberto, com banco, sealed secrets e network policy próprios."
   },
   "plat": {
     "eyebrow": "Plataforma",
@@ -85,10 +85,10 @@
     "lead": "Seis das 21 Applications do ArgoCD são plataforma: cert-manager, sealed-secrets, configuração do cluster, monitoramento e o par de logs Loki e Alloy.",
     "k3s": "Um único nó com plano de controle e kubelet em um só processo. Traefik, CoreDNS e armazenamento local-path vêm embutidos.",
     "argo": "Uma Application raiz observa argocd/ e cada manifesto ali vira um app gerenciado, com prune e self-heal automáticos.",
-    "tls": "O Traefik roteia por hostname. O cert-manager emite um certificado Let's Encrypt por host via HTTP-01, e um registro wildcard cobre todos os hosts *.lab.",
+    "tls": "O Traefik roteia por hostname. O cert-manager emite um certificado Let’s Encrypt por host via HTTP-01, e um registro wildcard cobre todos os hosts *.lab.",
     "sealed": "Os segredos são cifrados com a chave do cluster e commitados como SealedSecrets, então o repositório pode ficar público.",
-    "metrics": "Coleta a cada 60 segundos, com 5 dias de retenção e Alertmanager desligado, ajustado para uma vCPU. Três dashboards cobrem a plataforma e o Capo Aberto.",
-    "logs": "O Alloy lê os logs dos containers dos namespaces do Capo Aberto, monitoring, logging e ArgoCD e envia a um Loki single-binary com 72 horas de retenção.",
+    "metrics": "Coleta a cada 60 segundos, com 5 dias de retenção e Alertmanager desligado, ajustado para uma vCPU. Três dashboards cobrem a plataforma e o Capô Aberto.",
+    "logs": "O Alloy lê os logs dos containers dos namespaces do Capô Aberto, monitoring, logging e ArgoCD e envia a um Loki single-binary com 72 horas de retenção.",
     "backups": "Um CronJob roda pg_dump às 03:00 UTC nos bancos chesskernel e capoaberto_staging e envia ao Cloudflare R2. Por banco, mantém no máximo 14 dumps por 14 dias, sob um limite de tamanho que protege o plano gratuito.",
     "backupsT": "Backups noturnos",
     "wg": "Um hub no host, em UDP 51820, para acesso remoto. É um split tunnel sem NAT e sem rota padrão, gerenciado por scripts idempotentes porque o ArgoCD não gerencia o estado do host."
@@ -100,7 +100,7 @@
     "o1t": "Hardening do host",
     "o1d": "O script de bootstrap configura 2 GB de swap com swappiness baixo, fail2ban, SSH só com chave e um firewall na porta do node-exporter. É idempotente, e o bloqueio do SSH só vale depois que sua chave estiver presente.",
     "o2t": "Limites do inotify",
-    "o2d": "k3s, containerd e kubelet esgotaram as 128 instâncias de inotify por usuário do Ubuntu e deixaram o systemd-udevd sem conseguir iniciar. O bootstrap agora define 8192 instâncias e 524288 watches.",
+    "o2d": "k3s, containerd e kubelet esgotaram o padrão de 128 instâncias de inotify por usuário do Ubuntu e deixaram o systemd-udevd sem conseguir iniciar. O bootstrap agora define 8192 instâncias e 524288 watches.",
     "o3t": "Recuperação do journald",
     "o3d": "Uma atualização automática pode deixar o journald parado, o que bloqueia o k3s no stream de logs enquanto todos os sites recusam conexões. O runbook traz a sequência exata de reinício.",
     "o4t": "Testes de restauração",
@@ -108,7 +108,7 @@
     "o5t": "Disciplina de recursos",
     "o5d": "As regras de contribuição exigem requests e limits em todo container de um nó de 2 vCPU / 8 GB. Os sites estáticos rodam sem root e com o perfil seccomp padrão.",
     "o6t": "Reconstrução em 30 minutos",
-    "o6d": "Um registro DNS wildcard mais o script de bootstrap transformam um VPS novo na plataforma completa. Trinta minutos de ponta a ponta é a meta do runbook."
+    "o6d": "Um registro DNS wildcard mais o script de bootstrap transformam uma VPS nova na plataforma completa. Trinta minutos de ponta a ponta é a meta do runbook."
   },
   "footer": {
     "by": "Criado e operado por Mateus Elias.",
