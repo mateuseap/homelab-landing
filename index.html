@@ -78,17 +78,17 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
     />
-    <!-- Halora v0.1.0 from the versioned CDN. The paths are immutable, so the hashes are stable. -->
+    <!-- Halora v0.2.0 from the versioned CDN. The paths are immutable, so the hashes are stable. -->
     <link
       rel="stylesheet"
-      href="https://designsystem.lab.mateuseap.com/cdn/halora@0.1.0/halora.min.css"
-      integrity="sha384-bodf5WdtOwV/s5SiNkWJhBdOyU+8GEuayPNS1xMq9+d1+kFZgSoa8HuzkefLA1t8"
+      href="https://designsystem.lab.mateuseap.com/cdn/halora@0.2.0/halora.min.css"
+      integrity="sha384-HndFxR9zCOs81HrvftOuy3ay4xlyosH7AqeMdi+RU2g6WhfnKmkChCvDrYxT3+Z1"
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="/styles.css" />
     <script
-      src="https://designsystem.lab.mateuseap.com/cdn/halora@0.1.0/halora.iife.js"
-      integrity="sha384-TYkqJRbK8EmB4VxVBRdNkECxlVN3pB7U2oEolndjxxlEkhdIL82wqaA/3/ZQ2U0H"
+      src="https://designsystem.lab.mateuseap.com/cdn/halora@0.2.0/halora.iife.js"
+      integrity="sha384-x3TNNdCwCoC8a8q/QdaQ24rc6I0ihULmHr+zxBvOvxMoaBdtyepEW5OhXwg0TuBL"
       crossorigin="anonymous"
       defer
     ></script>
@@ -97,7 +97,7 @@
     <div class="ha-page-lights" aria-hidden="true"></div>
     <a class="ha-skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-    <header class="ha-header" id="topbar">
+    <header class="ha-header ha-header--compact-brand" id="topbar">
       <div class="ha-header__bar">
         <a class="ha-brand" href="#top" aria-label="HomeLab">
           <svg viewBox="0 0 64 64" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -130,10 +130,10 @@
             <button type="button" class="ha-segmented__item" data-lang="es" aria-pressed="false" aria-label="ES Español" title="Español">ES</button>
           </div>
           <button id="theme-toggle" class="ha-icon-button ha-icon-button--sm ha-theme-toggle" data-ha-theme-toggle type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
-            <svg class="ha-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <span class="ha-theme-toggle__moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79" />
-            </svg>
-            <svg class="ha-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            </svg></span>
+            <span class="ha-theme-toggle__sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="5" />
               <line x1="12" y1="1" x2="12" y2="3" />
               <line x1="12" y1="21" x2="12" y2="23" />
@@ -143,7 +143,7 @@
               <line x1="21" y1="12" x2="23" y2="12" />
               <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            </svg>
+            </svg></span>
           </button>
         </div>
       </div>
@@ -161,10 +161,10 @@
             <a class="ha-button ha-button--secondary" href="https://grafana.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.grafana">Grafana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </div>
           <ul class="ha-stat-grid stats">
-            <li class="ha-stat"><strong class="ha-stat__value">2 vCPU / 8 GB</strong><span class="ha-stat__label" data-i18n="hero.s1">single k3s node</span></li>
-            <li class="ha-stat"><strong class="ha-stat__value">15</strong><span class="ha-stat__label" data-i18n="hero.s2">apps deployed</span></li>
-            <li class="ha-stat"><strong class="ha-stat__value">21</strong><span class="ha-stat__label" data-i18n="hero.s3">ArgoCD Applications</span></li>
-            <li class="ha-stat"><strong class="ha-stat__value">3</strong><span class="ha-stat__label" data-i18n="hero.s4">Grafana dashboards</span></li>
+            <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">2 vCPU / 8 GB</strong><span class="ha-stat__label" data-i18n="hero.s1">single k3s node</span></li>
+            <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">15</strong><span class="ha-stat__label" data-i18n="hero.s2">apps deployed</span></li>
+            <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">21</strong><span class="ha-stat__label" data-i18n="hero.s3">ArgoCD Applications</span></li>
+            <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">3</strong><span class="ha-stat__label" data-i18n="hero.s4">Grafana dashboards</span></li>
           </ul>
         </div>
       </section>
