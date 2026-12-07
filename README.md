@@ -20,9 +20,9 @@ Vanilla static site, served by the HomeLab itself.
 
 ## What this is
 
-A single-page engineering showcase for the [HomeLab](https://github.com/mateuseap/homelab) platform, live at [homelab.mateuseap.com](https://homelab.mateuseap.com). It presents the deploy loop, the architecture, the 14 apps running today, the platform layers (k3s, ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki, Alloy, nightly backups to Cloudflare R2, WireGuard), and the operations notes behind them.
+A single-page engineering showcase for the [HomeLab](https://github.com/mateuseap/homelab) platform, live at [homelab.mateuseap.com](https://homelab.mateuseap.com). It presents the deploy loop, the architecture, the 15 apps running today, the platform layers (k3s, ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki, Alloy, nightly backups to Cloudflare R2, WireGuard), and the operations notes behind them.
 
-It is a plain HTML, CSS, and JavaScript site with no build step and no framework. Internationalization (English, Brazilian Portuguese, Spanish) is a small set of JSON files swapped at runtime; light and dark themes are CSS custom properties toggled on the root element. The design shares its tokens with mateuseap.com, the blog and Origin Labs: a header that turns into a glass pill on scroll, pill buttons, glass cards and soft page lights.
+It is a plain HTML, CSS, and JavaScript site with no build step and no framework. Internationalization (English, Brazilian Portuguese, Spanish) is a small set of JSON files swapped at runtime; light and dark themes are Halora tokens switched by `data-theme` on the root element. The design comes from [Halora](https://designsystem.lab.mateuseap.com), the Origin Labs design system, loaded from its versioned CDN (`halora@0.2.1`, pinned with Subresource Integrity hashes in `index.html`). `styles.css` only holds the page-specific layout: hero, deploy steps, architecture diagram and its stacked version, and the app grids. To upgrade Halora, change the version in both CDN URLs and recompute the two `integrity` hashes.
 
 ## Hosting
 
@@ -50,7 +50,7 @@ python3 -m http.server 8080
 
 ## Keeping facts current
 
-The counts and versions on the page (14 apps, 20 ArgoCD Applications, 3 Grafana dashboards, chart versions) come from the HomeLab repository. Update them together with the translations when that repository changes.
+The counts and versions on the page (15 apps, 21 ArgoCD Applications, 3 Grafana dashboards, chart versions) come from the HomeLab repository. Update them together with the translations when that repository changes.
 
 ## Learn more
 

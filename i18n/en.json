@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "HomeLab: one VPS, declared in git",
-    "description": "A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
+    "description": "A GitOps Kubernetes platform running 15 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
   },
   "skip": "Skip to content",
   "nav": {
@@ -20,7 +20,7 @@
   "hero": {
     "eyebrow": "GitOps on k3s",
     "title": "One VPS, declared in git.",
-    "lead": "A GitOps Kubernetes platform running 14 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
+    "lead": "A GitOps Kubernetes platform running 15 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
     "repo": "View the repository",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -47,11 +47,15 @@
     "title": "One node, every layer in git.",
     "lead": "Traefik terminates TLS and routes by hostname, cert-manager issues certificates, sealed-secrets decrypts what is safe to commit, and a nightly job ships database dumps to Cloudflare R2.",
     "alt": "HomeLab architecture diagram",
-    "imgAlt": "HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 14 apps and a backup CronJob that writes to Cloudflare R2."
+    "imgAlt": "HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 15 apps and a backup CronJob that writes to Cloudflare R2.",
+    "poll": "polls",
+    "sync": "reconciles",
+    "around": "around the node",
+    "stackLabel": "HomeLab architecture, stacked"
   },
   "apps": {
     "eyebrow": "Applications",
-    "title": "14 apps, one folder each.",
+    "title": "15 apps, one folder each.",
     "lead": "Every app lives in apps/ with one Application manifest in argocd/. Capo Aberto production and staging count as two.",
     "chess": "A chess platform with a web client, a game server, Postgres and Redis. Its dashboard section tracks active games, connected players and Stockfish load.",
     "pixel": "A Gather-style 2D world with proximity chat and voice. Signaling rides Traefik, while WebRTC media goes straight to the node on UDP 7882 and TCP 7881.",
@@ -65,6 +69,8 @@
     "bichos": "An interactive presentation with a battle screen and a 6-minute tournament, served as static files from a pinned source archive.",
     "testemunha": "A static interactive site built from the same media-interaction repository as Bichos, pinned to its own commit.",
     "fj": "The seminar presentation on Featherweight Java, a disposable static deployment pinned to one commit and removed by deleting two paths.",
+    "halora": "The Origin Labs design system: its documentation site and the versioned CDN that serves the stylesheet and scripts this page is built with, from an image pinned to a commit SHA.",
+    "cdn": "Versioned CDN",
     "landing": "This site. A plain HTML, CSS and JS image published to GHCR and served by the very cluster it describes.",
     "login": "Login required",
     "auth": "Authenticated",
@@ -76,7 +82,7 @@
   "plat": {
     "eyebrow": "Platform",
     "title": "The layers under the apps.",
-    "lead": "Six of the 20 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, monitoring, and the Loki and Alloy logging pair.",
+    "lead": "Six of the 21 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, monitoring, and the Loki and Alloy logging pair.",
     "k3s": "A single node with the control plane and kubelet in one process. Traefik, CoreDNS and local-path storage come bundled.",
     "argo": "One root Application watches argocd/ and every manifest there becomes a managed app, with automated prune and self-heal.",
     "tls": "Traefik routes by hostname. cert-manager issues a Let's Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.",
@@ -112,6 +118,8 @@
     "runbook": "Runbook",
     "adr": "Architecture decisions",
     "more": "More from me",
-    "portfolio": "Portfolio"
+    "portfolio": "Portfolio",
+    "builtWith": "Built with",
+    "builtWithTail": ", the Origin Labs design system."
   }
 }

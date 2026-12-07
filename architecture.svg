@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="hl-title">
-<title id="hl-title">HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 14 apps and a backup CronJob that writes to Cloudflare R2.</title>
+<title id="hl-title">HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 15 apps and a backup CronJob that writes to Cloudflare R2.</title>
 <style>
 :root{--dg-node:#ffffff;--dg-stroke:#cfc9c2;--dg-text:#0c0a09;--dg-muted:#44403c;--dg-line:#c2410c;--dg-fill:#c2410c;--dg-on:#ffffff;--dg-zone:rgba(12,10,9,.035);--dg-zone-stroke:#cfc9c2}
 @media (prefers-color-scheme:dark){:root{--dg-node:#161616;--dg-stroke:#3a3a40;--dg-text:#fafafa;--dg-muted:#b8b8b8;--dg-line:#ff8c42;--dg-zone:rgba(255,255,255,.04);--dg-zone-stroke:#3a3a40}}
@@ -27,9 +27,9 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 <rect class="node" x="262" y="60" width="230" height="56" rx="14"/><text class="t-node" x="377" y="85" text-anchor="middle">Traefik</text><text class="s-node" x="377" y="104" text-anchor="middle">TLS · routes by hostname</text>
 <rect class="node" x="518" y="60" width="230" height="56" rx="14"/><text class="t-node" x="633" y="85" text-anchor="middle">cert-manager</text><text class="s-node" x="633" y="104" text-anchor="middle">Let’s Encrypt, HTTP-01</text>
 <rect class="node" x="262" y="140" width="486" height="170" rx="14"/>
-<text class="t-node" x="282" y="168">14 apps (apps/)</text>
+<text class="t-node" x="282" y="168">15 apps (apps/)</text>
 <text class="apps-t" x="282" y="196">ChessKernel · PixelHub + LiveKit · Mixtape · Gabarito</text>
-<text class="apps-t" x="282" y="222">Sotto · 9Router · TCC · Origin Labs</text>
+<text class="apps-t" x="282" y="222">Sotto · 9Router · TCC · Origin Labs · Halora</text>
 <text class="apps-t" x="282" y="248">Capo Aberto (production + staging)</text>
 <text class="apps-t" x="282" y="274">Bichos · Testemunha · Featherweight Java · HomeLab</text>
 <rect class="node" x="262" y="334" width="230" height="56" rx="14"/><text class="t-node" x="377" y="359" text-anchor="middle">Postgres + Redis</text><text class="s-node" x="377" y="378" text-anchor="middle">ChessKernel, Capo Aberto staging</text>
