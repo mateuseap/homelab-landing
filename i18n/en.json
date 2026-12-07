@@ -56,7 +56,7 @@
   "apps": {
     "eyebrow": "Applications",
     "title": "15 apps, one folder each.",
-    "lead": "Every app lives in apps/ with one Application manifest in argocd/. Capo Aberto production and staging count as two.",
+    "lead": "Every app lives in apps/ with one Application manifest in argocd/. Capô Aberto production and staging count as two.",
     "chess": "A chess platform with a web client, a game server, Postgres and Redis. Its dashboard section tracks active games, connected players and Stockfish load.",
     "pixel": "A Gather-style 2D world with proximity chat and voice. Signaling rides Traefik, while WebRTC media goes straight to the node on UDP 7882 and TCP 7881.",
     "mixtape": "An open library of interactive 3D sound equipment, such as an MP3 player and a CD player, backed by a 5 GiB persistent volume.",
@@ -77,7 +77,7 @@
     "pinned": "Pinned image",
     "static": "Static",
     "retired": "Retired: Forja-Mundo was removed, and Faz Aí was renamed Bichos.",
-    "capostaging": "A separate staging environment for Capo Aberto with its own database, sealed secrets and network policy."
+    "capostaging": "A separate staging environment for Capô Aberto with its own database, sealed secrets and network policy."
   },
   "plat": {
     "eyebrow": "Platform",
@@ -85,10 +85,10 @@
     "lead": "Six of the 21 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, monitoring, and the Loki and Alloy logging pair.",
     "k3s": "A single node with the control plane and kubelet in one process. Traefik, CoreDNS and local-path storage come bundled.",
     "argo": "One root Application watches argocd/ and every manifest there becomes a managed app, with automated prune and self-heal.",
-    "tls": "Traefik routes by hostname. cert-manager issues a Let's Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.",
+    "tls": "Traefik routes by hostname. cert-manager issues a Let’s Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.",
     "sealed": "Secrets are encrypted with the cluster key and committed as SealedSecrets, so the repository can stay public.",
-    "metrics": "Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capo Aberto.",
-    "logs": "Alloy tails container logs from the Capo Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.",
+    "metrics": "Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capô Aberto.",
+    "logs": "Alloy tails container logs from the Capô Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.",
     "backups": "A CronJob runs pg_dump at 03:00 UTC for the chesskernel and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.",
     "backupsT": "Nightly backups",
     "wg": "A host-level hub on UDP 51820 for remote access. It is a split tunnel with no NAT and no default route, managed by idempotent scripts because ArgoCD cannot manage host state."
