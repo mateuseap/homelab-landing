@@ -10,7 +10,10 @@
     "apps": "Apps",
     "platform": "Platform",
     "ops": "Operations",
-    "label": "Sections"
+    "label": "Sections",
+    "menu": "Menu",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
   },
   "header": {
     "lang": "Language",

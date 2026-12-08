@@ -55,6 +55,23 @@
       if (titleEl) titleEl.textContent = alt;
     }
     setupTheme();
+    setupHeader();
+  }
+
+  /* Header: scroll state and the phone menu. The menu reads its labels when wired, so wire it again
+     after every language change with the translated open and close labels. */
+  var offHeader = null;
+  function setupHeader() {
+    if (!Halora) return;
+    var btn = document.querySelector("[data-ha-header-menu]");
+    if (btn) {
+      var open = dict && t("nav.menuOpen");
+      var close = dict && t("nav.menuClose");
+      if (open) btn.setAttribute("data-label-open", open);
+      if (close) btn.setAttribute("data-label-close", close);
+    }
+    if (offHeader) offHeader();
+    offHeader = Halora.header.initHeader({ selector: "#topbar" });
   }
 
   var cache = {};
@@ -129,7 +146,6 @@
   } catch (e) {}
   setupTheme();
   if (Halora) {
-    Halora.header.initHeader({ selector: "#topbar" });
     Halora.reveal.startReveal();
   }
   setLang(initial);
