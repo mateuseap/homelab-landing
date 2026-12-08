@@ -78,17 +78,17 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
     />
-    <!-- Halora v0.2.1 from the versioned CDN. The paths are immutable, so the hashes are stable. -->
+    <!-- Halora v0.4.0 from the versioned CDN. The paths are immutable, so the hashes are stable. -->
     <link
       rel="stylesheet"
-      href="https://designsystem.lab.mateuseap.com/cdn/halora@0.3.2/halora.min.css"
-      integrity="sha384-NeN/6xGaRHC2r0euahwl//2Ot+47MGZXRa8N13rdQ6KF+fLagGqsSpvDLYyh876U"
+      href="https://designsystem.lab.mateuseap.com/cdn/halora@0.4.0/halora.min.css"
+      integrity="sha384-YGmHzRPLWw8frZOYY4RipCtC0J79VOpN189L0T/7/g1butOhOxwvigL9xWnpLyZ8"
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="/styles.css" />
     <script
-      src="https://designsystem.lab.mateuseap.com/cdn/halora@0.3.2/halora.iife.js"
-      integrity="sha384-PIXRXsCjtd1iqE/wRVtBK8K9VFXqMUPUuEYRfC4vcxlqhhbBH59SNo+wi7HC6iCb"
+      src="https://designsystem.lab.mateuseap.com/cdn/halora@0.4.0/halora.iife.js"
+      integrity="sha384-cwLjkULELi4AJkPATsXX8hKW/eEpNWzHKjb7KDYIsm9M2zOk+NMRzXhpgdr4cb7d"
       crossorigin="anonymous"
       defer
     ></script>
@@ -145,8 +145,21 @@
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
             </svg></span>
           </button>
+          <button class="ha-icon-button ha-header__menu-button" type="button" data-ha-header-menu aria-controls="site-menu" aria-expanded="false" aria-label="Open menu" data-label-close="Close menu">
+            <span class="ha-header__menu-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></span>
+            <span class="ha-header__menu-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></span>
+          </button>
         </div>
       </div>
+      <nav class="ha-header__panel" id="site-menu" data-i18n-attr="aria-label:nav.menu" aria-label="Menu" hidden>
+        <ul class="ha-header__panel-links" role="list">
+          <li><a href="#deploy" data-i18n="nav.deploy">Deploy loop</a></li>
+          <li><a href="#architecture" data-i18n="nav.arch">Architecture</a></li>
+          <li><a href="#apps" data-i18n="nav.apps">Apps</a></li>
+          <li><a href="#platform" data-i18n="nav.platform">Platform</a></li>
+          <li><a href="#operations" data-i18n="nav.ops">Operations</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main id="main">
