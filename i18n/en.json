@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "HomeLab: one VPS, declared in git",
-    "description": "A GitOps Kubernetes platform running 15 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
+    "description": "A GitOps Kubernetes platform running 16 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
   },
   "skip": "Skip to content",
   "nav": {
@@ -23,7 +23,7 @@
   "hero": {
     "eyebrow": "GitOps on k3s",
     "title": "One VPS, declared in git.",
-    "lead": "A GitOps Kubernetes platform running 15 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
+    "lead": "A GitOps Kubernetes platform running 16 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
     "repo": "View the repository",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -50,7 +50,7 @@
     "title": "One node, every layer in git.",
     "lead": "Traefik terminates TLS and routes by hostname, cert-manager issues certificates, sealed-secrets decrypts what is safe to commit, and a nightly job ships database dumps to Cloudflare R2.",
     "alt": "HomeLab architecture diagram",
-    "imgAlt": "HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 15 apps and a backup CronJob that writes to Cloudflare R2.",
+    "imgAlt": "HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 16 apps and a backup CronJob that writes to Cloudflare R2.",
     "poll": "polls",
     "sync": "reconciles",
     "around": "around the node",
@@ -58,7 +58,7 @@
   },
   "apps": {
     "eyebrow": "Applications",
-    "title": "15 apps, one folder each.",
+    "title": "16 apps, one folder each.",
     "lead": "Every app lives in apps/ with one Application manifest in argocd/. Capô Aberto production and staging count as two.",
     "chess": "A chess platform with a web client, a game server, Postgres and Redis. Its dashboard section tracks active games, connected players and Stockfish load.",
     "pixel": "A Gather-style 2D world with proximity chat and voice. Signaling rides Traefik, while WebRTC media goes straight to the node on UDP 7882 and TCP 7881.",
@@ -70,8 +70,9 @@
     "tcc": "A private site for my undergraduate thesis: the PDF, the latest advisor meeting slides and executed notebooks behind an app-level login.",
     "origin": "The company landing page, deployed from an image pinned to a commit SHA.",
     "bichos": "An interactive presentation with a battle screen and a 6-minute tournament, served as static files from a pinned source archive.",
+    "rabisco": "A classroom drawing game judged by a doodle classifier that runs on each phone, served as static files from the media-interaction repository.",
     "testemunha": "A static interactive site built from the same media-interaction repository as Bichos, pinned to its own commit.",
-    "fj": "The seminar presentation on Featherweight Java, a disposable static deployment pinned to one commit and removed by deleting two paths.",
+    "compilers": "Course material for CIN0150 Compilers at CIn-UFPE: the Featherweight Java seminar, the three R-Python class phases and a study guide rendered from the repository, built on Halora and pinned to commits.",
     "halora": "The Origin Labs design system: its documentation site and the versioned CDN that serves the stylesheet and scripts this page is built with, from an image pinned to a commit SHA.",
     "cdn": "Versioned CDN",
     "landing": "This site. A plain HTML, CSS and JS image published to GHCR and served by the very cluster it describes.",
