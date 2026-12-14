@@ -72,7 +72,7 @@
     "bichos": "An interactive presentation with a battle screen and a 6-minute tournament, served as static files from a pinned source archive.",
     "rabisco": "A classroom drawing game judged by a doodle classifier that runs on each phone, served as static files from the media-interaction repository.",
     "testemunha": "A static interactive site built from the same media-interaction repository as Bichos, pinned to its own commit.",
-    "compilers": "Course material for CIN0150 Compilers at CIn-UFPE: the Featherweight Java seminar, the three R-Python class phases and a study guide rendered from the repository, built on Halora and pinned to commits.",
+    "compilers": "Course material for CIN0150 Compilers at CIn-UFPE: the Featherweight Java seminar, the three R-Python class phases and technical documentation with a presentation script rendered from the repository, built on Halora and pinned to commits.",
     "halora": "The Origin Labs design system: its documentation site and the versioned CDN that serves the stylesheet and scripts this page is built with, from an image pinned to a commit SHA.",
     "cdn": "Versioned CDN",
     "landing": "This site. A plain HTML, CSS and JS image published to GHCR and served by the very cluster it describes.",
