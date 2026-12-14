@@ -72,7 +72,7 @@
     "bichos": "Una presentación interactiva con pantalla de batalla y un torneo de 6 minutos, servida como archivos estáticos desde un paquete de código fijado.",
     "rabisco": "Un juego de dibujo para el aula, juzgado por un clasificador de garabatos que corre en cada teléfono, servido como archivos estáticos del repositorio media-interaction.",
     "testemunha": "Un sitio estático interactivo, construido desde el mismo repositorio media-interaction que Bichos, fijado a su propio commit.",
-    "compilers": "Material de la asignatura CIN0150 Compiladores del CIn-UFPE: el seminario de Featherweight Java, las tres fases de clases de R-Python y una guía de estudio generada desde el repositorio, hecha con Halora y fijada a commits.",
+    "compilers": "Material de la asignatura CIN0150 Compiladores del CIn-UFPE: el seminario de Featherweight Java, las tres fases de clases de R-Python y una documentación técnica con guion de presentación generada desde el repositorio, hecha con Halora y fijada a commits.",
     "halora": "El design system de Origin Labs: su sitio de documentación y la CDN versionada que sirve el CSS y los scripts con los que se construye esta página, desde una imagen fijada a un SHA de commit.",
     "cdn": "CDN versionada",
     "landing": "Este sitio. Una imagen de HTML, CSS y JS puros publicada en GHCR y servida por el propio clúster que describe.",
