@@ -75,7 +75,7 @@
     "compilers": "Material de la asignatura CIN0150 Compiladores del CIn-UFPE: el seminario de Featherweight Java, las tres fases de clases de R-Python y una documentación técnica con guion de presentación generada desde el repositorio, hecha con Halora y fijada a commits.",
     "halora": "El design system de Origin Labs: su sitio de documentación y la CDN versionada que sirve el CSS y los scripts con los que se construye esta página, desde una imagen fijada a un SHA de commit.",
     "cdn": "CDN versionada",
-    "bemcasado": "Un muro privado de fotos y videos por boda, vendido a parejas y organizadores de bodas. Los invitados escanean una invitación QR en su mesa y publican desde el navegador, sin app ni cuenta, y una consola de operador aprovisiona cada boda con su propia cuota.",
+    "bemcasado": "Un muro privado de fotos y videos por boda. La pareja compra un plan con Pix y el muro queda listo al confirmarse el pago. Los invitados escanean una invitación QR en su mesa y publican desde el navegador, sin app ni cuenta, y los archivos quedan cifrados en disco.",
     "landing": "Este sitio. Una imagen de HTML, CSS y JS puros publicada en GHCR y servida por el propio clúster que describe.",
     "login": "Requiere login",
     "auth": "Autenticado",
@@ -94,7 +94,7 @@
     "sealed": "Los secretos se cifran con la clave del clúster y se commitean como SealedSecrets, así el repositorio puede ser público.",
     "metrics": "Se recolecta cada 60 segundos, con 5 días de retención y Alertmanager apagado, ajustado para una vCPU. Tres dashboards cubren la plataforma y Capô Aberto.",
     "logs": "Alloy lee los logs de los contenedores de los namespaces de Capô Aberto, monitoring, logging y ArgoCD y los envía a un Loki single-binary con 72 horas de retención.",
-    "backups": "Un CronJob ejecuta pg_dump a las 03:00 UTC en las bases chesskernel y capoaberto_staging y sube a Cloudflare R2. Por base conserva como máximo 14 dumps durante 14 días, bajo un tope de tamaño que protege el plan gratuito.",
+    "backups": "Un CronJob ejecuta pg_dump a las 03:00 UTC en las bases chesskernel, capoaberto y capoaberto_staging y sube a Cloudflare R2. Por base conserva como máximo 14 dumps durante 14 días, bajo un tope de tamaño que protege el plan gratuito.",
     "backupsT": "Backups nocturnos",
     "wg": "Un hub en el host, en UDP 51820, para acceso remoto. Es un split tunnel sin NAT y sin ruta por defecto, gestionado con scripts idempotentes porque ArgoCD no gestiona el estado del host."
   },

@@ -75,7 +75,7 @@
     "compilers": "Course material for CIN0150 Compilers at CIn-UFPE: the Featherweight Java seminar, the three R-Python class phases and technical documentation with a presentation script rendered from the repository, built on Halora and pinned to commits.",
     "halora": "The Origin Labs design system: its documentation site and the versioned CDN that serves the stylesheet and scripts this page is built with, from an image pinned to a commit SHA.",
     "cdn": "Versioned CDN",
-    "bemcasado": "A private photo and video wall per wedding, sold to couples and wedding planners. Guests scan a QR invite on their table and post from the browser with no app or account, and an operator console provisions each wedding with its own quota.",
+    "bemcasado": "A private photo and video wall per wedding. Couples buy a plan with Pix and the wall is ready once the payment lands. Guests scan a QR invite on their table and post from the browser with no app or account, and the media is encrypted at rest.",
     "landing": "This site. A plain HTML, CSS and JS image published to GHCR and served by the very cluster it describes.",
     "login": "Login required",
     "auth": "Authenticated",
@@ -94,7 +94,7 @@
     "sealed": "Secrets are encrypted with the cluster key and committed as SealedSecrets, so the repository can stay public.",
     "metrics": "Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capô Aberto.",
     "logs": "Alloy tails container logs from the Capô Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.",
-    "backups": "A CronJob runs pg_dump at 03:00 UTC for the chesskernel and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.",
+    "backups": "A CronJob runs pg_dump at 03:00 UTC for the chesskernel, capoaberto and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.",
     "backupsT": "Nightly backups",
     "wg": "A host-level hub on UDP 51820 for remote access. It is a split tunnel with no NAT and no default route, managed by idempotent scripts because ArgoCD cannot manage host state."
   },
