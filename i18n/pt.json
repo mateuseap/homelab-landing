@@ -75,7 +75,7 @@
     "compilers": "Material da disciplina CIN0150 Compiladores do CIn-UFPE: o seminário de Featherweight Java, as três fases de classes do R-Python e uma documentação técnica com roteiro de apresentação gerada a partir do repositório, feito com Halora e fixado em commits.",
     "halora": "O design system da Origin Labs: o site de documentação e a CDN versionada que serve o CSS e os scripts com que esta página é construída, a partir de uma imagem fixada em um SHA de commit.",
     "cdn": "CDN versionada",
-    "bemcasado": "Um mural privado de fotos e vídeos por casamento, vendido para casais e cerimonialistas. Os convidados escaneiam um convite QR na mesa e enviam pelo navegador, sem app nem conta, e um console de operador provisiona cada casamento com sua própria cota. Hospeda Elvislani & Julio.",
+    "bemcasado": "Um mural privado de fotos e vídeos por casamento, vendido para casais e cerimonialistas. Os convidados escaneiam um convite QR na mesa e enviam pelo navegador, sem app nem conta, e um console de operador provisiona cada casamento com sua própria cota.",
     "landing": "Este site. Uma imagem de HTML, CSS e JS puros publicada no GHCR e servida pelo próprio cluster que ele descreve.",
     "login": "Requer login",
     "auth": "Autenticado",
