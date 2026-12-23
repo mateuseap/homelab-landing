@@ -75,7 +75,7 @@
     "compilers": "Course material for CIN0150 Compilers at CIn-UFPE: the Featherweight Java seminar, the three R-Python class phases and technical documentation with a presentation script rendered from the repository, built on Halora and pinned to commits.",
     "halora": "The Origin Labs design system: its documentation site and the versioned CDN that serves the stylesheet and scripts this page is built with, from an image pinned to a commit SHA.",
     "cdn": "Versioned CDN",
-    "bemcasado": "A private photo and video wall per wedding, sold to couples and wedding planners. Guests scan a QR invite on their table and post from the browser with no app or account, and an operator console provisions each wedding with its own quota. It hosts Elvislani & Julio.",
+    "bemcasado": "A private photo and video wall per wedding, sold to couples and wedding planners. Guests scan a QR invite on their table and post from the browser with no app or account, and an operator console provisions each wedding with its own quota.",
     "landing": "This site. A plain HTML, CSS and JS image published to GHCR and served by the very cluster it describes.",
     "login": "Login required",
     "auth": "Authenticated",
