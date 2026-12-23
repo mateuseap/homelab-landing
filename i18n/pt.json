@@ -75,7 +75,7 @@
     "compilers": "Material da disciplina CIN0150 Compiladores do CIn-UFPE: o seminário de Featherweight Java, as três fases de classes do R-Python e uma documentação técnica com roteiro de apresentação gerada a partir do repositório, feito com Halora e fixado em commits.",
     "halora": "O design system da Origin Labs: o site de documentação e a CDN versionada que serve o CSS e os scripts com que esta página é construída, a partir de uma imagem fixada em um SHA de commit.",
     "cdn": "CDN versionada",
-    "bemcasado": "Um mural privado de fotos e vídeos por casamento, vendido para casais e cerimonialistas. Os convidados escaneiam um convite QR na mesa e enviam pelo navegador, sem app nem conta, e um console de operador provisiona cada casamento com sua própria cota.",
+    "bemcasado": "Um mural privado de fotos e vídeos por casamento. O casal compra um plano com Pix e o mural fica pronto quando o pagamento cai. Os convidados escaneiam um convite QR na mesa e enviam pelo navegador, sem app nem conta, e a mídia fica criptografada em disco.",
     "landing": "Este site. Uma imagem de HTML, CSS e JS puros publicada no GHCR e servida pelo próprio cluster que ele descreve.",
     "login": "Requer login",
     "auth": "Autenticado",
@@ -94,7 +94,7 @@
     "sealed": "Os segredos são cifrados com a chave do cluster e commitados como SealedSecrets, então o repositório pode ficar público.",
     "metrics": "Coleta a cada 60 segundos, com 5 dias de retenção e Alertmanager desligado, ajustado para uma vCPU. Três dashboards cobrem a plataforma e o Capô Aberto.",
     "logs": "O Alloy lê os logs dos containers dos namespaces do Capô Aberto, monitoring, logging e ArgoCD e envia a um Loki single-binary com 72 horas de retenção.",
-    "backups": "Um CronJob roda pg_dump às 03:00 UTC nos bancos chesskernel e capoaberto_staging e envia ao Cloudflare R2. Por banco, mantém no máximo 14 dumps por 14 dias, sob um limite de tamanho que protege o plano gratuito.",
+    "backups": "Um CronJob roda pg_dump às 03:00 UTC nos bancos chesskernel, capoaberto e capoaberto_staging e envia ao Cloudflare R2. Por banco, mantém no máximo 14 dumps por 14 dias, sob um limite de tamanho que protege o plano gratuito.",
     "backupsT": "Backups noturnos",
     "wg": "Um hub no host, em UDP 51820, para acesso remoto. É um split tunnel sem NAT e sem rota padrão, gerenciado por scripts idempotentes porque o ArgoCD não gerencia o estado do host."
   },
