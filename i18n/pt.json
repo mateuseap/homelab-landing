@@ -67,7 +67,7 @@
     "gabarito": "Simulados no formato real da prova, começando pela seleção ETE-PE 2027.",
     "sotto": "Transcrição ao vivo bilíngue em inglês e português via Deepgram, com resumos por IA solicitados através do 9Router. O áudio nunca é gravado em disco.",
     "router": "Um gateway de IA auto-hospedado com fallback de rate limit para o Claude Code. Roda uma imagem fixada, com timeouts longos de streaming e um volume persistente para o estado.",
-    "core": "O portal privado deste homelab: cada serviço com disponibilidade, links e comandos, e os runbooks para quando algo quebra. Lê o Prometheus e não altera nada.",
+    "core": "A primeira página deste homelab. Diz se está tudo no ar e o que precisa de atenção, com carga, discos, backups e cinco dias de disponibilidade, além dos links, comandos e guias de cada serviço. Lê o Prometheus e não altera nada.",
     "capo": "Um app web e uma API em produção, sob network policies, com dashboards próprios no Grafana e logs no Loki.",
     "tcc": "Um site privado do meu TCC: o PDF, os slides da última reunião com o orientador e os notebooks executados, atrás de login no app.",
     "origin": "A landing page da empresa, publicada a partir de uma imagem fixada em um SHA de commit.",
@@ -92,7 +92,7 @@
     "radarr": "Cuida dos filmes: acompanha cada pedido, escolhe a versão e guarda no catálogo.",
     "sonarr": "Faz o mesmo com as séries, temporada por temporada, e pega os episódios novos quando saem.",
     "prowlarr": "Um lugar só para as fontes de busca, sincronizado com o Radarr e o Sonarr.",
-    "bazarr": "Busca legendas em português do Brasil para cada filme e episódio.",
+    "bazarr": "Busca legendas em português do Brasil feitas para a versão exata de cada arquivo e as acerta com o som.",
     "google": "Login com Google"
   },
   "plat": {
@@ -103,7 +103,7 @@
     "argo": "Uma Application raiz observa argocd/ e cada manifesto ali vira um app gerenciado, com prune e self-heal automáticos.",
     "tls": "O Traefik roteia por hostname. O cert-manager emite um certificado Let’s Encrypt por host via HTTP-01, e um registro wildcard cobre todos os hosts *.lab.",
     "sealed": "Os segredos são cifrados com a chave do cluster e commitados como SealedSecrets, então o repositório pode ficar público.",
-    "metrics": "Coleta a cada 60 segundos, com 5 dias de retenção e Alertmanager desligado, ajustado para uma vCPU. Três dashboards cobrem a plataforma e o Capô Aberto.",
+    "metrics": "Coleta a cada 60 segundos, com 5 dias de retenção e Alertmanager desligado, ajustado para um servidor pequeno. Três dashboards cobrem a plataforma e o Capô Aberto.",
     "logs": "O Alloy lê os logs dos containers dos namespaces do Capô Aberto, monitoring, logging e ArgoCD e envia a um Loki single-binary com 72 horas de retenção.",
     "backups": "Um CronJob roda pg_dump às 03:00 UTC nos bancos chesskernel, capoaberto e capoaberto_staging e envia ao Cloudflare R2. Por banco, mantém no máximo 14 dumps por 14 dias, sob um limite de tamanho que protege o plano gratuito.",
     "backupsT": "Backups noturnos",
