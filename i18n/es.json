@@ -67,7 +67,7 @@
     "gabarito": "Simulacros en el formato real del examen, empezando por la selección ETE-PE 2027.",
     "sotto": "Transcripción en vivo bilingüe en inglés y portugués con Deepgram, con resúmenes por IA solicitados a través de 9Router. El audio nunca se escribe en disco.",
     "router": "Un gateway de IA autoalojado con fallback de rate limit para Claude Code. Ejecuta una imagen fijada, con timeouts largos de streaming y un volumen persistente para su estado.",
-    "core": "La primera página de este homelab. Dice si todo está en marcha y qué necesita atención, con carga, discos, copias de seguridad y cinco días de disponibilidad, además de los enlaces, comandos y guías de cada servicio. Lee Prometheus y no cambia nada en el servidor. También es donde elijo quién puede abrir cada app.",
+    "core": "La primera página de este homelab. Dice si todo está en marcha y qué necesita atención, con carga, discos, copias de seguridad y cinco días de disponibilidad, además de los enlaces, comandos y guías de cada servicio. También muestra la versión de cada app: un robot prueba las más nuevas con mi configuración, yo apruebo, y la actualización que falla en las pruebas vuelve atrás sola. Y es donde elijo quién puede abrir cada app.",
     "capo": "Una app web y una API en producción, bajo network policies, con sus propios dashboards en Grafana y logs en Loki.",
     "tcc": "Un sitio privado de mi tesis de grado: el PDF, las últimas diapositivas de reunión con el tutor y los notebooks ejecutados, detrás de un login en la app.",
     "origin": "La landing page de la empresa, desplegada desde una imagen fijada a un SHA de commit.",
