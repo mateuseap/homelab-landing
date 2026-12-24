@@ -67,7 +67,7 @@
     "gabarito": "Simulacros en el formato real del examen, empezando por la selección ETE-PE 2027.",
     "sotto": "Transcripción en vivo bilingüe en inglés y portugués con Deepgram, con resúmenes por IA solicitados a través de 9Router. El audio nunca se escribe en disco.",
     "router": "Un gateway de IA autoalojado con fallback de rate limit para Claude Code. Ejecuta una imagen fijada, con timeouts largos de streaming y un volumen persistente para su estado.",
-    "core": "El portal privado de este homelab: cada servicio con su disponibilidad, enlaces y comandos, y los runbooks para cuando algo falla. Lee Prometheus y no cambia nada.",
+    "core": "La primera página de este homelab. Dice si todo está en marcha y qué necesita atención, con carga, discos, copias de seguridad y cinco días de disponibilidad, además de los enlaces, comandos y guías de cada servicio. Lee Prometheus y no cambia nada.",
     "capo": "Una app web y una API en producción, bajo network policies, con sus propios dashboards en Grafana y logs en Loki.",
     "tcc": "Un sitio privado de mi tesis de grado: el PDF, las últimas diapositivas de reunión con el tutor y los notebooks ejecutados, detrás de un login en la app.",
     "origin": "La landing page de la empresa, desplegada desde una imagen fijada a un SHA de commit.",
@@ -92,7 +92,7 @@
     "radarr": "Se ocupa de las películas: sigue cada pedido, elige la versión y la guarda en el catálogo.",
     "sonarr": "Hace lo mismo con las series, temporada por temporada, y recoge los episodios nuevos cuando salen.",
     "prowlarr": "Un solo lugar para las fuentes de búsqueda, sincronizado con Radarr y Sonarr.",
-    "bazarr": "Busca subtítulos en portugués de Brasil para cada película y episodio.",
+    "bazarr": "Busca subtítulos en portugués de Brasil hechos para la versión exacta de cada archivo y los ajusta al sonido.",
     "google": "Inicio de sesión con Google"
   },
   "plat": {
@@ -103,7 +103,7 @@
     "argo": "Una Application raíz observa argocd/ y cada manifiesto allí se vuelve una app gestionada, con prune y self-heal automáticos.",
     "tls": "Traefik enruta por hostname. cert-manager emite un certificado Let’s Encrypt por host mediante HTTP-01, y un registro wildcard cubre todos los hosts *.lab.",
     "sealed": "Los secretos se cifran con la clave del clúster y se commitean como SealedSecrets, así el repositorio puede ser público.",
-    "metrics": "Se recolecta cada 60 segundos, con 5 días de retención y Alertmanager apagado, ajustado para una vCPU. Tres dashboards cubren la plataforma y Capô Aberto.",
+    "metrics": "Se recolecta cada 60 segundos, con 5 días de retención y Alertmanager apagado, ajustado para un servidor pequeño. Tres dashboards cubren la plataforma y Capô Aberto.",
     "logs": "Alloy lee los logs de los contenedores de los namespaces de Capô Aberto, monitoring, logging y ArgoCD y los envía a un Loki single-binary con 72 horas de retención.",
     "backups": "Un CronJob ejecuta pg_dump a las 03:00 UTC en las bases chesskernel, capoaberto y capoaberto_staging y sube a Cloudflare R2. Por base conserva como máximo 14 dumps durante 14 días, bajo un tope de tamaño que protege el plan gratuito.",
     "backupsT": "Backups nocturnos",

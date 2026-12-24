@@ -67,7 +67,7 @@
     "gabarito": "Practice exams in the real test format, starting with the ETE-PE 2027 selection.",
     "sotto": "Bilingual English and Portuguese live transcription through Deepgram, with AI summaries requested through 9Router. Audio is never written to disk.",
     "router": "A self-hosted AI gateway with rate-limit fallback for Claude Code. It runs a pinned image with long streaming timeouts and a persistent volume for its state.",
-    "core": "The private portal to this homelab: every service with its availability, links and commands, plus the runbooks for when something breaks. It reads Prometheus and changes nothing.",
+    "core": "The first page of this homelab. It says whether everything is running and what needs attention, with load, disks, backups and five days of availability, plus the links, commands and runbooks of every service. It reads Prometheus and changes nothing.",
     "capo": "A web app and API in production, under network policies, with its own Grafana dashboards and Loki logs.",
     "tcc": "A private site for my undergraduate thesis: the PDF, the latest advisor meeting slides and executed notebooks behind an app-level login.",
     "origin": "The company landing page, deployed from an image pinned to a commit SHA.",
@@ -92,7 +92,7 @@
     "radarr": "Manages the movies: follows each request, picks the release and files it in the library.",
     "sonarr": "Does the same for series, season by season, and picks up new episodes as they air.",
     "prowlarr": "One place for the search sources, kept in sync with Radarr and Sonarr.",
-    "bazarr": "Finds Brazilian Portuguese subtitles for every movie and episode.",
+    "bazarr": "Finds Brazilian Portuguese subtitles made for the exact version of each file, and lines them up with the sound.",
     "google": "Google sign-in"
   },
   "plat": {
@@ -103,7 +103,7 @@
     "argo": "One root Application watches argocd/ and every manifest there becomes a managed app, with automated prune and self-heal.",
     "tls": "Traefik routes by hostname. cert-manager issues a Let’s Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.",
     "sealed": "Secrets are encrypted with the cluster key and committed as SealedSecrets, so the repository can stay public.",
-    "metrics": "Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capô Aberto.",
+    "metrics": "Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for a small server. Three dashboards cover the platform and Capô Aberto.",
     "logs": "Alloy tails container logs from the Capô Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.",
     "backups": "A CronJob runs pg_dump at 03:00 UTC for the chesskernel, capoaberto and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.",
     "backupsT": "Nightly backups",
