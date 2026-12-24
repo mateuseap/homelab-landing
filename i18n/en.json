@@ -96,7 +96,8 @@
     "logs": "Alloy tails container logs from the Capô Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.",
     "backups": "A CronJob runs pg_dump at 03:00 UTC for the chesskernel, capoaberto and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.",
     "backupsT": "Nightly backups",
-    "wg": "A host-level hub on UDP 51820 for remote access. It is a split tunnel with no NAT and no default route, managed by idempotent scripts because ArgoCD cannot manage host state."
+    "mediaT": "Streaming server",
+    "media": "Movies and series in the browser, on the phone and on the TV. Jellyfin plays the library and Seerr takes the requests. It runs in Docker Compose beside the cluster, with its own network and storage rules, and Traefik gives it TLS."
   },
   "ops": {
     "eyebrow": "Operations",
