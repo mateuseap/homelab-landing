@@ -67,7 +67,7 @@
     "gabarito": "Simulacros en el formato real del examen, empezando por la selección ETE-PE 2027.",
     "sotto": "Transcripción en vivo bilingüe en inglés y portugués con Deepgram, con resúmenes por IA solicitados a través de 9Router. El audio nunca se escribe en disco.",
     "router": "Un gateway de IA autoalojado con fallback de rate limit para Claude Code. Ejecuta una imagen fijada, con timeouts largos de streaming y un volumen persistente para su estado.",
-    "core": "La primera página de este homelab. Dice si todo está en marcha y qué necesita atención, con carga, discos, copias de seguridad y cinco días de disponibilidad, además de los enlaces, comandos y guías de cada servicio. Lee Prometheus y no cambia nada.",
+    "core": "La primera página de este homelab. Dice si todo está en marcha y qué necesita atención, con carga, discos, copias de seguridad y cinco días de disponibilidad, además de los enlaces, comandos y guías de cada servicio. Lee Prometheus y no cambia nada en el servidor. También es donde elijo quién puede abrir cada app.",
     "capo": "Una app web y una API en producción, bajo network policies, con sus propios dashboards en Grafana y logs en Loki.",
     "tcc": "Un sitio privado de mi tesis de grado: el PDF, las últimas diapositivas de reunión con el tutor y los notebooks ejecutados, detrás de un login en la app.",
     "origin": "La landing page de la empresa, desplegada desde una imagen fijada a un SHA de commit.",
@@ -108,7 +108,7 @@
     "backups": "Un CronJob ejecuta pg_dump a las 03:00 UTC en las bases chesskernel, capoaberto y capoaberto_staging y sube a Cloudflare R2. Por base conserva como máximo 14 dumps durante 14 días, bajo un tope de tamaño que protege el plan gratuito.",
     "backupsT": "Backups nocturnos",
     "ssoT": "Inicio de sesión con Google",
-    "sso": "Mis herramientas personales se abren con una cuenta de Google y sin contraseña. oauth2-proxy está delante de ArgoCD, Grafana, 9Router, Core y el servidor de streaming, y Traefik lo consulta antes de que cualquier petición llegue a la app."
+    "sso": "Mis herramientas personales se abren con una cuenta de Google y sin contraseña, y yo elijo cuáles puede abrir cada persona. oauth2-proxy está delante de ArgoCD, Grafana, 9Router, Core y el servidor de streaming, y Traefik pregunta quién es y si puede entrar antes de que cualquier petición llegue a la app."
   },
   "ops": {
     "eyebrow": "Operación",
