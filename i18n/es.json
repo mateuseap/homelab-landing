@@ -87,7 +87,7 @@
   "plat": {
     "eyebrow": "Plataforma",
     "title": "Las capas debajo de las apps.",
-    "lead": "Seis de las 23 Applications de ArgoCD son plataforma: cert-manager, sealed-secrets, configuración del clúster, monitoreo y el par de logs Loki y Alloy.",
+    "lead": "Siete de las 25 Applications de ArgoCD son plataforma: cert-manager, sealed-secrets, configuración del clúster, inicio de sesión con Google, monitoreo y el par de logs Loki y Alloy. Una más publica el servidor de streaming.",
     "k3s": "Un único nodo con el plano de control y el kubelet en un solo proceso. Traefik, CoreDNS y el almacenamiento local-path vienen incluidos.",
     "argo": "Una Application raíz observa argocd/ y cada manifiesto allí se vuelve una app gestionada, con prune y self-heal automáticos.",
     "tls": "Traefik enruta por hostname. cert-manager emite un certificado Let’s Encrypt por host mediante HTTP-01, y un registro wildcard cubre todos los hosts *.lab.",
@@ -96,6 +96,8 @@
     "logs": "Alloy lee los logs de los contenedores de los namespaces de Capô Aberto, monitoring, logging y ArgoCD y los envía a un Loki single-binary con 72 horas de retención.",
     "backups": "Un CronJob ejecuta pg_dump a las 03:00 UTC en las bases chesskernel, capoaberto y capoaberto_staging y sube a Cloudflare R2. Por base conserva como máximo 14 dumps durante 14 días, bajo un tope de tamaño que protege el plan gratuito.",
     "backupsT": "Backups nocturnos",
+    "ssoT": "Inicio de sesión con Google",
+    "sso": "Mis herramientas personales se abren con una cuenta de Google y sin contraseña. oauth2-proxy está delante de ArgoCD, Grafana, 9Router y el servidor de streaming, y Traefik lo consulta antes de que cualquier petición llegue a la app.",
     "mediaT": "Servidor de streaming",
     "media": "Películas y series en el navegador, el móvil y la TV. Jellyfin reproduce el catálogo y Seerr recibe los pedidos. Corre en Docker Compose junto al clúster, con reglas propias de red y almacenamiento, y Traefik se encarga del TLS."
   },

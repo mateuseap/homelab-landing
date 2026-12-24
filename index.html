@@ -176,7 +176,7 @@
           <ul class="ha-stat-grid stats">
             <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">2 vCPU / 8 GB</strong><span class="ha-stat__label" data-i18n="hero.s1">single k3s node</span></li>
             <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">17</strong><span class="ha-stat__label" data-i18n="hero.s2">apps deployed</span></li>
-            <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">23</strong><span class="ha-stat__label" data-i18n="hero.s3">ArgoCD Applications</span></li>
+            <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">25</strong><span class="ha-stat__label" data-i18n="hero.s3">ArgoCD Applications</span></li>
             <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">3</strong><span class="ha-stat__label" data-i18n="hero.s4">Grafana dashboards</span></li>
           </ul>
         </div>
@@ -279,7 +279,7 @@
           <div class="ha-section-heading ha-section-heading--center">
             <p class="ha-eyebrow" data-i18n="plat.eyebrow">Platform</p>
             <h2 class="ha-h2" id="plat-h" data-i18n="plat.title">The layers under the apps.</h2>
-            <p class="ha-lede" data-i18n="plat.lead">Six of the 23 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, monitoring, and the Loki and Alloy logging pair.</p>
+            <p class="ha-lede" data-i18n="plat.lead">Seven of the 25 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, Google sign-in, monitoring, and the Loki and Alloy logging pair. One more publishes the streaming server.</p>
           </div>
           <ul class="ha-card-grid platform-grid">
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#ff4d00"><h3 class="ha-card__title">k3s</h3><p class="ha-card__text" data-i18n="plat.k3s">A single node with the control plane and kubelet in one process. Traefik, CoreDNS and local-path storage come bundled.</p><div class="ha-card__footer"><span class="ha-tag">2 vCPU / 8 GB</span></div></li>
@@ -289,6 +289,7 @@
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#22c55e"><h3 class="ha-card__title">Prometheus + Grafana</h3><p class="ha-card__text" data-i18n="plat.metrics">Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capô Aberto.</p><div class="ha-card__footer"><span class="ha-tag">kube-prometheus-stack 62.7.0</span></div></li>
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#06b6d4"><h3 class="ha-card__title">Loki + Alloy</h3><p class="ha-card__text" data-i18n="plat.logs">Alloy tails container logs from the Capô Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.</p><div class="ha-card__footer"><span class="ha-tag">Loki 6.16.0</span><span class="ha-tag">Alloy 0.12.5</span></div></li>
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#eab308"><h3 class="ha-card__title" data-i18n="plat.backupsT">Nightly backups</h3><p class="ha-card__text" data-i18n="plat.backups">A CronJob runs pg_dump at 03:00 UTC for the chesskernel, capoaberto and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.</p><div class="ha-card__footer"><span class="ha-tag">Cloudflare R2</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#6366f1"><h3 class="ha-card__title" data-i18n="plat.ssoT">Google sign-in</h3><p class="ha-card__text" data-i18n="plat.sso">My personal tools open with one Google account and no password. oauth2-proxy sits in front of ArgoCD, Grafana, 9Router and the streaming server, and Traefik asks it before any request reaches the app.</p><div class="ha-card__footer"><span class="ha-tag">oauth2-proxy v7.15.6</span></div></li>
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#14b8a6"><h3 class="ha-card__title" data-i18n="plat.mediaT">Streaming server</h3><p class="ha-card__text" data-i18n="plat.media">Movies and series in the browser, on the phone and on the TV. Jellyfin plays the library and Seerr takes the requests. It runs in Docker Compose beside the cluster, with its own network and storage rules, and Traefik gives it TLS.</p><div class="ha-card__footer"><span class="ha-tag">Jellyfin</span><span class="ha-tag">Seerr</span><span class="ha-tag">Docker Compose</span></div></li>
           </ul>
         </div>
