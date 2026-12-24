@@ -226,7 +226,7 @@
                     <li class="arch-node"><strong>sealed-secrets</strong><span>decrypts in-cluster</span></li>
                     <li class="arch-node"><strong>Prometheus</strong><span>+ Grafana</span></li>
                     <li class="arch-node"><strong>Loki + Alloy</strong><span>72 h of logs</span></li>
-                    <li class="arch-node arch-wide arch-host"><strong>Host</strong><span>swap · fail2ban · key-only SSH · inotify limits · WireGuard hub</span></li>
+                    <li class="arch-node arch-wide arch-host"><strong>Host</strong><span>swap · fail2ban · key-only SSH · inotify limits · streaming server</span></li>
                   </ul>
                 </li>
                 <li class="arch-link" aria-hidden="true"><span data-i18n="arch.around">around the node</span></li>
@@ -289,7 +289,7 @@
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#22c55e"><h3 class="ha-card__title">Prometheus + Grafana</h3><p class="ha-card__text" data-i18n="plat.metrics">Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capô Aberto.</p><div class="ha-card__footer"><span class="ha-tag">kube-prometheus-stack 62.7.0</span></div></li>
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#06b6d4"><h3 class="ha-card__title">Loki + Alloy</h3><p class="ha-card__text" data-i18n="plat.logs">Alloy tails container logs from the Capô Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.</p><div class="ha-card__footer"><span class="ha-tag">Loki 6.16.0</span><span class="ha-tag">Alloy 0.12.5</span></div></li>
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#eab308"><h3 class="ha-card__title" data-i18n="plat.backupsT">Nightly backups</h3><p class="ha-card__text" data-i18n="plat.backups">A CronJob runs pg_dump at 03:00 UTC for the chesskernel, capoaberto and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.</p><div class="ha-card__footer"><span class="ha-tag">Cloudflare R2</span></div></li>
-            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#14b8a6"><h3 class="ha-card__title">WireGuard</h3><p class="ha-card__text" data-i18n="plat.wg">A host-level hub on UDP 51820 for remote access. It is a split tunnel with no NAT and no default route, managed by idempotent scripts because ArgoCD cannot manage host state.</p><div class="ha-card__footer"><span class="ha-tag">wg-quick</span><span class="ha-tag">nftables</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#14b8a6"><h3 class="ha-card__title" data-i18n="plat.mediaT">Streaming server</h3><p class="ha-card__text" data-i18n="plat.media">Movies and series in the browser, on the phone and on the TV. Jellyfin plays the library and Seerr takes the requests. It runs in Docker Compose beside the cluster, with its own network and storage rules, and Traefik gives it TLS.</p><div class="ha-card__footer"><span class="ha-tag">Jellyfin</span><span class="ha-tag">Seerr</span><span class="ha-tag">Docker Compose</span></div></li>
           </ul>
         </div>
       </section>

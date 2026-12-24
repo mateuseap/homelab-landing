@@ -39,7 +39,7 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 <rect class="node" x="598" y="410" width="150" height="56" rx="14"/><text class="t-node" x="673" y="435" text-anchor="middle">Loki + Alloy</text><text class="s-node" x="673" y="454" text-anchor="middle">72 h of logs</text>
 <rect class="host" x="262" y="490" width="486" height="70" rx="14"/>
 <text class="t-host" x="505" y="518" text-anchor="middle">Host</text>
-<text class="s-host" x="505" y="541" text-anchor="middle">swap · fail2ban · key-only SSH · inotify limits · WireGuard hub</text>
+<text class="s-host" x="505" y="541" text-anchor="middle">swap · fail2ban · key-only SSH · inotify limits · streaming server</text>
 <rect class="node" x="20" y="60" width="180" height="60" rx="14"/><text class="t-node" x="110" y="87" text-anchor="middle">Browsers</text><text class="s-node" x="110" y="106" text-anchor="middle">*.lab + own domains</text>
 <rect class="accent" x="20" y="230" width="180" height="84" rx="14"/><text class="t-accent" x="110" y="269" text-anchor="middle">ArgoCD</text><text class="s-accent" x="110" y="288" text-anchor="middle">root app-of-apps</text>
 <rect class="node" x="20" y="450" width="180" height="60" rx="14"/><text class="t-node" x="110" y="477" text-anchor="middle">GitHub</text><text class="s-node" x="110" y="496" text-anchor="middle">mateuseap/homelab</text>

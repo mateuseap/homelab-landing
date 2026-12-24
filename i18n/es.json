@@ -96,7 +96,8 @@
     "logs": "Alloy lee los logs de los contenedores de los namespaces de Capô Aberto, monitoring, logging y ArgoCD y los envía a un Loki single-binary con 72 horas de retención.",
     "backups": "Un CronJob ejecuta pg_dump a las 03:00 UTC en las bases chesskernel, capoaberto y capoaberto_staging y sube a Cloudflare R2. Por base conserva como máximo 14 dumps durante 14 días, bajo un tope de tamaño que protege el plan gratuito.",
     "backupsT": "Backups nocturnos",
-    "wg": "Un hub en el host, en UDP 51820, para acceso remoto. Es un split tunnel sin NAT y sin ruta por defecto, gestionado con scripts idempotentes porque ArgoCD no gestiona el estado del host."
+    "mediaT": "Servidor de streaming",
+    "media": "Películas y series en el navegador, el móvil y la TV. Jellyfin reproduce el catálogo y Seerr recibe los pedidos. Corre en Docker Compose junto al clúster, con reglas propias de red y almacenamiento, y Traefik se encarga del TLS."
   },
   "ops": {
     "eyebrow": "Operación",
