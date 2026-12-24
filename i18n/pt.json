@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "HomeLab: uma VPS, declarada no git",
-    "description": "Uma plataforma Kubernetes com GitOps rodando 17 apps em um único nó k3s de 2 vCPU / 8 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki e backups noturnos, tudo declarado em um repositório git."
+    "description": "Uma plataforma Kubernetes com GitOps rodando 22 apps em um único nó k3s de 2 vCPU / 8 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki e backups noturnos, tudo declarado em um repositório git."
   },
   "skip": "Pular para o conteúdo",
   "nav": {
@@ -23,7 +23,7 @@
   "hero": {
     "eyebrow": "GitOps no k3s",
     "title": "Uma VPS, declarada no git.",
-    "lead": "Uma plataforma Kubernetes com GitOps rodando 17 apps em um único nó de 2 vCPU / 8 GB. Cada workload, certificado, segredo e job de backup é YAML em um repositório, e o ArgoCD mantém o cluster alinhado com ele.",
+    "lead": "Uma plataforma Kubernetes com GitOps rodando 22 apps em um único nó de 2 vCPU / 8 GB. Cada workload, certificado, segredo e job de backup é YAML em um repositório, e o ArgoCD mantém o cluster alinhado com ele.",
     "repo": "Ver o repositório",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -50,16 +50,17 @@
     "title": "Um nó, cada camada no git.",
     "lead": "O Traefik termina o TLS e roteia por hostname, o cert-manager emite certificados, o sealed-secrets decifra o que é seguro commitar e um job noturno envia dumps do banco para o Cloudflare R2.",
     "alt": "Diagrama da arquitetura do HomeLab",
-    "imgAlt": "Arquitetura do HomeLab: o GitHub alimenta o ArgoCD, que reconcilia um único nó k3s com Traefik, cert-manager, sealed-secrets, monitoramento, logs, 17 apps e um CronJob de backup que grava no Cloudflare R2.",
+    "imgAlt": "Arquitetura do HomeLab: o GitHub alimenta o ArgoCD, que reconcilia um único nó k3s com Traefik, login com Google, cert-manager, sealed-secrets, monitoramento, logs, 17 apps e um CronJob de backup que grava no Cloudflare R2. O Traefik também serve o servidor de streaming, que roda em Docker Compose na mesma VPS: Jellyfin, Seerr, Radarr, Sonarr e Prowlarr.",
     "poll": "consulta",
     "sync": "reconcilia",
     "around": "ao redor do nó",
-    "stackLabel": "Arquitetura do HomeLab em lista"
+    "stackLabel": "Arquitetura do HomeLab em lista",
+    "beside": "mesma VPS"
   },
   "apps": {
     "eyebrow": "Aplicações",
-    "title": "17 apps, uma pasta cada.",
-    "lead": "Cada app vive em apps/ com um manifesto Application em argocd/. Capô Aberto em produção e staging contam como dois.",
+    "title": "22 apps, todos declarados em git.",
+    "lead": "Dezessete vivem em apps/, com uma pasta e uma Application do ArgoCD cada; Capô Aberto em produção e staging contam como dois. Os outros cinco são o servidor de streaming, em Docker Compose na mesma VPS.",
     "chess": "Uma plataforma de xadrez com cliente web, servidor de partidas, Postgres e Redis. A seção do dashboard acompanha partidas ativas, jogadores conectados e carga do Stockfish.",
     "pixel": "Um mundo 2D estilo Gather com chat e voz por proximidade. A sinalização passa pelo Traefik, e a mídia WebRTC vai direto ao nó em UDP 7882 e TCP 7881.",
     "mixtape": "Uma biblioteca aberta de equipamentos de som 3D interativos, como um player de MP3 e um CD player, com um volume persistente de 5 GiB.",
@@ -82,7 +83,15 @@
     "pinned": "Imagem fixada",
     "static": "Estático",
     "retired": "Aposentados: o Forja-Mundo foi removido e o Faz Aí foi renomeado para Bichos.",
-    "capostaging": "Um ambiente de staging separado do Capô Aberto, com banco, sealed secrets e network policy próprios."
+    "capostaging": "Um ambiente de staging separado do Capô Aberto, com banco, sealed secrets e network policy próprios.",
+    "mediaT": "Servidor de streaming",
+    "mediaLead": "Filmes e séries no navegador, no celular e na TV. Cinco apps em Docker Compose ao lado do cluster, com regras próprias de rede e armazenamento. O Traefik cuida do TLS e o login com Google mantém tudo privado.",
+    "jellyfin": "O player. Transmite o catálogo para o navegador, o celular e a TV, e conecta aparelhos novos com o Quick Connect.",
+    "seerr": "Onde se pede um filme ou uma série. É buscar, pedir, e aparece no Jellyfin quando estiver pronto.",
+    "radarr": "Cuida dos filmes: acompanha cada pedido, escolhe a versão e guarda no catálogo.",
+    "sonarr": "Faz o mesmo com as séries, temporada por temporada, e pega os episódios novos quando saem.",
+    "prowlarr": "Um lugar só para as fontes de busca, sincronizado com o Radarr e o Sonarr.",
+    "google": "Login com Google"
   },
   "plat": {
     "eyebrow": "Plataforma",
@@ -97,9 +106,7 @@
     "backups": "Um CronJob roda pg_dump às 03:00 UTC nos bancos chesskernel, capoaberto e capoaberto_staging e envia ao Cloudflare R2. Por banco, mantém no máximo 14 dumps por 14 dias, sob um limite de tamanho que protege o plano gratuito.",
     "backupsT": "Backups noturnos",
     "ssoT": "Login com Google",
-    "sso": "Minhas ferramentas pessoais abrem com uma conta Google e sem senha. O oauth2-proxy fica na frente do ArgoCD, do Grafana, do 9Router e do servidor de streaming, e o Traefik consulta ele antes que qualquer requisição chegue ao app.",
-    "mediaT": "Servidor de streaming",
-    "media": "Filmes e séries no navegador, no celular e na TV. O Jellyfin toca o catálogo e o Seerr recebe os pedidos. Roda em Docker Compose ao lado do cluster, com regras próprias de rede e armazenamento, e o Traefik cuida do TLS."
+    "sso": "Minhas ferramentas pessoais abrem com uma conta Google e sem senha. O oauth2-proxy fica na frente do ArgoCD, do Grafana, do 9Router e do servidor de streaming, e o Traefik consulta ele antes que qualquer requisição chegue ao app."
   },
   "ops": {
     "eyebrow": "Operação",
