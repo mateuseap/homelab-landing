@@ -87,7 +87,7 @@
   "plat": {
     "eyebrow": "Plataforma",
     "title": "As camadas por baixo dos apps.",
-    "lead": "Seis das 23 Applications do ArgoCD são plataforma: cert-manager, sealed-secrets, configuração do cluster, monitoramento e o par de logs Loki e Alloy.",
+    "lead": "Sete das 25 Applications do ArgoCD são plataforma: cert-manager, sealed-secrets, configuração do cluster, login com Google, monitoramento e o par de logs Loki e Alloy. Mais uma publica o servidor de streaming.",
     "k3s": "Um único nó com plano de controle e kubelet em um só processo. Traefik, CoreDNS e armazenamento local-path vêm embutidos.",
     "argo": "Uma Application raiz observa argocd/ e cada manifesto ali vira um app gerenciado, com prune e self-heal automáticos.",
     "tls": "O Traefik roteia por hostname. O cert-manager emite um certificado Let’s Encrypt por host via HTTP-01, e um registro wildcard cobre todos os hosts *.lab.",
@@ -96,6 +96,8 @@
     "logs": "O Alloy lê os logs dos containers dos namespaces do Capô Aberto, monitoring, logging e ArgoCD e envia a um Loki single-binary com 72 horas de retenção.",
     "backups": "Um CronJob roda pg_dump às 03:00 UTC nos bancos chesskernel, capoaberto e capoaberto_staging e envia ao Cloudflare R2. Por banco, mantém no máximo 14 dumps por 14 dias, sob um limite de tamanho que protege o plano gratuito.",
     "backupsT": "Backups noturnos",
+    "ssoT": "Login com Google",
+    "sso": "Minhas ferramentas pessoais abrem com uma conta Google e sem senha. O oauth2-proxy fica na frente do ArgoCD, do Grafana, do 9Router e do servidor de streaming, e o Traefik consulta ele antes que qualquer requisição chegue ao app.",
     "mediaT": "Servidor de streaming",
     "media": "Filmes e séries no navegador, no celular e na TV. O Jellyfin toca o catálogo e o Seerr recebe os pedidos. Roda em Docker Compose ao lado do cluster, com regras próprias de rede e armazenamento, e o Traefik cuida do TLS."
   },

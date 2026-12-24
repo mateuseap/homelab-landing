@@ -101,8 +101,8 @@
   color: inherit;
 }
 
-/* .ha-card-grid--center only centers whole tracks, not a partial last row, so the 8 platform cards
-   (3 + 3 + 2) keep this flex layout. */
+/* .ha-card-grid--center only centers whole tracks, not a partial last row, so the platform cards
+   keep this flex layout for any count. */
 .platform-grid {
   display: flex;
   flex-wrap: wrap;
