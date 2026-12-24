@@ -75,10 +75,6 @@
 }
 
 /* ---------- cards and grids ---------- */
-.steps {
-  --ha-card-min: 240px;
-}
-
 .app-badge {
   display: grid;
   place-items: center;
@@ -101,35 +97,39 @@
   color: inherit;
 }
 
-/* .ha-card-grid--center only centers whole tracks, not a partial last row, so the platform cards
-   keep this flex layout for any count. */
-.platform-grid {
+/* Every grid centers its last row, whatever the count. .ha-card-grid--center only centers whole tracks. */
+.ha-card-grid {
+  --cols: 3;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
 }
 
-.platform-grid > li {
-  flex: 1 1 300px;
-  max-width: calc((100% - 40px) / 3);
-  min-width: min(100%, 300px);
+.ha-card-grid > .ha-card {
+  flex: 0 0 calc((100% - 20px * (var(--cols) - 1)) / var(--cols) - 0.02px);
+  height: auto; /* ha-card sets 100%, which stops the cards of a row from having the same height */
+}
+
+.steps {
+  --cols: 4;
+}
+
+@media (max-width: 1080px) {
+  .steps {
+    --cols: 2;
+  }
 }
 
 @media (max-width: 960px) {
-  .platform-grid > li {
-    max-width: calc((100% - 20px) / 2);
+  .ha-card-grid {
+    --cols: 2;
   }
 }
 
 @media (max-width: 660px) {
-  .platform-grid > li {
-    max-width: 100%;
+  .ha-card-grid {
+    --cols: 1;
   }
-}
-
-/* ha-card has height: 100%, which stops flex items from stretching to the row. */
-#media-grid > li {
-  height: auto;
 }
 
 .group-heading {
@@ -175,7 +175,7 @@
   width: 100%;
   min-width: 760px;
   height: auto;
-  aspect-ratio: 1000 / 640;
+  aspect-ratio: 1060 / 640;
 }
 
 /* ---------- stacked architecture (replaces the wide SVG on small screens) ---------- */

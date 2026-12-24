@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "HomeLab: uma VPS, declarada no git",
-    "description": "Uma plataforma Kubernetes com GitOps rodando 22 apps em um único nó k3s de 2 vCPU / 8 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki e backups noturnos, tudo declarado em um repositório git."
+    "description": "Uma plataforma Kubernetes com GitOps rodando 23 apps em um único nó k3s de 2 vCPU / 8 GB. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki e backups noturnos, tudo declarado em um repositório git."
   },
   "skip": "Pular para o conteúdo",
   "nav": {
@@ -23,7 +23,7 @@
   "hero": {
     "eyebrow": "GitOps no k3s",
     "title": "Uma VPS, declarada no git.",
-    "lead": "Uma plataforma Kubernetes com GitOps rodando 22 apps em um único nó de 2 vCPU / 8 GB. Cada workload, certificado, segredo e job de backup é YAML em um repositório, e o ArgoCD mantém o cluster alinhado com ele.",
+    "lead": "Uma plataforma Kubernetes com GitOps rodando 23 apps em um único nó de 2 vCPU / 8 GB. Cada workload, certificado, segredo e job de backup é YAML em um repositório, e o ArgoCD mantém o cluster alinhado com ele.",
     "repo": "Ver o repositório",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -50,7 +50,7 @@
     "title": "Um nó, cada camada no git.",
     "lead": "O Traefik termina o TLS e roteia por hostname, o cert-manager emite certificados, o sealed-secrets decifra o que é seguro commitar e um job noturno envia dumps do banco para o Cloudflare R2.",
     "alt": "Diagrama da arquitetura do HomeLab",
-    "imgAlt": "Arquitetura do HomeLab: o GitHub alimenta o ArgoCD, que reconcilia um único nó k3s com Traefik, login com Google, cert-manager, sealed-secrets, monitoramento, logs, 17 apps e um CronJob de backup que grava no Cloudflare R2. O Traefik também serve o servidor de streaming, que roda em Docker Compose na mesma VPS: Jellyfin, Seerr, Radarr, Sonarr e Prowlarr.",
+    "imgAlt": "Arquitetura do HomeLab: o GitHub alimenta o ArgoCD, que reconcilia um único nó k3s com Traefik, login com Google, cert-manager, sealed-secrets, monitoramento, logs, 18 apps e um CronJob de backup que grava no Cloudflare R2. O Traefik também serve o servidor de streaming, que roda em Docker Compose na mesma VPS: Jellyfin, Seerr, Radarr, Sonarr e Prowlarr.",
     "poll": "consulta",
     "sync": "reconcilia",
     "around": "ao redor do nó",
@@ -59,14 +59,15 @@
   },
   "apps": {
     "eyebrow": "Aplicações",
-    "title": "22 apps, todos declarados em git.",
-    "lead": "Dezessete vivem em apps/, com uma pasta e uma Application do ArgoCD cada; Capô Aberto em produção e staging contam como dois. Os outros cinco são o servidor de streaming, em Docker Compose na mesma VPS.",
+    "title": "23 apps, todos declarados em git.",
+    "lead": "Dezoito vivem em apps/, com uma pasta e uma Application do ArgoCD cada; Capô Aberto em produção e staging contam como dois. Os outros cinco são o servidor de streaming, em Docker Compose na mesma VPS.",
     "chess": "Uma plataforma de xadrez com cliente web, servidor de partidas, Postgres e Redis. A seção do dashboard acompanha partidas ativas, jogadores conectados e carga do Stockfish.",
     "pixel": "Um mundo 2D estilo Gather com chat e voz por proximidade. A sinalização passa pelo Traefik, e a mídia WebRTC vai direto ao nó em UDP 7882 e TCP 7881.",
     "mixtape": "Uma biblioteca aberta de equipamentos de som 3D interativos, como um player de MP3 e um CD player, com um volume persistente de 5 GiB.",
     "gabarito": "Simulados no formato real da prova, começando pela seleção ETE-PE 2027.",
     "sotto": "Transcrição ao vivo bilíngue em inglês e português via Deepgram, com resumos por IA solicitados através do 9Router. O áudio nunca é gravado em disco.",
     "router": "Um gateway de IA auto-hospedado com fallback de rate limit para o Claude Code. Roda uma imagem fixada, com timeouts longos de streaming e um volume persistente para o estado.",
+    "core": "O portal privado deste homelab: cada serviço com disponibilidade, links e comandos, e os runbooks para quando algo quebra. Lê o Prometheus e não altera nada.",
     "capo": "Um app web e uma API em produção, sob network policies, com dashboards próprios no Grafana e logs no Loki.",
     "tcc": "Um site privado do meu TCC: o PDF, os slides da última reunião com o orientador e os notebooks executados, atrás de login no app.",
     "origin": "A landing page da empresa, publicada a partir de uma imagem fixada em um SHA de commit.",
@@ -96,7 +97,7 @@
   "plat": {
     "eyebrow": "Plataforma",
     "title": "As camadas por baixo dos apps.",
-    "lead": "Sete das 25 Applications do ArgoCD são plataforma: cert-manager, sealed-secrets, configuração do cluster, login com Google, monitoramento e o par de logs Loki e Alloy. Mais uma publica o servidor de streaming.",
+    "lead": "Sete das 26 Applications do ArgoCD são plataforma: cert-manager, sealed-secrets, configuração do cluster, login com Google, monitoramento e o par de logs Loki e Alloy. Mais uma publica o servidor de streaming.",
     "k3s": "Um único nó com plano de controle e kubelet em um só processo. Traefik, CoreDNS e armazenamento local-path vêm embutidos.",
     "argo": "Uma Application raiz observa argocd/ e cada manifesto ali vira um app gerenciado, com prune e self-heal automáticos.",
     "tls": "O Traefik roteia por hostname. O cert-manager emite um certificado Let’s Encrypt por host via HTTP-01, e um registro wildcard cobre todos os hosts *.lab.",
@@ -106,7 +107,7 @@
     "backups": "Um CronJob roda pg_dump às 03:00 UTC nos bancos chesskernel, capoaberto e capoaberto_staging e envia ao Cloudflare R2. Por banco, mantém no máximo 14 dumps por 14 dias, sob um limite de tamanho que protege o plano gratuito.",
     "backupsT": "Backups noturnos",
     "ssoT": "Login com Google",
-    "sso": "Minhas ferramentas pessoais abrem com uma conta Google e sem senha. O oauth2-proxy fica na frente do ArgoCD, do Grafana, do 9Router e do servidor de streaming, e o Traefik consulta ele antes que qualquer requisição chegue ao app."
+    "sso": "Minhas ferramentas pessoais abrem com uma conta Google e sem senha. O oauth2-proxy fica na frente do ArgoCD, do Grafana, do 9Router, do Core e do servidor de streaming, e o Traefik consulta ele antes que qualquer requisição chegue ao app."
   },
   "ops": {
     "eyebrow": "Operação",
