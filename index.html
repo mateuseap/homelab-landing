@@ -25,7 +25,7 @@
     </script>
 
     <title>HomeLab: one VPS, declared in git</title>
-    <meta name="description" content="A GitOps Kubernetes platform running 17 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository." />
+    <meta name="description" content="A GitOps Kubernetes platform running 22 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository." />
     <meta name="author" content="Mateus Elias" />
     <link rel="canonical" href="https://homelab.mateuseap.com/" />
 
@@ -40,7 +40,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="HomeLab" />
     <meta property="og:title" content="HomeLab: one VPS, declared in git" />
-    <meta property="og:description" content="A GitOps Kubernetes platform running 17 apps on a single small VPS, declared in one git repository." />
+    <meta property="og:description" content="A GitOps Kubernetes platform running 22 apps on a single small VPS, declared in one git repository." />
     <meta property="og:url" content="https://homelab.mateuseap.com/" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://homelab.mateuseap.com/og-image.png" />
@@ -49,7 +49,7 @@
     <meta property="og:image:alt" content="HomeLab: one VPS, declared in git" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="HomeLab: one VPS, declared in git" />
-    <meta name="twitter:description" content="A GitOps Kubernetes platform running 17 apps on a single small VPS, declared in one git repository." />
+    <meta name="twitter:description" content="A GitOps Kubernetes platform running 22 apps on a single small VPS, declared in one git repository." />
     <meta name="twitter:image" content="https://homelab.mateuseap.com/og-image.png" />
     <meta name="twitter:image:alt" content="HomeLab: one VPS, declared in git" />
 
@@ -59,7 +59,7 @@
         "@type": "WebSite",
         "name": "HomeLab",
         "url": "https://homelab.mateuseap.com/",
-        "description": "A GitOps Kubernetes platform running 17 apps on a single 2 vCPU / 8 GB k3s node, declared in one git repository.",
+        "description": "A GitOps Kubernetes platform running 22 apps on a single 2 vCPU / 8 GB k3s node, declared in one git repository.",
         "inLanguage": ["en", "pt-BR", "es"],
         "author": {
           "@type": "Person",
@@ -167,7 +167,7 @@
         <div class="ha-container hero-inner">
           <p class="ha-eyebrow" data-i18n="hero.eyebrow">GitOps on k3s</p>
           <h1 class="ha-display" data-i18n="hero.title">One VPS, declared in git.</h1>
-          <p class="ha-lede" data-i18n="hero.lead">A GitOps Kubernetes platform running 17 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.</p>
+          <p class="ha-lede" data-i18n="hero.lead">A GitOps Kubernetes platform running 22 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.</p>
           <div class="ha-button-group ha-button-group--center ha-button-group--cols hero-actions">
             <a class="ha-button ha-button--primary" href="https://github.com/mateuseap/homelab" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg><span data-i18n="hero.repo">View the repository</span></a>
             <a class="ha-button ha-button--secondary" href="https://argo.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.argo">ArgoCD</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
@@ -175,7 +175,7 @@
           </div>
           <ul class="ha-stat-grid stats">
             <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">2 vCPU / 8 GB</strong><span class="ha-stat__label" data-i18n="hero.s1">single k3s node</span></li>
-            <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">17</strong><span class="ha-stat__label" data-i18n="hero.s2">apps deployed</span></li>
+            <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">22</strong><span class="ha-stat__label" data-i18n="hero.s2">apps deployed</span></li>
             <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">25</strong><span class="ha-stat__label" data-i18n="hero.s3">ArgoCD Applications</span></li>
             <li class="ha-stat ha-stat--compact"><strong class="ha-stat__value">3</strong><span class="ha-stat__label" data-i18n="hero.s4">Grafana dashboards</span></li>
           </ul>
@@ -207,7 +207,7 @@
           </div>
           <figure class="diagram">
             <div class="diagram-scroll" id="diagram" role="region" tabindex="0" data-i18n-attr="aria-label:arch.alt" aria-label="HomeLab architecture diagram">
-              <img src="/architecture.svg" alt="HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, cert-manager, sealed-secrets, monitoring, logging, 17 apps and a backup CronJob that writes to Cloudflare R2." width="1000" height="600" loading="lazy" decoding="async" />
+              <img src="/architecture.svg" alt="HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, Google sign-in, cert-manager, sealed-secrets, monitoring, logging, 17 apps and a backup CronJob that writes to Cloudflare R2. Traefik also serves the streaming server, which runs in Docker Compose on the same VPS: Jellyfin, Seerr, Radarr, Sonarr and Prowlarr." width="1000" height="640" loading="lazy" decoding="async" />
             </div>
             <div class="arch-stack" role="group" data-i18n-attr="aria-label:arch.stackLabel" aria-label="HomeLab architecture, stacked">
               <ol class="arch-flow">
@@ -220,15 +220,21 @@
                   <ul class="arch-grid">
                     <li class="arch-node"><strong>Traefik</strong><span>TLS · routes by hostname</span></li>
                     <li class="arch-node"><strong>cert-manager</strong><span>Let’s Encrypt, HTTP-01</span></li>
-                    <li class="arch-node arch-wide"><strong>17 apps (apps/)</strong><span>ChessKernel · PixelHub + LiveKit · Mixtape · Gabarito · Sotto · 9Router · TCC · Origin Labs · Halora · Capô Aberto (production + staging) · Bichos · Rabisco · Testemunha · Compilers · Bem-casado · HomeLab</span></li>
+                    <li class="arch-node arch-wide"><strong>Google sign-in</strong><span>for the personal tools</span></li>
+                    <li class="arch-node arch-wide"><strong>17 apps (apps/)</strong><ul class="arch-chips"><li><a href="https://chesskernel.com" target="_blank" rel="noopener noreferrer">ChessKernel</a></li><li><a href="https://pixelhub.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">PixelHub</a></li><li><a href="https://mixtape.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Mixtape</a></li><li><a href="https://gabarito.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Gabarito</a></li><li><a href="https://sotto.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Sotto</a></li><li><a href="https://9router.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">9Router</a></li><li><a href="https://capoaberto.com.br" target="_blank" rel="noopener noreferrer">Capô Aberto</a></li><li><a href="https://staging.capoaberto.com.br" target="_blank" rel="noopener noreferrer">Capô staging</a></li><li><a href="https://tcc.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">TCC</a></li><li><a href="https://originlabs.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Origin Labs</a></li><li><a href="https://designsystem.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Halora</a></li><li><a href="https://bichos.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Bichos</a></li><li><a href="https://rabisco.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Rabisco</a></li><li><a href="https://testemunha.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Testemunha</a></li><li><a href="https://compilers.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Compilers</a></li><li><a href="https://usebemcasado.com.br" target="_blank" rel="noopener noreferrer">Bem-casado</a></li><li><a href="https://homelab.mateuseap.com" target="_blank" rel="noopener noreferrer">HomeLab</a></li></ul></li>
                     <li class="arch-node"><strong>Postgres + Redis</strong><span>ChessKernel, Capô Aberto staging</span></li>
                     <li class="arch-node"><strong>Backup CronJob</strong><span>pg_dump · 03:00 UTC</span></li>
                     <li class="arch-node"><strong>sealed-secrets</strong><span>decrypts in-cluster</span></li>
-                    <li class="arch-node"><strong>Prometheus</strong><span>+ Grafana</span></li>
+                    <li class="arch-node"><strong>Prometheus + Grafana</strong><span>metrics and dashboards</span></li>
                     <li class="arch-node"><strong>Loki + Alloy</strong><span>72 h of logs</span></li>
-                    <li class="arch-node arch-wide arch-host"><strong>Host</strong><span>swap · fail2ban · key-only SSH · inotify limits · streaming server</span></li>
                   </ul>
                 </li>
+                <li class="arch-link" aria-hidden="true"><span data-i18n="arch.beside">same VPS</span></li>
+                <li class="arch-zone">
+                  <p class="arch-zone-title">Streaming server · Docker Compose</p>
+                  <ul class="arch-chips"><li><a href="https://jellyfin.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Jellyfin</a></li><li><a href="https://seerr.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Seerr</a></li><li><a href="https://radarr.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Radarr</a></li><li><a href="https://sonarr.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Sonarr</a></li><li><a href="https://prowlarr.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">Prowlarr</a></li></ul>
+                </li>
+                <li class="arch-node arch-host"><strong>Host</strong><span>swap · fail2ban · key-only SSH · inotify limits</span></li>
                 <li class="arch-link" aria-hidden="true"><span data-i18n="arch.around">around the node</span></li>
                 <li class="arch-zone arch-outer">
                   <ul class="arch-grid">
@@ -248,8 +254,8 @@
         <div class="ha-container">
           <div class="ha-section-heading ha-section-heading--center">
             <p class="ha-eyebrow" data-i18n="apps.eyebrow">Applications</p>
-            <h2 class="ha-h2" id="apps-h" data-i18n="apps.title">17 apps, one folder each.</h2>
-            <p class="ha-lede" data-i18n="apps.lead">Every app lives in apps/ with one Application manifest in argocd/. Capô Aberto production and staging count as two.</p>
+            <h2 class="ha-h2" id="apps-h" data-i18n="apps.title">22 apps, all declared in git.</h2>
+            <p class="ha-lede" data-i18n="apps.lead">Seventeen live in apps/, one folder and one ArgoCD Application each; Capô Aberto production and staging count as two. The other five are the streaming server, in Docker Compose on the same VPS.</p>
           </div>
           <ul class="ha-card-grid" id="app-grid">
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#ff4d00"><div class="ha-card__header"><span class="ha-card__badge app-badge" aria-hidden="true">CK</span><div><h3 class="ha-card__title">ChessKernel</h3><a class="ha-link ha-link--plain host" href="https://chesskernel.com" target="_blank" rel="noopener noreferrer">chesskernel.com</a></div></div><p class="ha-card__text" data-i18n="apps.chess">A chess platform with a web client, a game server, Postgres and Redis. Its dashboard section tracks active games, connected players and Stockfish load.</p><div class="ha-card__footer"><span class="ha-tag">Postgres</span><span class="ha-tag">Redis</span><span class="ha-tag">Stockfish</span></div></li>
@@ -270,6 +276,17 @@
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#c9a227"><div class="ha-card__header"><span class="ha-card__badge app-badge" aria-hidden="true">BC</span><div><h3 class="ha-card__title">Bem-casado</h3><a class="ha-link ha-link--plain host" href="https://usebemcasado.com.br" target="_blank" rel="noopener noreferrer">usebemcasado.com.br</a></div></div><p class="ha-card__text" data-i18n="apps.bemcasado">A private photo and video wall per wedding. Couples buy a plan with Pix and the wall is ready once the payment lands. Guests scan a QR invite on their table and post from the browser with no app or account, and the media is encrypted at rest.</p><div class="ha-card__footer"><span class="ha-tag">Python</span><span class="ha-tag">Stdlib</span></div></li>
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#f43f5e"><div class="ha-card__header"><span class="ha-card__badge app-badge" aria-hidden="true">HL</span><div><h3 class="ha-card__title">HomeLab</h3><a class="ha-link ha-link--plain host" href="https://homelab.mateuseap.com" target="_blank" rel="noopener noreferrer">homelab.mateuseap.com</a></div></div><p class="ha-card__text" data-i18n="apps.landing">This site. A plain HTML, CSS and JS image published to GHCR and served by the very cluster it describes.</p><div class="ha-card__footer"><span class="ha-tag">nginx</span><span class="ha-tag">GHCR</span></div></li>
           </ul>
+          <div class="group-heading">
+            <h3 class="ha-h3" data-i18n="apps.mediaT">Streaming server</h3>
+            <p data-i18n="apps.mediaLead">Movies and series in the browser, on the phone and on the TV. Five apps in Docker Compose beside the cluster, with their own network and storage rules. Traefik gives them TLS and Google sign-in keeps them private.</p>
+          </div>
+          <ul class="ha-card-grid platform-grid" id="media-grid">
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#00a4dc"><div class="ha-card__header"><span class="ha-card__badge app-badge" aria-hidden="true">JF</span><div><h4 class="ha-card__title">Jellyfin</h4><a class="ha-link ha-link--plain host" href="https://jellyfin.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">jellyfin.lab.mateuseap.com</a></div></div><p class="ha-card__text" data-i18n="apps.jellyfin">The player. It streams the library to the browser, the phone and the TV, and signs new devices in with Quick Connect.</p><div class="ha-card__footer"><span class="ha-tag">Quick Connect</span><span class="ha-tag" data-i18n="apps.google">Google sign-in</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#818cf8"><div class="ha-card__header"><span class="ha-card__badge app-badge" aria-hidden="true">SE</span><div><h4 class="ha-card__title">Seerr</h4><a class="ha-link ha-link--plain host" href="https://seerr.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">seerr.lab.mateuseap.com</a></div></div><p class="ha-card__text" data-i18n="apps.seerr">Where a movie or a series is requested. Search, press request, and it shows up in Jellyfin when it is ready.</p><div class="ha-card__footer"><span class="ha-tag" data-i18n="apps.google">Google sign-in</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#ffc230"><div class="ha-card__header"><span class="ha-card__badge app-badge" aria-hidden="true">RR</span><div><h4 class="ha-card__title">Radarr</h4><a class="ha-link ha-link--plain host" href="https://radarr.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">radarr.lab.mateuseap.com</a></div></div><p class="ha-card__text" data-i18n="apps.radarr">Manages the movies: follows each request, picks the release and files it in the library.</p><div class="ha-card__footer"><span class="ha-tag" data-i18n="apps.google">Google sign-in</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#35c5f4"><div class="ha-card__header"><span class="ha-card__badge app-badge" aria-hidden="true">SN</span><div><h4 class="ha-card__title">Sonarr</h4><a class="ha-link ha-link--plain host" href="https://sonarr.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">sonarr.lab.mateuseap.com</a></div></div><p class="ha-card__text" data-i18n="apps.sonarr">Does the same for series, season by season, and picks up new episodes as they air.</p><div class="ha-card__footer"><span class="ha-tag" data-i18n="apps.google">Google sign-in</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#e66001"><div class="ha-card__header"><span class="ha-card__badge app-badge" aria-hidden="true">PW</span><div><h4 class="ha-card__title">Prowlarr</h4><a class="ha-link ha-link--plain host" href="https://prowlarr.lab.mateuseap.com" target="_blank" rel="noopener noreferrer">prowlarr.lab.mateuseap.com</a></div></div><p class="ha-card__text" data-i18n="apps.prowlarr">One place for the search sources, kept in sync with Radarr and Sonarr.</p><div class="ha-card__footer"><span class="ha-tag" data-i18n="apps.google">Google sign-in</span></div></li>
+          </ul>
           <p class="ha-caption note" data-i18n="apps.retired">Retired: Forja-Mundo was removed, and Faz Aí was renamed Bichos.</p>
         </div>
       </section>
@@ -284,13 +301,12 @@
           <ul class="ha-card-grid platform-grid">
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#ff4d00"><h3 class="ha-card__title">k3s</h3><p class="ha-card__text" data-i18n="plat.k3s">A single node with the control plane and kubelet in one process. Traefik, CoreDNS and local-path storage come bundled.</p><div class="ha-card__footer"><span class="ha-tag">2 vCPU / 8 GB</span></div></li>
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#ff8c42"><h3 class="ha-card__title">ArgoCD</h3><p class="ha-card__text" data-i18n="plat.argo">One root Application watches argocd/ and every manifest there becomes a managed app, with automated prune and self-heal.</p><div class="ha-card__footer"><span class="ha-tag">app-of-apps</span><span class="ha-tag">sync waves</span></div></li>
-            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#3b82f6"><h3 class="ha-card__title">Traefik + cert-manager</h3><p class="ha-card__text" data-i18n="plat.tls">Traefik routes by hostname. cert-manager issues a Let’s Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.</p><div class="ha-card__footer"><span class="ha-tag">cert-manager v1.15.3</span></div></li>
-            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#a855f7"><h3 class="ha-card__title">sealed-secrets</h3><p class="ha-card__text" data-i18n="plat.sealed">Secrets are encrypted with the cluster key and committed as SealedSecrets, so the repository can stay public.</p><div class="ha-card__footer"><span class="ha-tag">chart 2.19.1</span></div></li>
-            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#22c55e"><h3 class="ha-card__title">Prometheus + Grafana</h3><p class="ha-card__text" data-i18n="plat.metrics">Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capô Aberto.</p><div class="ha-card__footer"><span class="ha-tag">kube-prometheus-stack 62.7.0</span></div></li>
-            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#06b6d4"><h3 class="ha-card__title">Loki + Alloy</h3><p class="ha-card__text" data-i18n="plat.logs">Alloy tails container logs from the Capô Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.</p><div class="ha-card__footer"><span class="ha-tag">Loki 6.16.0</span><span class="ha-tag">Alloy 0.12.5</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#3b82f6"><h3 class="ha-card__title">Traefik + cert-manager</h3><p class="ha-card__text" data-i18n="plat.tls">Traefik routes by hostname. cert-manager issues a Let’s Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.</p><div class="ha-card__footer"><span class="ha-tag">cert-manager v1.22.0</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#a855f7"><h3 class="ha-card__title">sealed-secrets</h3><p class="ha-card__text" data-i18n="plat.sealed">Secrets are encrypted with the cluster key and committed as SealedSecrets, so the repository can stay public.</p><div class="ha-card__footer"><span class="ha-tag">chart 2.22.0</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#22c55e"><h3 class="ha-card__title">Prometheus + Grafana</h3><p class="ha-card__text" data-i18n="plat.metrics">Scraped every 60 seconds with 5 days of retention and Alertmanager off, trimmed for one vCPU. Three dashboards cover the platform and Capô Aberto.</p><div class="ha-card__footer"><span class="ha-tag">kube-prometheus-stack 96.9.5</span></div></li>
+            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#06b6d4"><h3 class="ha-card__title">Loki + Alloy</h3><p class="ha-card__text" data-i18n="plat.logs">Alloy tails container logs from the Capô Aberto, monitoring, logging and ArgoCD namespaces into a single-binary Loki with 72 hours of retention.</p><div class="ha-card__footer"><span class="ha-tag">Loki 3.7</span><span class="ha-tag">Alloy 1.17.0</span></div></li>
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#eab308"><h3 class="ha-card__title" data-i18n="plat.backupsT">Nightly backups</h3><p class="ha-card__text" data-i18n="plat.backups">A CronJob runs pg_dump at 03:00 UTC for the chesskernel, capoaberto and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.</p><div class="ha-card__footer"><span class="ha-tag">Cloudflare R2</span></div></li>
             <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#6366f1"><h3 class="ha-card__title" data-i18n="plat.ssoT">Google sign-in</h3><p class="ha-card__text" data-i18n="plat.sso">My personal tools open with one Google account and no password. oauth2-proxy sits in front of ArgoCD, Grafana, 9Router and the streaming server, and Traefik asks it before any request reaches the app.</p><div class="ha-card__footer"><span class="ha-tag">oauth2-proxy v7.15.6</span></div></li>
-            <li class="ha-card ha-card--glass ha-card--wash" style="--ha-cor:#14b8a6"><h3 class="ha-card__title" data-i18n="plat.mediaT">Streaming server</h3><p class="ha-card__text" data-i18n="plat.media">Movies and series in the browser, on the phone and on the TV. Jellyfin plays the library and Seerr takes the requests. It runs in Docker Compose beside the cluster, with its own network and storage rules, and Traefik gives it TLS.</p><div class="ha-card__footer"><span class="ha-tag">Jellyfin</span><span class="ha-tag">Seerr</span><span class="ha-tag">Docker Compose</span></div></li>
           </ul>
         </div>
       </section>

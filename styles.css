@@ -127,6 +127,22 @@
   }
 }
 
+/* ha-card has height: 100%, which stops flex items from stretching to the row. */
+#media-grid > li {
+  height: auto;
+}
+
+.group-heading {
+  max-width: 680px;
+  margin: 56px auto 24px;
+  text-align: center;
+}
+
+.group-heading p {
+  margin-top: 8px;
+  color: var(--ha-muted);
+}
+
 .note {
   margin-top: 28px;
   text-align: center;
@@ -159,7 +175,7 @@
   width: 100%;
   min-width: 760px;
   height: auto;
-  aspect-ratio: 1000 / 600;
+  aspect-ratio: 1000 / 640;
 }
 
 /* ---------- stacked architecture (replaces the wide SVG on small screens) ---------- */
@@ -206,6 +222,25 @@
   overflow-wrap: anywhere;
 }
 
+.arch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.arch-chips a {
+  display: block;
+  padding: 5px 10px;
+  border: 1px solid var(--ha-border-strong);
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--ha-text);
+  text-decoration: none;
+}
+
 .arch-accent {
   background: var(--ha-accent-fill);
   box-shadow: var(--ha-shadow-accent);
@@ -214,6 +249,10 @@
 .arch-accent strong,
 .arch-accent span {
   color: var(--ha-on-accent);
+}
+
+.arch-flow > .arch-host {
+  margin-top: 12px;
 }
 
 .arch-host {
