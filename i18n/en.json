@@ -67,7 +67,7 @@
     "gabarito": "Practice exams in the real test format, starting with the ETE-PE 2027 selection.",
     "sotto": "Bilingual English and Portuguese live transcription through Deepgram, with AI summaries requested through 9Router. Audio is never written to disk.",
     "router": "A self-hosted AI gateway with rate-limit fallback for Claude Code. It runs a pinned image with long streaming timeouts and a persistent volume for its state.",
-    "core": "The first page of this homelab. It says whether everything is running and what needs attention, with load, disks, backups and five days of availability, plus the links, commands and runbooks of every service. It reads Prometheus and changes nothing.",
+    "core": "The first page of this homelab. It says whether everything is running and what needs attention, with load, disks, backups and five days of availability, plus the links, commands and runbooks of every service. It reads Prometheus and changes nothing on the server. It is also where I choose who may open each app.",
     "capo": "A web app and API in production, under network policies, with its own Grafana dashboards and Loki logs.",
     "tcc": "A private site for my undergraduate thesis: the PDF, the latest advisor meeting slides and executed notebooks behind an app-level login.",
     "origin": "The company landing page, deployed from an image pinned to a commit SHA.",
@@ -108,7 +108,7 @@
     "backups": "A CronJob runs pg_dump at 03:00 UTC for the chesskernel, capoaberto and capoaberto_staging databases and uploads to Cloudflare R2. Per database it keeps at most 14 dumps for 14 days, under a hard size cap that protects the free tier.",
     "backupsT": "Nightly backups",
     "ssoT": "Google sign-in",
-    "sso": "My personal tools open with one Google account and no password. oauth2-proxy sits in front of ArgoCD, Grafana, 9Router, Core and the streaming server, and Traefik asks it before any request reaches the app."
+    "sso": "My personal tools open with a Google account and no password, and I choose which ones each person may open. oauth2-proxy sits in front of ArgoCD, Grafana, 9Router, Core and the streaming server, and Traefik asks who it is and whether they may come in before any request reaches the app."
   },
   "ops": {
     "eyebrow": "Operations",
