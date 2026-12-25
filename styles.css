@@ -143,6 +143,54 @@
   color: var(--ha-muted);
 }
 
+/* Two screens of Core, in the theme of the page. On a phone, only the one that is read there. */
+.screens {
+  display: grid;
+  grid-template-columns: minmax(0, 1600fr) minmax(0, 462fr); /* the shapes of the two pictures, so both have the same height */
+  gap: 20px;
+  margin: 0 0 44px;
+}
+
+.screen {
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px var(--ha-line, rgb(127 127 127 / 0.22)), var(--ha-shadow-raised);
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+:root[data-theme="light"] .on-dark,
+:root:not([data-theme="light"]) .on-light {
+  display: none !important;
+}
+
+.screens .note {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  color: var(--ha-muted);
+}
+
+@media (max-width: 660px) {
+  .screens {
+    grid-template-columns: minmax(0, 280px);
+    justify-content: center;
+  }
+
+  .screen--wide {
+    display: none;
+  }
+
+  .screen--phone {
+    border-radius: 30px;
+  }
+}
+
 .note {
   margin-top: 28px;
   text-align: center;
