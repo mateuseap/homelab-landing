@@ -92,7 +92,7 @@
     "mixtape": "Una biblioteca abierta de equipos de sonido 3D interactivos, como un reproductor de MP3 y un reproductor de CD, con un volumen persistente de 5 GiB.",
     "gabarito": "Simulacros en el formato real del examen, empezando por la selección ETE-PE 2027.",
     "sotto": "Escribe la reunión mientras ocurre, en inglés y portugués, y sabe quién habla. Guarda las palabras y el sonido para buscar y volver a escuchar, y resume con decisiones y tareas a través de 9Router. Fuera de registro, no queda nada.",
-    "halden": "Dirige Claude Code, Kiro y Antigravity en mis propios ordenadores desde cualquier dispositivo. Google abre la puerta, el propio ordenador comprueba la llave de acceso, y el servidor solo lleva mensajes que no puede leer.",
+    "halden": "Dirige Claude Code, Kiro y Antigravity en mis propios ordenadores desde cualquier dispositivo, con editor de código y avisos en el móvil. Google abre la puerta, el propio ordenador comprueba la llave de acceso, y el servidor solo lleva mensajes que no puede leer.",
     "passkey": "Llave de acceso",
     "router": "Un gateway de IA autoalojado con fallback de rate limit para Claude Code. Ejecuta una imagen fijada, con timeouts largos de streaming y un volumen persistente para su estado.",
     "core": "La primera página de este homelab y el lugar desde donde se opera: qué está en marcha, qué necesita atención y el botón que lo resuelve. También guarda los enlaces, comandos y guías de cada servicio.",
