@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: radial-gradient(620px 520px at 80% 46%, #ff5a0f40 0, transparent 72%), radial-gradient(520px 380px at 6% 108%, #6f3cff26 0, transparent 70%), #0b0a0a; color: #fff; font-family: Inter; }
+h1 { font-size: 104px; line-height: .98; } .say { width: 560px; } .say p { font: 500 31px/1.4 "JetBrains Mono"; color: #ff8a4c; letter-spacing: -0.02em; } .say small { display: block; margin-top: 16px; font: 400 25px/1.45 Inter; color: #b1aca8; letter-spacing: 0; }
+.me { left: 748px; top: 173px; width: 284px; height: 284px; border-radius: 50%; box-shadow: 0 0 0 7px #0b0a0a, 0 0 0 11px #ff5a0f, 0 30px 70px #000; }
+.orbit { left: 890px; top: 315px; border: 2px solid #ffffff17; border-radius: 50%; translate: -50% -50%; } .app { width: 74px; height: 74px; translate: -50% -50%; filter: drop-shadow(0 14px 20px #0009); }
+</style>
+<i class="abs orbit" style="width:492px;height:492px"></i><i class="abs orbit" style="width:760px;height:760px;opacity:.6"></i>
+<div class="say"><h1>Mateus Elias</h1><p>Software Engineer<small>Web platforms and self-hosted infrastructure.</small></p></div><img class="abs me" src="parts/avatar.jpg">
+<script>["bemcasado", "chesskernel", "drop", "capoaberto", "mixtape", "sotto", "pixelhub", "core", "gabarito"].forEach((n, i) => { const a = (i / 9) * 2 * Math.PI - 1.25, e = new Image(); e.src = `parts/icons/${n}.svg`; e.className = "abs app"; e.style.left = 890 + 246 * Math.cos(a) + "px"; e.style.top = 315 + 246 * Math.sin(a) + "px"; document.body.append(e); });</script>
