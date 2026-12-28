@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: linear-gradient(#a4ddf3 0 392px, #9ad67a 392px 404px, #7cc25c 404px); font-family: Pixelify; }
+h1 { left: 60px; top: 58px; font: 700 128px/1 Pixelify; color: #e8463c; letter-spacing: 2px; text-shadow: 5px 0 #1d1a2b, -5px 0 #1d1a2b, 0 5px #1d1a2b, 0 -5px #1d1a2b, 5px 5px #1d1a2b, -5px 5px #1d1a2b, 5px -5px #1d1a2b, -5px -5px #1d1a2b, 0 13px #1d1a2b; }
+p { left: 62px; top: 216px; font: 600 36px/1.25 Pixelify; color: #1d1a2b; } canvas { image-rendering: pixelated; } .ground { border-radius: 50%; background: #5aa63e; } .cloud { background: #fff; opacity: .75; }
+</style>
+<i class="abs cloud" style="left:930px;top:70px;width:150px;height:30px"></i><i class="abs cloud" style="left:960px;top:40px;width:80px;height:30px"></i><i class="abs cloud" style="left:700px;top:132px;width:110px;height:24px"></i>
+<h1 class="abs">BICHOS</h1><p class="abs">Choque um ovo, ensine o seu bicho<br>e leve para o torneio.</p>
+<script>
+// The creatures of the game (movimento-3/bichos/src/sprites.ts), bigger.
+const WHO = {
+  agua: ["#4fb3ff", "#ff8fb1", "...oo....oo...|..owwo..owwo..|..oeeo..oeeo..|.obbbbbbbbbbo.|obbbbbbbbbbbbo|obbccccccccbbo|obcccmmmmcccbo|.obccccccccbo.|..obbo..obbo..|..oxxo..oxxo.."],
+  fogo: ["#ff7a3d", "#ffd23f", "..oooo........|.obbbbo....xx.|obewbbbo..xxx.|obeebbbbooxx..|obbbbbbbbbbo..|.occccccbbbo...|..obbbbbbbo....|..ob.o.ob.o....|..oo..oo......."],
+  planta: ["#6fd35c", "#2f9e44", ".....xx.......|....xxxx.xx...|.....xx.xxx...|....oooooo....|...obbbbbbo...|..obewbbewbo..|..obeebbeebo..|..obbccccbbo...|...obbbbbbo...|...oo....oo..."],
+  raio: ["#ffd23f", "#ff8a00", "oo........oo..|obo......obo..|.obooooooobo..|.obbbbbbbbbo..|obewbbbbewbbo.|obeebxxbeebbo.|.obbbbbbbbbo.x|..obccccbbo.xx|..obbbbbbo..x.|..oo....oo...."],
+  sombra: ["#9a7bff", "#5b3fbf", "....oooooo....|...obbbbbbo...|..obbbbbbbbo..|..obewbbewbo..|..obeebbeebo..|..obbbbbbbbo..|..obbbmmbbbo..|..obbbbbbbbo..|..obobbobbobo..|..o.o..o..o..."],
+};
+for (const [n, x, foot, k] of [["planta", 76, 470, 10], ["raio", 262, 452, 10], ["sombra", 640, 450, 10], ["agua", 446, 596, 19], ["fogo", 826, 552, 22]]) {
+  const [b, a, rows] = WHO[n], pal = { o: "#1d1a2b", b, c: "#fff6df", e: "#1d1a2b", w: "#fff", x: a, m: "#c0394b" }, c = document.createElement("canvas"), g = c.getContext("2d"), R = rows.split("|"); c.width = 15; c.height = R.length;
+  R.forEach((r, y) => [...r].forEach((p, i) => { if (pal[p]) { g.fillStyle = pal[p]; g.fillRect(i, y, 1, 1); } })); c.className = "abs"; c.style.cssText = `width:${15 * k}px;height:${R.length * k}px;left:${x}px;top:${foot - R.length * k}px`;
+  const s = document.createElement("i"); s.className = "abs ground"; s.style.cssText = `width:${15 * k}px;height:${2.6 * k}px;left:${x - k / 2}px;top:${foot - 1.5 * k}px`; document.body.append(s, c); }
+</script>

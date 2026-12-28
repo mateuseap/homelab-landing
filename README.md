@@ -45,9 +45,20 @@ python3 -m http.server 8080
 | i18n/ | en.json, pt.json, es.json |
 | img/ | Core's pictures, one for each theme, with invented problems. Taken from the demo of the `core` repository (`CORE_STATUS=mock`) |
 | architecture.svg | The architecture diagram, themed by the page |
-| favicon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, og-image.png, manifest.webmanifest | Brand icons and social image |
+| favicon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest | Brand icons |
+| previews/ | The source of the link previews, one page for each app, and `draw.mjs`, which turns them into pictures. Not shipped |
+| img/cards/ | The pictures drawn from it: this page, and the apps that cannot carry their own |
 | robots.txt, sitemap.xml | Crawler files |
 | Dockerfile, docker/nginx.conf | The nginx image |
+
+## Link previews
+
+What a chat shows when the address of an app is pasted. There are two ways:
+
+- **The app has its own repository**: it carries the tags in its HTML and the picture next to it (`og.jpg`). Draw it with `OUT=/tmp node previews/draw.mjs sotto` and copy the result.
+- **The app is behind the login, or is not ours**: a chat would only see the login. The gateway sends whoever draws previews, and nobody else, to `docker/nginx.conf`, which answers with a title, a sentence and a picture of `img/cards/`. Nothing of the app is reachable that way.
+
+For a new app of the second kind: a page in `previews/` (or a line in `previews/service.html`), `node previews/draw.mjs <name>`, two lines in `docker/nginx.conf`, and its name in `apps/landing/previews.yaml` of the HomeLab repository. A chat keeps the picture it saw for days: to replace one, give it a new name.
 
 ## Keeping facts current
 

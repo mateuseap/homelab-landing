@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: linear-gradient(#ffffff0d 2px, transparent 2px) 0 238px/100% 62px no-repeat, #14121d; color: #f4ead6; font-family: Bricolage; }
+h1 { font: 700 104px/1 Pixelify; color: #f6b04a; letter-spacing: 0; left: 0; right: 0; top: 52px; text-align: center; } p { left: 0; right: 0; top: 170px; text-align: center; font-size: 31px; color: #b9b3c9; font-weight: 500; }
+.wall { left: 0; right: 0; top: 238px; bottom: 74px; background: repeating-linear-gradient(#2c2840 0 2px, transparent 2px 53px), #1d1a2b; } .floor { left: 0; right: 0; bottom: 0; height: 74px; background: #100e18; }
+.who { bottom: 52px; width: 168px; image-rendering: pixelated; filter: brightness(.34) saturate(.5); } .who.lit { filter: none; }
+.beam { left: 505px; top: 238px; width: 190px; height: 340px; background: linear-gradient(#ffd88a5e, #ffd88a1f); clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); } .spot { left: 487px; bottom: 34px; width: 226px; height: 46px; border-radius: 50%; background: #ffd88a45; }
+</style>
+<h1 class="abs">A Testemunha</h1><p class="abs">Sua IA viu quem foi. Mas ela pode mentir.</p><div class="abs wall"></div><div class="abs floor"></div>
+<div class="abs beam"></div><i class="abs spot"></i>
+<script>[[3, 40], [7, 196], [10, 352], [8, 516, 1], [6, 680], [2, 836], [9, 992]].forEach(([n, x, lit]) => { const i = new Image(); i.src = `parts/who-${n}.png`; i.className = "abs who" + (lit ? " lit" : ""); i.style.left = x + "px"; document.body.append(i); });</script>
