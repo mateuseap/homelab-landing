@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: radial-gradient(700px 460px at 92% 0, #ff6a1f38 0, transparent 70%), radial-gradient(600px 420px at 40% 116%, #7c4dff1f 0, transparent 70%), #0c0b0b; color: #fff; font-family: Inter; }
+.brand { font: 500 22px "JetBrains Mono"; color: #ff8a4c; letter-spacing: 0.02em; } h1 { font-size: 82px; } .say { width: 540px; } .say p { color: #b1aca8; }
+pre { position: absolute; font: 500 22px/1.62 "JetBrains Mono"; border-radius: 20px; padding: 26px 30px; background: #161413; box-shadow: 0 0 0 1px #ffffff1a, 0 30px 60px #000a; color: #ded8d2; } b { color: #ff8a4c; font-weight: 500; } i { color: #8fc7ff; font-style: normal; } u { color: #7d766f; text-decoration: none; }
+</style>
+<div class="say"><div class="brand">CIn-UFPE</div><h1>Compila&shy;dores</h1><p>Featherweight Java e classes no R&#8209;Python: do tipo que não falha ao código de três endereços.</p></div>
+<pre style="left:664px;top:62px;width:470px"><b>class</b> <i>Pair</i> <b>extends</b> Object {
+  Object fst; Object snd;
+  <i>Pair</i> setfst(Object n) {
+    <b>return new</b> Pair(n,
+      <b>this</b>.snd);
+  }
+}</pre><pre style="left:690px;top:376px;width:470px;background:#1d1815"><u>1</u>  t1 = <b>new</b> <i>A</i>
+<u>2</u>  t2 = <b>new</b> <i>Pair</i> t1, t1
+<u>3</u>  t3 = <b>call</b> setfst t2, t1
+<u>4</u>  <b>return</b> t3</pre>

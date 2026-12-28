@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: radial-gradient(760px 560px at 80% 40%, #33402a 0, transparent 72%), #1a1d24; color: #f4f5f2; font-family: Inter; }
+h1 { font-size: 78px; font-weight: 700; } .say { width: 500px; } .say p { color: #b6bcc4; } .brand { font-weight: 700; color: #a9cf74; } .brand img { width: 60px; height: 60px; }
+#b { left: 628px; top: 53px; width: 524px; height: 524px; border-radius: 14px; box-shadow: 0 40px 80px #000a, 0 0 0 8px #ffffff12; }
+.eval { left: 592px; top: 53px; width: 16px; height: 524px; border-radius: 8px; background: linear-gradient(#3a3d44 0 6%, #f4f5f2 6%); }
+</style>
+<div class="say"><div class="brand"><img src="parts/icons/chesskernel.svg">ChessKernel</div><h1>Free, open&#8209;source chess.</h1><p>Play online, challenge bots and analyze every move with Stockfish.</p></div>
+<i class="abs eval"></i><svg class="abs" id="b" viewBox="0 0 360 360"></svg>
+<script type="module">
+// The last move of the Opera Game (Morphy, 1858): Rd8, mate.
+const t = await fetch("parts/board.svg").then(r => r.text()), b = document.querySelector("#b"), defs = t.match(/<defs>[\s\S]*<\/defs>/)[0]; let s = defs;
+"1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5".split("/").forEach((row, y) => { let x = 0; for (let i = 0; i < 8; i++) s += `<rect x="${i * 45}" y="${y * 45}" width="45" height="45" fill="${(i + y) % 2 ? "#769656" : "#eeeed2"}"/>`; if (y === 0) s += '<rect x="135" y="0" width="45" height="45" fill="#f6e05a" opacity=".75"/>'; if (y === 7) s += '<rect x="135" y="315" width="45" height="45" fill="#f6e05a" opacity=".55"/>';
+  for (const k of row) { if (/\d/.test(k)) { x += +k; continue; } s += `<use href="#${k === k.toUpperCase() ? "w" : "b"}${k.toUpperCase()}" x="${x * 45}" y="${y * 45}"/>`; x++; } });
+b.innerHTML = `<g clip-path="url(#bc)">${s}<path d="M157.500 330V64" stroke="#ff8a1f" stroke-width="9" opacity=".82" stroke-linecap="round"/><path d="M157.500 44l-15 24h30z" fill="#ff8a1f" opacity=".9"/></g>`;
+b.append(b.querySelector("use[href='#wR']").cloneNode());
+</script>

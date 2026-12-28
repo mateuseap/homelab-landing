@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: radial-gradient(760px 520px at 88% 10%, #dcebea 0, transparent 70%), #f5f4ee; color: #17211f; font-family: "Instrument Sans"; }
+h1 { font: 500 84px/1 Newsreader; letter-spacing: -0.035em; } h1 em { color: #14707c; } .say { width: 480px; } .say p { color: #56625f; font-size: 26px; }
+.brand { font-size: 34px; } .brand img { width: 60px; height: 60px; border-radius: 15px; }
+.card { left: 590px; top: 84px; width: 700px; height: 640px; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px #17211f14, 0 40px 80px #1c3b3a2b; padding: 40px 44px; }
+.line { display: grid; grid-template-columns: 74px 1fr; font: 400 29px/1.32 Newsreader; padding: 11px 0; width: 520px; } .line time { font: 500 17px/38px "Instrument Sans"; color: #8b9693; }
+.line b { display: block; font: 600 19px/1.4 "Instrument Sans"; } .them b { color: #b4501f; } .me b { color: #14707c; } .now { background: #fbeec4; border-radius: 10px; margin: 4px -16px; width: 552px; padding: 11px 16px; }
+canvas { position: absolute; left: 0; bottom: 104px; }
+</style>
+<div class="say"><div class="brand"><img src="parts/icons/sotto.svg">sotto</div><h1>Seu assistente <em>silencioso</em></h1><p>Ouve a reunião, escreve quem disse o quê e volta ao segundo exato.</p></div>
+<div class="abs card">
+<div class="line them"><time>0:01</time><span><b>Lívia</b>Bom dia! Consegue me ouvir bem?</span></div>
+<div class="line me"><time>0:08</time><span><b>Eu</b>Ouço sim. Falta só o cardápio de inverno.</span></div>
+<div class="line them now"><time>0:39</time><span><b>Lívia</b>Então fica combinado: a gente lança na quinta.</span></div>
+<canvas width="1400" height="260" style="width:700px;height:130px"></canvas></div>
+<script>
+const c = document.querySelector("canvas").getContext("2d"); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+for (let i = 0, x = 60; x < 1400; i++, x += 13) { const me = Math.sin(i / 7.5) > 0.12, gap = Math.abs(Math.sin(i / 7.5) - 0.12) < 0.16; if (gap) continue; const h = 18 + r() * 74 * (0.55 + 0.45 * Math.abs(Math.sin(i / 3))); c.fillStyle = me ? "#2b8b97" : "#d9824f"; c.beginPath(); c.roundRect(x, me ? 126 - h : 134, 7, h, 3.5); c.fill(); }
+</script>

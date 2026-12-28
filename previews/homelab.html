@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: radial-gradient(760px 560px at 84% 30%, #ff5a0f3d 0, transparent 72%), radial-gradient(560px 420px at 8% 110%, #6f3cff2b 0, transparent 70%), #0b0a0a; color: #fff; font-family: Inter; }
+h1 { font-size: 88px; } .say { width: 540px; } .say p { font: 500 24px/1.5 "JetBrains Mono"; color: #ff8a4c; letter-spacing: -0.02em; } .brand img { width: 60px; height: 60px; }
+.box { left: 640px; top: 64px; width: 502px; height: 502px; border-radius: 40px; background: linear-gradient(160deg, #24201e, #141211); box-shadow: 0 0 0 1px #ffffff21, inset 0 1px #ffffff26, 0 50px 90px #000c, 0 0 0 14px #ffffff08; padding: 34px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.box span { aspect-ratio: 1; border-radius: 18px; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff12; display: grid; place-items: center; } .box img { width: 46px; height: 46px; object-fit: contain; }
+</style>
+<div class="say"><div class="brand"><img src="parts/icons/homelab.svg">HomeLab</div><h1>One VPS, declared in git.</h1><p>k3s, ArgoCD and every app<br>I run, in one repository.</p></div><div class="abs box"></div>
+<script>for (const n of "argocd grafana prometheus traefik k3s core halden drop sotto jellyfin bemcasado capoaberto chesskernel gabarito mixtape pixelhub halora rabisco 9router seerr originlabs tcc compilers cert-manager loki".split(" ")) { const s = document.createElement("span"), i = new Image(); i.src = `parts/icons/${n}.svg`; s.append(i); document.querySelector(".box").append(s); }</script>

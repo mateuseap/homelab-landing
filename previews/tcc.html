@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: #0e1015; color: #fff; font-family: Bricolage; } canvas { position: absolute; inset: 0; width: 1200px; height: 630px; }
+.shade { inset: 0; background: linear-gradient(90deg, #0e1015f2 0, #0e1015d9 36%, #0e101500 66%); } .say { width: 590px; } h1 { font-size: 66px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; } .say p { color: #d3d6de; font-size: 26px; }
+.brand { font-size: 30px; font-weight: 700; } .brand img { width: 52px; height: 52px; }
+.tag { top: 40px; font: 500 21px "JetBrains Mono"; color: #fff; background: #0e1015b3; border-radius: 10px; padding: 8px 14px; }
+</style>
+<canvas width="1200" height="630"></canvas><div class="abs shade"></div><span class="abs tag" style="right:250px">diferenças finitas</span><span class="abs tag" style="right:36px">rede neural</span>
+<div class="say"><div class="brand"><img src="parts/icons/tcc.svg">PINN × FDM</div><h1>A mesma equação do calor, resolvida de dois jeitos.</h1><p>TCC de Mateus Elias, Ciência da Computação, CIn/UFPE.</p></div>
+<script>
+// u_t = u_xx on a rod with both ends cold: each mode dies with its square. Left of the line in the cells of a grid, right of it smooth.
+const c = document.querySelector("canvas").getContext("2d"), P = Math.PI, W = 1200, H = 630, cut = 968;
+const u = (x, t) => { let s = 0; for (const [n, a] of [[1, 0.72], [2, -0.34], [3, 0.4], [5, 0.2]]) s += a * Math.sin(n * P * x) * Math.exp(-n * n * 1.15 * t); return Math.max(0, Math.min(1, s)); };
+const stops = [[0, [22, 27, 52]], [0.22, [64, 42, 104]], [0.45, [160, 45, 92]], [0.68, [232, 86, 58]], [0.88, [255, 170, 84]], [1, [255, 236, 190]]];
+const hue = v => { let i = 1; while (i < stops.length - 1 && v > stops[i][0]) i++; const [a, p] = stops[i - 1], [b, q] = stops[i], k = (v - a) / (b - a); return p.map((e, j) => Math.round(e + (q[j] - e) * k)); };
+const at = (x, y) => u((x - 380) / (W - 340), y / H * 0.62), im = c.createImageData(W, H), cell = 42;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const g = x < cut, v = g ? at(Math.floor((x - cut) / cell) * cell + cut + cell / 2, Math.floor(y / cell) * cell + cell / 2) : at(x, y), [r, e, b] = hue(v), o = (y * W + x) * 4; const l = g && ((cut - x) % cell === 0 || y % cell === 0) ? 0.86 : 1; im.data.set([r * l, e * l, b * l, 255], o); }
+c.putImageData(im, 0, 0); c.fillStyle = "#fff"; c.fillRect(cut - 1.5, 0, 3, H);
+</script>
