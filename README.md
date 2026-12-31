@@ -62,7 +62,7 @@ For a new app of the second kind: a page in `previews/` (or a line in `previews/
 
 ## Keeping facts current
 
-The counts and versions on the page (27 apps, 32 ArgoCD Applications, 32 Grafana dashboards, 22 components followed by the updates, 9 routines, chart versions) come from the HomeLab repository. Update them together with the translations when that repository changes.
+The counts and versions on the page (28 apps, 33 ArgoCD Applications, 33 Grafana dashboards, 22 components followed by the updates, 9 routines, chart versions) come from the HomeLab repository. Update them together with the translations when that repository changes.
 
 ## Learn more
 
