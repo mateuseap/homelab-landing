@@ -44,7 +44,7 @@ python3 -m http.server 8080
 | app.js | Theme toggle, language switch, glass header, scroll reveals, inline diagram |
 | i18n/ | en.json, pt.json, es.json |
 | img/ | Core's pictures, one for each theme, with invented problems. Taken from the demo of the `core` repository (`CORE_STATUS=mock`) |
-| architecture.svg | The architecture diagram, themed by the page |
+| architecture.svg | The architecture diagram, themed by the page. Drawn by `node docs/diagram.mjs`, where a new app is one line |
 | favicon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest | Brand icons |
 | previews/ | The source of the link previews, one page for each app, and `draw.mjs`, which turns them into pictures. Not shipped |
 | img/cards/ | The pictures drawn from it: this page, and the apps that cannot carry their own |
@@ -62,7 +62,7 @@ For a new app of the second kind: a page in `previews/` (or a line in `previews/
 
 ## Keeping facts current
 
-The counts and versions on the page (28 apps, 33 ArgoCD Applications, 33 Grafana dashboards, 22 components followed by the updates, 9 routines, chart versions) come from the HomeLab repository. Update them together with the translations when that repository changes.
+The counts and versions on the page (30 apps, 35 ArgoCD Applications, 35 Grafana dashboards, 22 components followed by the updates, 9 routines, chart versions) come from the HomeLab repository. Update them together with the translations when that repository changes.
 
 ## Learn more
 
