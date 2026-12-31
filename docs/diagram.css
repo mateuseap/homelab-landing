@@ -1,0 +1,31 @@
+:root{--dg-node:#ffffff;--dg-stroke:#cfc9c2;--dg-text:#0c0a09;--dg-muted:#44403c;--dg-line:#c2410c;--dg-fill:#c2410c;--dg-on:#ffffff;--dg-zone:rgba(12,10,9,.035);--dg-zone-stroke:#cfc9c2}
+@media (prefers-color-scheme:dark){:root{--dg-node:#161616;--dg-stroke:#3a3a40;--dg-text:#fafafa;--dg-muted:#b8b8b8;--dg-line:#ff8c42;--dg-zone:rgba(255,255,255,.04);--dg-zone-stroke:#3a3a40}}
+:root[data-theme=light]{--dg-node:#ffffff;--dg-stroke:#cfc9c2;--dg-text:#0c0a09;--dg-muted:#44403c;--dg-line:#c2410c;--dg-zone:rgba(12,10,9,.035);--dg-zone-stroke:#cfc9c2}
+:root[data-theme=dark]{--dg-node:#161616;--dg-stroke:#3a3a40;--dg-text:#fafafa;--dg-muted:#b8b8b8;--dg-line:#ff8c42;--dg-zone:rgba(255,255,255,.04);--dg-zone-stroke:#3a3a40}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.node{fill:var(--dg-node);stroke:var(--dg-stroke);stroke-width:1.2}
+.accent{fill:var(--dg-fill);stroke:none}
+.zone{fill:var(--dg-zone);stroke:var(--dg-zone-stroke);stroke-width:1.2}
+.vps{fill:none;stroke:var(--dg-zone-stroke);stroke-width:1.2}
+.gate{stroke:var(--dg-line);stroke-width:1.6}
+.t-node{font-size:15px;font-weight:600;fill:var(--dg-text)}
+.s-node{font-size:12.5px;font-weight:500;fill:var(--dg-muted)}
+.t-accent{font-size:15px;font-weight:600;fill:var(--dg-on)}
+.s-accent{font-size:12.5px;font-weight:500;fill:var(--dg-on)}
+.zone-t{font-size:13px;font-weight:600;fill:var(--dg-muted);letter-spacing:.02em}
+.chip{fill:var(--dg-zone);stroke:var(--dg-stroke);stroke-width:1}
+.chip-t{font-size:14.5px;font-weight:500;fill:var(--dg-text)}
+.t-app{font-size:15.5px;font-weight:600;fill:var(--dg-text)}
+.group{font-size:14px;font-weight:600;fill:var(--dg-muted)}
+.pill{fill:var(--dg-node);stroke:var(--dg-stroke);stroke-width:1}
+.pill-t{font-size:12.5px;font-weight:500;fill:var(--dg-muted)}
+.live{fill:#22c55e}
+.staging{fill:none;stroke:var(--dg-line);stroke-width:1.5}
+a{cursor:pointer}
+a:hover rect,a:focus-visible rect{stroke:var(--dg-line);stroke-width:1.8}
+a:hover .t-app,a:focus-visible .t-app{fill:var(--dg-line)}
+a:focus{outline:none}
+.lbl{font-size:12px;font-weight:500;fill:var(--dg-muted)}
+.edge{fill:none;stroke:var(--dg-line);stroke-width:1.6;stroke-linecap:round}
+.dash{stroke-dasharray:2 5}
+.mk{fill:none;stroke:var(--dg-line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
