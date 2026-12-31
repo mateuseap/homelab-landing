@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "HomeLab: one VPS, declared in git",
-    "description": "A GitOps Kubernetes platform running 27 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
+    "description": "A GitOps Kubernetes platform running 28 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
   },
   "skip": "Skip to content",
   "nav": {
@@ -24,7 +24,7 @@
   "hero": {
     "eyebrow": "GitOps on k3s",
     "title": "One VPS, declared in git.",
-    "lead": "A GitOps Kubernetes platform running 27 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
+    "lead": "A GitOps Kubernetes platform running 28 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
     "repo": "View the repository",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -51,7 +51,7 @@
     "title": "One node, every layer in git.",
     "lead": "Traefik terminates TLS and routes by hostname, cert-manager issues certificates, sealed-secrets decrypts what is safe to commit, and a nightly job ships database dumps to Cloudflare R2.",
     "alt": "HomeLab architecture diagram",
-    "imgAlt": "HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, Google sign-in, cert-manager, sealed-secrets, monitoring, logging, 21 apps and a backup CronJob that writes to Cloudflare R2. Traefik also serves the streaming server, which runs in Docker Compose on the same VPS: Jellyfin, Seerr, Radarr, Sonarr, Prowlarr and Bazarr.",
+    "imgAlt": "HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, Google sign-in, cert-manager, sealed-secrets, monitoring, logging, 22 apps and a backup CronJob that writes to Cloudflare R2. Traefik also serves the streaming server, which runs in Docker Compose on the same VPS: Jellyfin, Seerr, Radarr, Sonarr, Prowlarr and Bazarr.",
     "poll": "polls",
     "sync": "reconciles",
     "around": "around the node",
@@ -93,8 +93,8 @@
   },
   "apps": {
     "eyebrow": "Applications",
-    "title": "27 apps, all declared in git.",
-    "lead": "Twenty-one live in apps/, one folder and one ArgoCD Application each; Capô Aberto production and staging count as two. The other six are the streaming server, in Docker Compose on the same VPS.",
+    "title": "28 apps, all declared in git.",
+    "lead": "Twenty-two live in apps/, one folder and one ArgoCD Application each; Capô Aberto production and staging count as two. The other six are the streaming server, in Docker Compose on the same VPS.",
     "chess": "A chess platform with a web client, a game server, Postgres and Redis. Its dashboard section tracks active games, connected players and Stockfish load.",
     "pixel": "A Gather-style 2D world with proximity chat and voice. Signaling rides Traefik, while WebRTC media goes straight to the node on UDP 7882 and TCP 7881.",
     "mixtape": "An open library of interactive 3D sound equipment, such as an MP3 player and a CD player, backed by a 5 GiB persistent volume.",
@@ -116,6 +116,7 @@
     "halora": "The Origin Labs design system: its documentation site and the versioned CDN that serves the stylesheet and scripts this page is built with. The templates of new projects are built on it too.",
     "cdn": "Versioned CDN",
     "bemcasado": "A private photo and video wall per wedding. Couples buy a plan with Pix and the wall is ready once the payment lands. Guests scan a QR invite on their table and post from the browser with no app or account, and the media is encrypted at rest.",
+    "licitacao": "Finds the public tenders that serve a company in Brazil. It reads the national portal several times a day, about 26 thousand open at once, drawn as lights on a map, and gives each company a panel with value, deadline and what to prepare. In closed test, with a search open to everyone.",
     "landing": "This site. A plain HTML, CSS and JS image published to GHCR and served by the very cluster it describes.",
     "login": "Login required",
     "auth": "Authenticated",
@@ -136,7 +137,7 @@
   "plat": {
     "eyebrow": "Platform",
     "title": "The layers under the apps.",
-    "lead": "Ten of the 32 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, Google sign-in, operations, monitoring, dashboards, the Loki and Alloy logging pair, and the root that watches the others. One more publishes the streaming server.",
+    "lead": "Ten of the 33 ArgoCD Applications are platform: cert-manager, sealed-secrets, cluster config, Google sign-in, operations, monitoring, dashboards, the Loki and Alloy logging pair, and the root that watches the others. One more publishes the streaming server.",
     "k3s": "A single node with the control plane and kubelet in one process. Traefik, CoreDNS and local-path storage come bundled.",
     "argo": "One root Application watches argocd/ and every manifest there becomes a managed app, with automated prune and self-heal. A project born from Core is a single file that an ApplicationSet finds by itself.",
     "tls": "Traefik routes by hostname. cert-manager issues a Let’s Encrypt certificate per host over HTTP-01, and one wildcard record covers every *.lab host.",
