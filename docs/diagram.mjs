@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const lab = (name) => `https://${name}.lab.mateuseap.com`
 // The three with a staging have a card of their own, with both addresses.
-const SALE = [['Capô Aberto', 'https://capoaberto.com.br', 'https://staging.capoaberto.com.br'], ['Bem-casado', 'https://usebemcasado.com.br', 'https://staging.usebemcasado.com.br'], ['Licitação na Mão', 'https://licitacaonamao.com.br', 'https://licitacaonamao.lab.mateuseap.com']]
+const SALE = [['Capô Aberto', 'https://capoaberto.com.br', 'https://staging.capoaberto.com.br'], ['Bem-casado', 'https://usebemcasado.com.br', 'https://staging.usebemcasado.com.br'], ['Licitação na Mão', 'https://licitacaonamao.com.br', 'https://staging.licitacaonamao.com.br']]
 const APPS = [
   ['Products', 4, [['ChessKernel', 'https://chesskernel.com'], ['PixelHub', lab('pixelhub')], ['Mixtape', lab('mixtape')], ['Gabarito', lab('gabarito')]]],
   ['Tools', 5, [['Core', lab('core')], ['Halden', lab('halden')], ['Drop', lab('drop')], ['Sotto', lab('sotto')], ['9Router', lab('9router')]]],
