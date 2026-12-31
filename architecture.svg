@@ -82,7 +82,7 @@ a:focus{outline:none}
 <rect class="chip" x="666.6666666666667" y="258" width="153.33333333333334" height="68" rx="12"/>
 <a href="https://licitacaonamao.com.br" target="_blank" rel="noopener noreferrer"><text class="t-app" x="743.3333333333334" y="283" text-anchor="middle">Licitação na Mão</text></a>
 <a href="https://licitacaonamao.com.br" target="_blank" rel="noopener noreferrer"><rect class="pill" x="674.6666666666667" y="295" width="65.66666666666667" height="23" rx="8"/><circle class="live" cx="694.0000000000001" cy="306.5" r="3"/><text class="pill-t" x="703.0000000000001" y="311">live</text></a>
-<a href="https://licitacaonamao.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><rect class="pill" x="746.3333333333334" y="295" width="65.66666666666667" height="23" rx="8"/><circle class="staging" cx="754.6666666666667" cy="306.5" r="3"/><text class="pill-t" x="763.6666666666667" y="311">staging</text></a>
+<a href="https://staging.licitacaonamao.com.br" target="_blank" rel="noopener noreferrer"><rect class="pill" x="746.3333333333334" y="295" width="65.66666666666667" height="23" rx="8"/><circle class="staging" cx="754.6666666666667" cy="306.5" r="3"/><text class="pill-t" x="763.6666666666667" y="311">staging</text></a>
 <text class="group" x="256" y="364">Products</text>
 <a href="https://chesskernel.com" target="_blank" rel="noopener noreferrer"><rect class="chip" x="344" y="342" width="113" height="34" rx="11"/><text class="chip-t" x="400.5" y="364" text-anchor="middle">ChessKernel</text></a>
 <a href="https://pixelhub.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><rect class="chip" x="465" y="342" width="113" height="34" rx="11"/><text class="chip-t" x="521.5" y="364" text-anchor="middle">PixelHub</text></a>
