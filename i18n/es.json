@@ -98,7 +98,7 @@
     "chess": "Una plataforma de ajedrez con cliente web, servidor de partidas, Postgres y Redis. La sección del dashboard sigue las partidas activas, los jugadores conectados y la carga de Stockfish.",
     "pixel": "Un mundo 2D estilo Gather con chat y voz por proximidad. La señalización pasa por Traefik, y el tráfico multimedia WebRTC va directo al nodo por UDP 7882 y TCP 7881.",
     "mixtape": "Una biblioteca abierta de equipos de sonido 3D interactivos, como un reproductor de MP3 y un reproductor de CD, con un volumen persistente de 5 GiB.",
-    "gabarito": "Simulacros en el formato real del examen, empezando por la selección ETE-PE 2027.",
+    "gabarito": "Simulacros en el formato real del examen, de la selección ETE-PE a las certificaciones de AWS y Azure.",
     "sotto": "Escribe la reunión mientras ocurre, en inglés y portugués, y sabe quién habla. Guarda las palabras y el sonido para buscar y volver a escuchar, y resume con decisiones y tareas a través de 9Router. Fuera de registro, no queda nada.",
     "halden": "Dirige Claude Code, Kiro y Antigravity en mis propios ordenadores desde cualquier dispositivo: conversaciones con sus subagentes en árbol, misiones repartidas entre varios agentes, un banco de trabajo con editor, Git y terminales, y cuánto cuesta en energía un modelo local. Google abre la puerta, el propio ordenador comprueba la llave de acceso, y el servidor solo lleva mensajes que no puede leer.",
     "drop": "Comparte archivos por poco tiempo, cifrados en el navegador: el servidor no puede leer archivos, nombres ni contraseñas. Por defecto, 24 horas o una descarga. Solo las cuentas invitadas crean, y quien tenga el enlace y la contraseña descarga.",
