@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "HomeLab: one VPS, declared in git",
-    "description": "A GitOps Kubernetes platform running 30 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
+    "description": "A GitOps Kubernetes platform running 31 apps on a single 2 vCPU / 8 GB k3s node. ArgoCD, Traefik, cert-manager, sealed-secrets, Prometheus, Grafana, Loki and nightly backups, all declared in one git repository."
   },
   "skip": "Skip to content",
   "nav": {
@@ -24,7 +24,7 @@
   "hero": {
     "eyebrow": "GitOps on k3s",
     "title": "One VPS, declared in git.",
-    "lead": "A GitOps Kubernetes platform running 30 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
+    "lead": "A GitOps Kubernetes platform running 31 apps on a single 2 vCPU / 8 GB node. Every workload, certificate, secret and backup job is YAML in one repository, and ArgoCD keeps the cluster matching it.",
     "repo": "View the repository",
     "argo": "ArgoCD",
     "grafana": "Grafana",
@@ -51,7 +51,7 @@
     "title": "One node, every layer in git.",
     "lead": "Traefik terminates TLS and routes by hostname, cert-manager issues certificates, sealed-secrets decrypts what is safe to commit, and a nightly job ships database dumps to Cloudflare R2.",
     "alt": "HomeLab architecture diagram",
-    "imgAlt": "HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, Google sign-in, cert-manager, sealed-secrets, monitoring, logging, 24 apps and a backup CronJob that writes to Cloudflare R2. Traefik also serves the streaming server, which runs in Docker Compose on the same VPS: Jellyfin, Seerr, Radarr, Sonarr, Prowlarr and Bazarr.",
+    "imgAlt": "HomeLab architecture: GitHub feeds ArgoCD, which reconciles a single k3s node running Traefik, Google sign-in, cert-manager, sealed-secrets, monitoring, logging, 25 apps and a backup CronJob that writes to Cloudflare R2. Traefik also serves the streaming server, which runs in Docker Compose on the same VPS: Jellyfin, Seerr, Radarr, Sonarr, Prowlarr and Bazarr.",
     "poll": "polls",
     "sync": "reconciles",
     "around": "around the node",
@@ -93,11 +93,12 @@
   },
   "apps": {
     "eyebrow": "Applications",
-    "title": "30 apps, all declared in git.",
-    "lead": "Twenty-four live in apps/, one folder and one ArgoCD Application each; Capô Aberto, Bem-casado and Licitação na Mão count production and staging as two. The other six are the streaming server, in Docker Compose on the same VPS.",
+    "title": "31 apps, all declared in git.",
+    "lead": "Twenty-five live in apps/, one folder and one ArgoCD Application each; Capô Aberto, Bem-casado and Licitação na Mão count production and staging as two. The other six are the streaming server, in Docker Compose on the same VPS.",
     "chess": "A chess platform with a web client, a game server, Postgres and Redis. Its dashboard section tracks active games, connected players and Stockfish load.",
     "pixel": "A Gather-style 2D world with proximity chat and voice. Signaling rides Traefik, while WebRTC media goes straight to the node on UDP 7882 and TCP 7881.",
     "mixtape": "An open library of interactive 3D sound equipment, such as an MP3 player and a CD player, backed by a 5 GiB persistent volume.",
+    "radiola": "Open source app for the second monitor: a record player that shows what is playing in Spotify, YouTube Music or any player, and keeps every album heard on a shelf. Linux, Windows and macOS. The room can be tried in the browser.",
     "gabarito": "Practice exams in the real test format, from the ETE-PE school selection to the AWS and Azure certifications.",
     "sotto": "Writes down a meeting while it happens, in English and Portuguese, and knows who is speaking. It keeps the words and the sound to search and play again, and summarizes with decisions and to-dos through 9Router. Off the record leaves nothing behind.",
     "halden": "Commands Claude Code, Kiro and Antigravity on my own computers from any device: conversations with their subagents in a tree, missions shared by several agents, a workbench with editor, Git and terminals, and what a local model costs in energy. Google opens the door, the computer itself checks a passkey, and the server only carries messages it cannot read.",
