@@ -89,7 +89,7 @@ a:focus{outline:none}
 <a href="https://mixtape.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><rect class="chip" x="586.0" y="342" width="113.0" height="34" rx="11"/><text class="chip-t" x="642.5" y="364" text-anchor="middle">Mixtape</text></a>
 <a href="https://radiola.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><rect class="chip" x="707.0" y="342" width="113.0" height="34" rx="11"/><text class="chip-t" x="763.5" y="364" text-anchor="middle">Radiola</text></a>
 <a href="https://gabarito.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><rect class="chip" x="344.0" y="384" width="153.3" height="34" rx="11"/><text class="chip-t" x="420.7" y="406" text-anchor="middle">Gabarito</text></a>
-<a href="https://recife-entregas.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><rect class="chip" x="505.3" y="384" width="153.3" height="34" rx="11"/><text class="chip-t" x="582.0" y="406" text-anchor="middle">Recife Entregas</text></a>
+<a href="https://recifeentregas.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><rect class="chip" x="505.3" y="384" width="153.3" height="34" rx="11"/><text class="chip-t" x="582.0" y="406" text-anchor="middle">Recife Entregas</text></a>
 <a href="https://pegaboi.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><rect class="chip" x="666.7" y="384" width="153.3" height="34" rx="11"/><text class="chip-t" x="743.3" y="406" text-anchor="middle">Pega Boi</text></a>
 <text class="group" x="256" y="456">Tools</text>
 <a href="https://core.lab.mateuseap.com" target="_blank" rel="noopener noreferrer"><rect class="chip" x="344.0" y="434" width="88.8" height="34" rx="11"/><text class="chip-t" x="388.4" y="456" text-anchor="middle">Core</text></a>
