@@ -99,7 +99,7 @@
     "pixel": "Un mundo 2D estilo Gather con chat y voz por proximidad. La señalización pasa por Traefik, y el tráfico multimedia WebRTC va directo al nodo por UDP 7882 y TCP 7881.",
     "mixtape": "Una biblioteca abierta de equipos de sonido 3D interactivos, como un reproductor de MP3 y un reproductor de CD, con un volumen persistente de 5 GiB.",
     "radiola": "App de código abierto para el segundo monitor: un tocadiscos que muestra lo que suena en Spotify, YouTube Music o cualquier reproductor, y guarda cada álbum escuchado en un estante. Linux, Windows y macOS. La sala se puede probar en el navegador.",
-    "pegaBoi": "Vaquejada en 3D en el interior de Pernambuco: seis vaqueros, doce razas, cuatro ciudades del amanecer a la luz de la luna, un locutor del nordeste y canciones originales. Corre entero en el navegador, en el ordenador y en el móvil.",
+    "pegaboi": "Vaquejada en 3D en el interior de Pernambuco: seis vaqueros, doce razas, cuatro ciudades del amanecer a la luz de la luna, un locutor del nordeste y canciones originales. Corre entero en el navegador, en el ordenador y en el móvil.",
     "mythria": "Mi propio mundo de RPG en línea, entre amigos y en prueba cerrada: mapa completo, 72 cacerías en secuencia, un sitio que muestra dónde vive cada criatura y cliente para Windows y Linux.",
     "recifeEntregas": "Un juego de motos en el centro real de Recife, hecho con OpenStreetMap: haz entregas, llena el garaje con seis motos o simplemente pasea. Corre entero en el navegador, en el ordenador y en el móvil.",
     "gabarito": "Simulacros en el formato real del examen, de la selección ETE-PE a las certificaciones de AWS y Azure.",
